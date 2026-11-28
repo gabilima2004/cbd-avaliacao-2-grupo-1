@@ -1,0 +1,13 @@
+algoritmo   par                M |       v1 L+G  v1 req   v1 s |       v2 L+G  v2 req   v2 s | pares
+sort-merge  pequena-pequena   16 |        16+18     562  0.002 |         16+0      32  0.001 | 248
+sort-merge  pequena-pequena    4 |        26+38    1110  0.005 |         16+0      64  0.003 | 248
+sort-merge  pequena-grande    16 |      399+274    9122  0.031 |      270+136     408  0.011 | 3968
+sort-merge  pequena-grande     4 |      792+709   22493  0.040 |      618+484    1104  0.019 | 3968
+sort-merge  grande-grande     16 |      768+530   17682  0.037 |      544+288     832  0.015 | 3968
+sort-merge  grande-grande      4 |    1536+1380   43876  0.079 |    1320+1064    2384  0.042 | 3968
+nested-loop pequena-pequena   16 |         16+0      16  0.000 |         16+0      16  0.000 | 248
+nested-loop pequena-pequena    4 |         16+0      40  0.001 |         16+0      40  0.001 | 248
+nested-loop pequena-grande    16 |        136+0     136  0.002 |        136+0     136  0.002 | 3968
+nested-loop pequena-grande     4 |        520+0     520  0.008 |        520+0     520  0.007 | 3968
+nested-loop grande-grande     16 |       1408+0    1408  0.019 |       1408+0    1408  0.019 | 3968
+nested-loop grande-grande      4 |       8320+0    8320  0.111 |       8320+0    8320  0.110 | 3968

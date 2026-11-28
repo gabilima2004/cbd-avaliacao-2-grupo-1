@@ -12,6 +12,13 @@ A primeira execução passou os seis testes, mas o PowerShell tratou o stderr no
 
 Limitações revisadas: o formato do registro e o adaptador de alocação são provisórios; índice secundário depende de manutenção explícita; páginas vazias não são desalocadas; módulo simples sofre com skew; cadeias longas aumentam custo de inserção (inclusive no hash não único). O simulado não verifica persistência real, substituição LRU/FIFO ou contadores de disco. As validações de integração estão listadas no README. A autoria e a análise final devem ser completadas pelo integrante após executar a bancada real e compreender os testes.
 
+## Frente 5 — Nested-loop em blocos e sort-merge
+
+As evidências, o código bruto da IA (`docs/ia/frente5/codigo_bruto_v1/`, com
+SHA-256), o code review, as correções, os testes antes e depois e as limitações
+da frente 5 estão em `docs/ia/frente5/REVISAO_E_POST_MORTEM_FRENTE5.md`. O
+prompt está em `docs/ia/frente5/prompt.txt`.
+
 ## Frente 6 — Partition Hash Join e bancada
 
 As evidências, referências do código bruto, problemas encontrados, correções,

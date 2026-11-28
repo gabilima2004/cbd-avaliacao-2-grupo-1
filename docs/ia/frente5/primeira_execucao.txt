@@ -1,0 +1,13 @@
+nested_loop_blocos   pequena-pequena  LRU ok=True pares=248 L=16 G=0 req=16 teorico=16 fixadas=0
+    {'externa': 'esquerda', 'lotes_externos': 1, 'varreduras_internas': 1, 'pares': 248, 'custo_teorico': 16} acesso={'esquerda': 'scan', 'direita': 'scan'}
+nested_loop_blocos   pequena-grande   LRU ok=True pares=3968 L=136 G=0 req=136 teorico=136 fixadas=0
+    {'externa': 'esquerda', 'lotes_externos': 1, 'varreduras_internas': 1, 'pares': 3968, 'custo_teorico': 136} acesso={'esquerda': 'scan', 'direita': 'scan'}
+nested_loop_blocos   grande-grande    LRU ok=True pares=3968 L=1408 G=0 req=1408 teorico=1408 fixadas=0
+    {'externa': 'esquerda', 'lotes_externos': 10, 'varreduras_internas': 10, 'pares': 3968, 'custo_teorico': 1408} acesso={'esquerda': 'scan', 'direita': 'scan'}
+sort_merge           pequena-pequena  LRU ok=True pares=248 L=16 G=18 req=562 teorico=48 fixadas=0
+    {'corridas_iniciais': [1, 1], 'passes_merge': 0, 'paginas_temp_gravadas': 16, 'pares': 248, 'custo_teorico': 48} acesso={'esquerda': 'scan', 'direita': 'scan'}
+sort_merge           pequena-grande   LRU ok=True pares=3968 L=399 G=274 req=9122 teorico=664 fixadas=0
+    {'corridas_iniciais': [1, 8], 'passes_merge': 1, 'paginas_temp_gravadas': 264, 'pares': 3968, 'custo_teorico': 664} acesso={'esquerda': 'scan', 'direita': 'scan'}
+sort_merge           grande-grande    LRU ok=True pares=3968 L=768 G=530 req=17682 teorico=1280 fixadas=0
+    {'corridas_iniciais': [8, 8], 'passes_merge': 2, 'paginas_temp_gravadas': 512, 'pares': 3968, 'custo_teorico': 1280} acesso={'esquerda': 'scan', 'direita': 'scan'}
+FALHAS 0
