@@ -54,8 +54,9 @@ O C3 (corridas sujas gravadas depois da junção) já passava na v1. Ele fica co
 ## 4. Testes
 
 ```
-python -m unittest tests.test_frente5 -v                   # 16 testes da frente 5
-python -m unittest discover -s tests -p "test_*.py"        # 51 testes do repositório
+python -m unittest tests.test_frente5 -v                   # 16 testes dos algoritmos
+python -m unittest tests.test_frente5_bancada -v           # 8 testes da integração na bancada
+python -m unittest discover -s tests -p "test_*.py"        # 99 testes do repositório
 python tests/bench_frente5.py LRU                          # tabela do item 2
 python docs/ia/frente5/casos_falhos/casos.py docs/ia/frente5/codigo_bruto_v1   # antes
 python docs/ia/frente5/casos_falhos/casos.py .                                 # depois
@@ -91,10 +92,8 @@ Na primeira bateria, um teste falhou por defeito do próprio teste: cada subcaso
 ## 6. Trecho para o POST_MORTEM.md
 
 > **Frente 5 — junções.** A primeira versão da IA dava o resultado certo (igual ao SQLite) nos três pares de tabelas. O defeito estava no custo, não no resultado. Os testes funcionais passavam; foi a comparação com a fórmula do livro que mostrou o problema. O sort-merge fazia 1.298 transferências onde o livro prevê 768, porque gravava corridas desnecessárias e fazia um passo de merge a mais nos dois lados. Ele também fazia 17.682 requisições ao buffer, uma por registro, por usar o heap como arquivo de corrida. O nested-loop contava o lote em registros e, com páginas incompletas, passava da área reservada. A versão revisada fica em 832 transferências: a diferença para o livro vem de os dois lados dividirem as 16 páginas no merge final, o que o livro não considera. O nested-loop bate exatamente com a fórmula. Não foi testado: NOT UNIQUE × NOT UNIQUE com grupos maiores que a memória livre (gera erro explícito) e o cenário com índice secundário nas duas tabelas, que depende da B+ secundária. Com a B+ primária real, na bancada, o sort-merge pula a ordenação: B+ × B+ grande–grande custa 256 transferências, o menor valor da campanha.
->
-> [completar pelo integrante: o que eu entendi revisando o código; o que eu faria diferente ao usar IA nesta parte]
 
-## 7. Para conferir e apresentar
+## 7. Para conferir
 
 **Comando:** `python -m unittest tests.test_frente5 -v`. Procure `Ran 16 tests` e `OK`.
 
@@ -109,6 +108,3 @@ nova = self._grava(heapq.merge(*(c.le() for c in grupo), key=lado.k))
 ```
 
 O merge final precisa de uma página por corrida, mais uma de saída. Se passar de M, junta só as corridas que faltam: juntar k corridas reduz a contagem em k − 1.
-
-**Fala de 30 segundos:**
-"Na junção grande com grande, cada tabela tem 128 páginas e eu tenho 16 de memória. A ordenação gera 8 corridas de cada lado. Para o merge final, preciso de uma página por corrida mais uma de saída: 17, e só tenho 16. A primeira versão da IA resolvia isso com um passo de merge inteiro nos dois lados: 1.298 transferências. A revisada junta só as duas menores corridas: 832. O livro diz 768, porque supõe 15 páginas para cada lado; aqui os dois lados dividem as mesmas 16."
