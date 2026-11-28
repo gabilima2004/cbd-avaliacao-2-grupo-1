@@ -186,7 +186,30 @@ A IA pediu uma decisão antes da Fase 3: reaproveitar os blocos livres (A) ou ma
 
 ---
 
+## Prompts 13 a 20 – Commits das Fases 2 e 3 (sem geração de código)
+
+**27/11/2026, 22:56 a 23:21:** commits feitos "por parte" (Fase 2 e Fase 3), reenvio dos arquivos e ajuste do import do `verifica_fase3.py` para o pacote real da Frente 1 (`buffer_heap`), descoberto com `git ls-files`. `verifica_fase3.py` na máquina do aluno: 13/13 OK; D11 de 15,8 µs (bruto) para 3,9 µs (refatorado).
+
+---
+
+## Prompt 21 – Fase 4: testes
+
+**27/11/2026, 23:22**
+
+> vamos para a parte 4
+
+**Resposta da IA (Fase 4):**
+- `arvore_b/tests/test_bplustree.py`: 37 testes `unittest` (estrutura, duplicatas, redistribuição, fusão, invariantes a cada operação, buffer de 4 páginas com FIFO, robustez, SQLite, custos).
+- `arvore_b/tests/estresse.py`: estresse bruto × refatorado (cenários E1 a E5), gravando `arvore_b/resultados/estresse_fase4.csv`.
+- `arvore_b/review/RESULTADOS_FASE4.md`: tabelas e análise.
+
+**Problemas encontrados pela IA durante a fase:**
+1. Teste do SQLite sem `commit()`: o `rollback()` de um teste apagava os dados dos outros (defeito no código de teste).
+2. Medição contaminada: verificar invariantes durante a carga poluía o buffer e fazia a versão refatorada parecer ler 10× mais. A IA dividiu cada cenário numa rodada de medição e outra de correção.
+3. Custo real da lista livre: +1% de leituras na ordem real (151 de 553 blocos reaproveitados precisaram ser relidos), contra −73% de blocos no arquivo.
+
+---
+
 ## Próximas fases (a preencher)
 
-- Fase 4: testes (unittest)
 - Fase 5: medições e textos
