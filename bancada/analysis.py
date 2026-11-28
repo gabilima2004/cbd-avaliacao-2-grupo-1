@@ -34,14 +34,17 @@ class ExperimentSummary:
     physical_reads: int
     physical_writes: int
     io_consistent: bool
-    theoretical_base_io: int
+    theoretical_base_io: int | None
     measured_io: int
-    io_difference: int
-    io_ratio: float
+    io_difference: int | None
+    io_ratio: float | None
     mean_result_count: float
     partitions_created: int
     repartition_passes: int
     fallback_partitions: int
+    physical_organization_r: str = 'heap'
+    physical_organization_s: str = 'heap'
+    access_scenario: str = 'full_scan'
 
     def as_row(self):
         return asdict(self)
@@ -51,6 +54,7 @@ GROUP_FIELDS = (
     'algorithm', 'r_size', 's_size', 'replacement_policy', 'buffer_pages',
     'memory_pages', 'seed', 'available_access_r', 'available_access_s',
     'effective_access_r', 'effective_access_s',
+    'physical_organization_r', 'physical_organization_s', 'access_scenario',
 )
 
 
@@ -61,7 +65,13 @@ def _number(row, name, cast=float, default=0):
 
 def read_results(path):
     with Path(path).open(encoding='utf-8', newline='') as stream:
-        return list(csv.DictReader(stream))
+        rows = list(csv.DictReader(stream))
+    for row in rows:
+        for side in ('r', 's'):
+            row.setdefault('physical_organization_' + side,
+                           row.get('available_access_' + side, 'heap_scan').split('_')[0])
+        row.setdefault('access_scenario', 'full_scan')
+    return rows
 
 
 def analyze_results(rows, threshold_percent=5.0):
@@ -81,10 +91,10 @@ def analyze_results(rows, threshold_percent=5.0):
         reads = {_number(row, 'physical_reads', int) for row in valid}
         writes = {_number(row, 'physical_writes', int) for row in valid}
         measured = {_number(row, 'measured_io', int) for row in valid}
-        theory = {_number(row, 'theoretical_base_io', int) for row in valid}
+        theory = {_number(row, 'theoretical_base_io', int, None) for row in valid}
         first = valid[0] if valid else group[0]
         measured_value = next(iter(measured)) if len(measured) == 1 else 0
-        theory_value = next(iter(theory)) if len(theory) == 1 else 0
+        theory_value = next(iter(theory)) if len(theory) == 1 else None
         summaries.append(ExperimentSummary(
             algorithm=key[0],
             r_size=int(key[1]),
@@ -112,13 +122,18 @@ def analyze_results(rows, threshold_percent=5.0):
             io_consistent=bool(valid) and len(reads) == 1 and len(writes) == 1,
             theoretical_base_io=theory_value,
             measured_io=measured_value,
-            io_difference=measured_value - theory_value,
-            io_ratio=measured_value / theory_value if theory_value else 0.0,
+            io_difference=(measured_value - theory_value
+                           if theory_value is not None else None),
+            io_ratio=(measured_value / theory_value if theory_value else
+                      (0.0 if theory_value == 0 else None)),
             mean_result_count=statistics.mean(
                 _number(row, 'result_count', int) for row in valid) if valid else 0.0,
             partitions_created=_number(first, 'partitions_created', int),
             repartition_passes=_number(first, 'repartition_passes', int),
             fallback_partitions=_number(first, 'fallback_partitions', int),
+            physical_organization_r=key[11],
+            physical_organization_s=key[12],
+            access_scenario=key[13],
         ))
     return summaries
 
@@ -152,8 +167,8 @@ def write_markdown_report(path, summaries, source_csv, threshold_percent):
             f'| {item.r_size} | {item.s_size} | {item.replacement_policy} | '
             f'{item.valid_runs}/{item.repetitions} | {item.mean_seconds:.6f} | '
             f'{item.cv_percent:.2f} | {"sim" if item.stable else "não"} | '
-            f'{item.measured_io} | {item.theoretical_base_io} | '
-            f'{item.io_ratio:.3f} | {item.repartition_passes} | '
+            f'{item.measured_io} | {item.theoretical_base_io if item.theoretical_base_io is not None else "indisponível"} | '
+            f'{f"{item.io_ratio:.3f}" if item.io_ratio is not None else "indisponível"} | {item.repartition_passes} | '
             f'{item.fallback_partitions} |')
     unstable = sum(not item.stable for item in summaries)
     invalid = sum(item.invalid_runs for item in summaries)
@@ -165,9 +180,9 @@ def write_markdown_report(path, summaries, source_csv, threshold_percent):
         f'- Execuções inválidas: {invalid}.',
         f'- Configurações com E/S inconsistente entre repetições: '
         f'{io_inconsistent}.', '',
-        'O custo teórico apresentado é a referência simples '
-        '`3 × (blocos de R + blocos de S)`. Cabeçalhos temporários, expulsões '
-        'dirty e reparticionamentos podem aumentar o valor medido.', '',
+        'O custo teórico é fornecido pelo adaptador de cada algoritmo; '
+        'quando não houver modelo, é apresentado como indisponível. '
+        'E/S medida inclui os acessos registrados pelo Buffer Pool.', '',
         '![Tempo médio](../results/charts/phj_mean_time.svg)', '',
         '![E/S medida e teórica](../results/charts/phj_io_comparison.svg)', '',
     ])
@@ -227,11 +242,12 @@ def write_charts(directory, summaries):
         time_bars.append((label, item.mean_seconds,
                           colors.get(item.replacement_policy, '#64748B')))
         io_bars.append((label + ' med.', item.measured_io, '#2563EB'))
-        io_bars.append((label + ' teor.', item.theoretical_base_io, '#94A3B8'))
+        if item.theoretical_base_io is not None:
+            io_bars.append((label + ' teor.', item.theoretical_base_io, '#94A3B8'))
     _bar_chart(directory / 'phj_mean_time.svg',
                'Tempo médio do Partition Hash Join', time_bars, 'segundos')
     _bar_chart(directory / 'phj_io_comparison.svg',
-               'E/S medida e custo teórico base', io_bars, 'páginas transferidas')
+               'E/S medida e custo estimado', io_bars, 'páginas transferidas')
 
 
 def build_parser():

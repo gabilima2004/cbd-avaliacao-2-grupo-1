@@ -1,6 +1,6 @@
 """Contrato e medição comuns aos algoritmos de junção da bancada."""
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 import csv
 import hashlib
 from pathlib import Path
@@ -45,6 +45,10 @@ class JoinAdapter(Protocol):
 
 class PartitionHashJoinAdapter:
     name = 'partition_hash_join'
+
+    def estimate_io(self, request: JoinRequest, spec: 'ExperimentSpec') -> int:
+        """Referência base do PHJ; temporários e repartições podem acrescentar E/S."""
+        return 3 * (spec.r_data_pages + spec.s_data_pages)
 
     def execute(self, request: JoinRequest) -> JoinExecution:
         allowed = {'temp_prefix', 'max_depth'}
@@ -95,6 +99,9 @@ class ExperimentSpec:
     available_access_s: str = 'heap_scan'
     effective_access_r: str = 'scan'
     effective_access_s: str = 'scan'
+    physical_organization_r: str = 'heap'
+    physical_organization_s: str = 'heap'
+    access_scenario: str = 'full_scan'
 
 
 @dataclass
@@ -118,10 +125,10 @@ class ExperimentResult:
     buffer_requests: int
     hit_rate: float
     evictions: int
-    theoretical_base_io: int
+    theoretical_base_io: int | None
     measured_io: int
-    io_difference: int
-    io_ratio: float
+    io_difference: int | None
+    io_ratio: float | None
     result_count: int
     result_checksum: str
     validation_status: str
@@ -144,6 +151,11 @@ class ExperimentResult:
     pending_writes_flushed: bool = True
     os_fsync: bool = False
     error_message: str = ''
+    physical_organization_r: str = 'heap'
+    physical_organization_s: str = 'heap'
+    access_scenario: str = 'full_scan'
+    temporary_files_cleaned: bool = True
+    pinned_pages_after: int = 0
 
     def as_row(self):
         return asdict(self)
@@ -175,10 +187,15 @@ def measure_join(adapter: JoinAdapter, request: JoinRequest, spec: ExperimentSpe
     buffer = request.buffer
     buffer.drop_all()
     buffer.reset_stats()
+    initial_temps = {name for name, kind in buffer.fm.kind.items()
+                     if kind == 'temp'}
+    if initial_temps:
+        raise ValueError(f'temporários anteriores à execução: {sorted(initial_temps)}')
     count = 0
     checksum = '0' * 32
     specific = {}
-    error = ''
+    errors = []
+    flushed = False
     started = perf_counter()
     try:
         execution = adapter.execute(request)
@@ -189,14 +206,27 @@ def measure_join(adapter: JoinAdapter, request: JoinRequest, spec: ExperimentSpe
             if close is not None:
                 close()
         specific = dict(execution.specific_metrics())
-        buffer.flush()
     except Exception as exc:  # a bancada registra a falha na linha do experimento
-        error = f'{type(exc).__name__}: {exc}'
+        errors.append(f'{type(exc).__name__}: {exc}')
+    finally:
+        # Aplica a mesma regra de flush, mesmo se o iterador ou as métricas falharam.
+        try:
+            buffer.flush()
+            flushed = True
+        except Exception as exc:
+            errors.append(f'flush: {type(exc).__name__}: {exc}')
+    remaining_temps = [name for name, kind in buffer.fm.kind.items()
+                       if kind == 'temp']
+    if remaining_temps:
+        errors.append(f'temporários não removidos: {remaining_temps}')
+    pinned_after = buffer.pinned_count()
+    if pinned_after:
+        errors.append(f'páginas fixadas após join: {pinned_after}')
     elapsed = perf_counter() - started
     general = buffer.stats()
 
     expected_count, expected_checksum = expected_summary
-    if error:
+    if errors:
         validation = 'error'
     elif (count, checksum) != (expected_count, expected_checksum):
         validation = 'mismatch'
@@ -207,7 +237,19 @@ def measure_join(adapter: JoinAdapter, request: JoinRequest, spec: ExperimentSpe
 
     r_pages = spec.r_data_pages or getattr(request.relation_r, 'data_blocks', 0)
     s_pages = spec.s_data_pages or getattr(request.relation_s, 'data_blocks', 0)
-    theoretical = 3 * (r_pages + s_pages)
+    estimate = getattr(adapter, 'estimate_io', None)
+    try:
+        theoretical = (estimate(request, replace(spec, r_data_pages=r_pages,
+                                                 s_data_pages=s_pages))
+                       if estimate is not None else None)
+        if theoretical is not None and (not isinstance(theoretical, int)
+                                        or isinstance(theoretical, bool)
+                                        or theoretical < 0):
+            raise ValueError('estimate_io deve retornar inteiro não negativo ou None')
+    except Exception as exc:
+        theoretical = None
+        errors.append(f'estimate_io: {type(exc).__name__}: {exc}')
+        validation = 'error'
     measured = general['physical_reads'] + general['physical_writes']
 
     return ExperimentResult(
@@ -232,8 +274,9 @@ def measure_join(adapter: JoinAdapter, request: JoinRequest, spec: ExperimentSpe
         evictions=general['evictions'],
         theoretical_base_io=theoretical,
         measured_io=measured,
-        io_difference=measured - theoretical,
-        io_ratio=measured / theoretical if theoretical else 0.0,
+        io_difference=measured - theoretical if theoretical is not None else None,
+        io_ratio=measured / theoretical if theoretical else
+                 (0.0 if theoretical == 0 else None),
         result_count=count,
         result_checksum=checksum,
         validation_status=validation,
@@ -241,6 +284,9 @@ def measure_join(adapter: JoinAdapter, request: JoinRequest, spec: ExperimentSpe
         available_access_s=spec.available_access_s,
         effective_access_r=spec.effective_access_r,
         effective_access_s=spec.effective_access_s,
+        physical_organization_r=spec.physical_organization_r,
+        physical_organization_s=spec.physical_organization_s,
+        access_scenario=spec.access_scenario,
         partitions_created=specific.get('partitions_created', 0),
         repartition_passes=specific.get('repartition_passes', 0),
         fallback_partitions=specific.get('fallback_partitions', 0),
@@ -251,7 +297,10 @@ def measure_join(adapter: JoinAdapter, request: JoinRequest, spec: ExperimentSpe
         null_records=specific.get('null_records', 0),
         temp_reads=specific.get('temp_reads', 0),
         temp_writes=specific.get('temp_writes', 0),
-        error_message=error,
+        error_message='; '.join(errors),
+        pending_writes_flushed=flushed,
+        temporary_files_cleaned=not remaining_temps,
+        pinned_pages_after=pinned_after,
     )
 
 

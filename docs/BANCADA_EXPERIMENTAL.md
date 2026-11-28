@@ -1,9 +1,140 @@
 # Bancada experimental do Partition Hash Join
 
+## Revisão de comparabilidade
+
+`run_configurations()` prepara os dados lógicos, constrói as relações e os
+índices e chama `pool.flush()` antes de `measure_join()`. Para cada repetição,
+`measure_join()` aplica `drop_all()` e `reset_stats()` antes de iniciar o
+cronômetro. O tempo cobre `adapter.execute()`, consumo integral do iterador,
+checksum independente de ordem, fechamento do iterador e flush final. A
+referência esperada é produzida fora do trecho cronometrado. O CSV é escrito
+depois que a execução termina. Não há limpeza do cache do sistema operacional
+nem `fsync`, como indicado nas limitações da bancada.
+
+O contrato de `JoinExecution` é igual para cada adaptador. Se a saída diverge
+em contagem ou checksum, a linha recebe `mismatch`; uma exceção durante a
+execução, fechamento ou flush recebe `error` e aparece com `error_message`.
+O flush agora também roda após falha do adaptador. `pending_writes_flushed`,
+`temporary_files_cleaned` e `pinned_pages_after` indicam a condição final;
+temporários esquecidos ou páginas ainda fixadas invalidam a execução. O
+adaptador é responsável por remover os seus próprios temporários, e o executor
+fecha o Buffer Pool depois de colher as métricas.
+
+O teste `python -m unittest tests.test_bancada_contract -v` usa um adaptador
+simples sobre Heap real e confirma cache frio em repetições consecutivas,
+consumo completo, checksum, `mismatch` e `error` no CSV, flush após exceção e
+detecção de temporários não removidos. A correção feita nesta revisão foi
+mover o flush para um bloco `finally`: anteriormente uma exceção do adaptador
+pulava o flush, mas a linha ainda declarava escritas pendentes descarregadas.
+
+## Executor configurável
+
+`run_configurations(output, configurations, adapters=...)` recebe uma lista de
+`ExperimentConfig`. Cada item seleciona algoritmo, par de organizações,
+cenário de cardinalidade, cenário de acesso, seed, política LRU/FIFO, páginas
+do buffer e orçamento de memória. O executor gera os dados lógicos e carrega
+as relações fora da medição; `measure_join()` centraliza buffer frio,
+contadores, cronômetro, consumo completo, validação e flush. A exportação do
+CSV ocorre ao fim da matriz. Pela CLI, o PHJ é o adaptador disponível; novos
+joins podem ser registrados via argumento `adapters` na API Python.
+
+Para escolher configurações individuais na CLI, salve uma lista JSON, por
+exemplo `configs.json`:
+
+```json
+[
+  {"algorithm":"partition_hash_join","organization":"heap-heap","scenario":"small-large","access_scenario":"full_scan","seed":42,"policy":"LRU","buffer_pages":32,"memory_pages":16},
+  {"algorithm":"partition_hash_join","organization":"bplus-hash","scenario":"small-large","access_scenario":"full_scan","seed":43,"policy":"FIFO","buffer_pages":32,"memory_pages":8}
+]
+```
+
+Execute `python -m bancada.phj --configurations configs.json --output results/configurados.csv`.
+O comando sem `--configurations` mantém a matriz anterior. Para outro
+adaptador, registre seu nome na API e implemente `execute(request)`. Ele pode
+fornecer `estimate_io(request, spec)` e `access_paths(request, scenario)`; sem
+fórmula, `theoretical_base_io`, `io_difference` e `io_ratio` ficam vazios no
+CSV, e o relatório exibe “indisponível”. O PHJ fornece sua referência simples
+`3 × (páginas R + páginas S)`; somente `full_scan` é aplicável a ele.
+
+Cada linha nova registra `physical_organization_r/s`, `available_access_r/s`,
+`effective_access_r/s` e `access_scenario`. `read_results()` preenche os campos
+ausentes nos CSVs históricos, inferindo a organização a partir do acesso
+disponível e usando `full_scan` como cenário padrão.
+
+## Organizações primárias no PHJ
+
+Os adaptadores em `bancada/sources.py` apresentam a mesma interface de páginas
+ao `RelationInput`. A B+ devolve tuplas de inteiros nas folhas; cada página é
+convertida para registros de 128 bytes com `buffer_heap.registro.encode` antes
+de entrar no PHJ. `r_data_pages`/`s_data_pages` usam `n_leaves` para B+, sem
+incluir cabeçalho nem nós internos. Para Hash, usam todos os buckets mais as
+páginas de overflow, inclusive buckets vazios, tal como `scan_pages()` os
+percorre. A organização primária de Aluno é pela chave `aluno_id`; a de
+Inscrição no Hash é por `aluno_id`, com duplicatas. A B+ recebe carga em massa;
+o Hash recebe carga por inserção. Ambas as cargas ficam fora da medição.
+
+As quatro comparações principais usam a mesma geração lógica de Aluno e
+Inscrição para cada tamanho e seed:
+
+| Cenário | Organização de Aluno | Organização de Inscrição | Caminho efetivo do PHJ |
+|---|---|---|---|
+| `heap-heap` | Heap | Heap | scans de Heap |
+| `bplus-heap` | B+ primária | Heap | folhas B+ e scan de Heap |
+| `bplus-bplus` | B+ primária | B+ primária | folhas de ambas as árvores |
+| `bplus-hash` | B+ primária | Hash primário | folhas B+ e scan completo de Hash |
+
+Também está disponível `heap-hash` para isolar o efeito do Hash em um lado.
+`physical_organization_r/s` descreve a organização gravada;
+`available_access_r/s` descreve o acesso oferecido por ela;
+`effective_access_r/s` registra a varredura efetiva. O PHJ sempre particiona ambas as entradas, portanto
+não executa busca pontual pelo índice. `theoretical_base_io` mantém a estimativa
+simples `3 * (páginas R + páginas S)`; as contagens medidas vêm do Buffer Pool e
+incluem temporários. Consulte `validation_status` e `result_checksum` para
+confirmar que cada organização produziu os mesmos pares.
+
+Na raiz do repositório, execute os quatro cenários separadamente:
+
+```powershell
+python -m bancada.phj --organizations heap-heap --output results/phj_heap_heap.csv
+python -m bancada.phj --organizations bplus-heap --output results/phj_bplus_heap.csv
+python -m bancada.phj --organizations bplus-bplus --output results/phj_bplus_bplus.csv
+python -m bancada.phj --organizations bplus-hash --output results/phj_bplus_hash.csv
+```
+
+Ou gere um CSV comparativo com a mesma seed e os mesmos tamanhos:
+
+```powershell
+python -m bancada.phj --organizations heap-heap bplus-heap bplus-bplus bplus-hash --output results/phj_organizacoes.csv
+```
+
+O comando original `python -m bancada.phj --output results/partition_hash_join_initial.csv`
+continua executando apenas Heap + Heap.
+
+### Validação com SQLite (28/11/2026)
+
+Execute `python -m unittest tests.test_phj_primary_integration -v` para conferir
+Heap × Heap, B+ × Heap, B+ × B+ e B+ × Hash em LRU e FIFO, tanto com 35 × 100
+como com 248 × 3.968 registros. Cada caso usa FileManager e BufferPool reais,
+carrega os mesmos dados antes da execução, decodifica as duas tuplas do PHJ e
+compara um `Counter` das seis colunas `(Aluno.*, Inscrição.*)` com o `INNER JOIN`
+do SQLite. Chaves de aluno repetidas nas inscrições testam a multiplicidade dos
+pares. Os IDs únicos de ambas as tabelas impedem duplicatas idênticas das seis
+colunas, mas o `Counter` preserva qualquer multiplicidade que apareça. O teste
+também confirma contagem de folhas, buckets com overflow, ausência de arquivos
+temporários no diretório e no catálogo e nenhuma página fixada após consumir o
+iterador.
+
+Durante esta validação, faltava `bplus-bplus` nas escolhas do comando da bancada;
+foi acrescentado. O primeiro teste emitiu `ResourceWarning` porque o contexto
+do SQLite encerrava a transação sem fechar a conexão; a função de referência
+passou a fechá-la explicitamente. Não houve diferença entre os multiconjuntos.
+Para executar toda a suíte, inclusive os testes da Árvore B+:
+`python -m unittest discover -v`. Nesta execução, os 99 testes passaram.
+
 ## Objetivo e escopo
 
 Esta bancada prepara o Partition Hash Join para uma comparação futura com Block
-Nested Loop Join e Sort-Merge Join. A etapa atual executa somente:
+Nested Loop Join e Sort-Merge Join. A matriz inicial executa:
 
 - relações armazenadas em Heap File;
 - Partition Hash Join;
@@ -11,7 +142,7 @@ Nested Loop Join e Sort-Merge Join. A etapa atual executa somente:
 - políticas LRU e FIFO;
 - três repetições por configuração.
 
-A matriz completa com os outros algoritmos e caminhos de acesso ainda não foi
+A matriz completa com os outros algoritmos ainda não foi
 implementada. O objetivo desta etapa é estabelecer um contrato comum, uma
 fronteira de medição clara e um CSV que possa ser reutilizado posteriormente.
 
