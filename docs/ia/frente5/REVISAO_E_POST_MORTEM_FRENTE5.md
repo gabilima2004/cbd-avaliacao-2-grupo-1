@@ -67,7 +67,7 @@ python docs/ia/frente5/compara_v1_v2.py                    # estresse v1 x v2
 |---|---|---|
 | Correção | Mestre–detalhe nos 3 pares, LRU e FIFO, igual ao SQLite; lados invertidos; tabelas vazias; sem correspondência; chaves repetidas dos dois lados e negativas. | Reais (buffer e heap da frente 1) |
 | Custo | Nested-loop = fórmula exata; externa é a menor; sort-merge grande–grande = 544 + 288; pequena–pequena = 16. | Reais |
-| Caminho ordenado | Sort-merge pula a ordenação do lado ordenado e registra `ordered`; nested-loop registra `scan`. | Heap real embrulhado como B+ **simulada** (a frente 2 ainda não tem código) |
+| Caminho ordenado | Sort-merge pula a ordenação do lado ordenado e registra `ordered`; nested-loop registra `scan`. | Heap real embrulhado como B+ **simulada** em `test_frente5.py`; a B+ primária real da Frente 2 é testada em `test_frente5_bancada.py` |
 | Robustez | Parar no meio sem sobrar página fixada nem corrida no pool; lote por páginas com páginas incompletas; grupo grande → `MemoriaInsuficiente`; argumentos inválidos. | Reais + tabela esparsa **simulada** |
 | Estresse | 3.968 × 3.968 com M = 3, 4 e 5 e FIFO (dezenas de lotes, corridas e merges parciais), memória máxima ≤ M; pool de só 6 páginas, com corridas expulsas e relidas. | Reais |
 
@@ -85,7 +85,7 @@ Na primeira bateria, um teste falhou por defeito do próprio teste: cada subcaso
 ## 5. Integração
 
 - **B+ primária (frente 2):** o sort-merge espera que a tabela ordenada tenha o atributo `ordem` (campo pelo qual `scan_pages()` sai em ordem) e `data_blocks`. Na bancada, a B+ real chega como `BPlusPrimarySource`; o adaptador (`bancada/frente5.py`) confere `tree.key_idx` e marca o lado como ordenado. Testado em `tests/test_frente5_bancada.py` e na campanha (B+ × B+ grande–grande: 256 transferências, nenhuma gravação).
-- **Descarte de temporários:** na `main` o buffer ainda não tem `remove_file`. A corrida usa `buffer.remove_file` se ele existir (a frente 6 propõe esse método); senão, tira os quadros do pool diretamente.
+- **Descarte de temporários:** a corrida usa `buffer.remove_file`, que a Frente 6 acrescentou ao buffer na `main`. Se ele não existir, tira os quadros do pool diretamente.
 - **Bancada (frente 6):** cada algoritmo expõe `nome`, `stats` (com `custo_teorico`) e `last_access`, que é o que a bancada precisa para o CSV.
 - Hash primário e índices secundários não mudam nenhum dos dois algoritmos: o nested-loop sempre varre, e o sort-merge só aproveita leitura já ordenada.
 

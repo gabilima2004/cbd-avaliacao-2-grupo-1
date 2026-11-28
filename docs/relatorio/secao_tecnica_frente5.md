@@ -1,7 +1,5 @@
 # Seção técnica — Frente 5: nested-loop em blocos e sort-merge
 
-> Rascunho preparado com a IA a partir do código e da campanha do repositório. Reescreva e confira cada número antes de entregar.
-
 ## 1. Escopo
 
 Esta parte implementa dois dos três algoritmos de junção pedidos no enunciado (seção 5.1): o nested-loop em blocos e o sort-merge com ordenação externa. Os dois seguem o contrato do plano, `join(esquerda, direita, campo, buffer, paginas_trabalho)`, e toda leitura e gravação passa por `buffer.pin`/`unpin`/`allocate` da Frente 1, inclusive as corridas temporárias. Os algoritmos estão em `juncoes/`, os adaptadores para a bancada da Frente 6 em `bancada/frente5.py` e a campanha em `bancada/campaign_frente5.py`.
@@ -94,6 +92,8 @@ As duas tabelas cabem nas 16 páginas: os dois algoritmos leem cada página uma 
 - Um lado em B+ tira esse lado da ordenação: 128 + 384 = 512, e o problema das 17 páginas desaparece (8 corridas + 1 + 1 = 10).
 - **B+ primária nas duas tabelas é o melhor resultado de toda a campanha: 256 transferências, só a leitura das folhas, nenhuma gravação.**
 
+![Custo estimado × medido, heap × heap](../../results/charts/frente5_estimado_x_medido.svg)
+
 ## 6. Comparação com o partition-hash join (Frente 6)
 
 Mesma bancada, mesmos dados, LRU. Fonte do PHJ: `results/phj_campanha_integrada_resumo.csv`.
@@ -106,6 +106,10 @@ Mesma bancada, mesmos dados, LRU. Fonte do PHJ: `results/phj_campanha_integrada_
 | grande–grande | heap × heap | 1.408 | **832** | 1.264 |
 | grande–grande | B+ × B+ | 1.408 | **256** | 1.268 |
 | grande–grande | hash × hash | 1.999 | **916** | 1.334 |
+
+![Grande–grande por organização](../../results/charts/frente5_grande_grande_organizacoes.svg)
+
+Os dois gráficos são gerados por `python -m bancada.graficos_frente5`, a partir dos resumos da campanha.
 
 ## 7. LRU × FIFO
 
