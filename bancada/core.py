@@ -46,6 +46,18 @@ class JoinAdapter(Protocol):
 class PartitionHashJoinAdapter:
     name = 'partition_hash_join'
 
+    def access_paths(self, request: JoinRequest, scenario: str):
+        if scenario not in ('full_scan', 'primary_secondary', 'secondary_secondary'):
+            raise ValueError(f'cenário de acesso indisponível: {scenario}')
+        # O PHJ particiona as duas relações; não usa buscas pontuais de índices.
+        def path(source):
+            if hasattr(source, 'tree'):
+                return 'bplus_leaf_scan'
+            if hasattr(source, 'table'):
+                return 'hash_full_scan'
+            return 'scan'
+        return path(request.relation_r), path(request.relation_s)
+
     def estimate_io(self, request: JoinRequest, spec: 'ExperimentSpec') -> int:
         """Referência base do PHJ; temporários e repartições podem acrescentar E/S."""
         return 3 * (spec.r_data_pages + spec.s_data_pages)

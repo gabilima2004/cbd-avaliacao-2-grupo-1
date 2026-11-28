@@ -10,8 +10,8 @@ from pathlib import Path
 
 from buffer_heap import BufferPool, FileManager, HeapFile, registro
 from arvore_b.bplustree import BPlusTree
-from hash_externo import HashPrimario
-from .sources import BPlusPrimarySource, HashPrimarySource
+from hash_externo import HashPrimario, HashSecundario
+from .sources import BPlusPrimarySource, HashPrimarySource, SecondaryHashHeapSource
 
 from .core import (MASK128, ExperimentSpec, JoinRequest,
                    PartitionHashJoinAdapter, measure_join, pair_token, write_csv)
@@ -46,6 +46,8 @@ class ExperimentConfig:
     small_size: int = 248
     large_size: int = 3968
     options: dict | None = None
+    secondary_r: str = 'none'
+    secondary_s: str = 'none'
 
 
 def generate_master_detail(r_size, s_size, seed):
@@ -76,13 +78,27 @@ def scenario_sizes(scenario, small_size, large_size):
     raise ValueError(f'cenário desconhecido: {scenario}')
 
 
-def load_relation(pool, name, rows, organization, *, key):
+def load_relation(pool, name, rows, organization, *, key, secondary='none'):
     """Persiste uma relação completa antes de iniciar qualquer medição."""
+    if secondary != 'none' and (organization, key, secondary) != (
+            'heap', 0, 'hash_unique'):
+        raise NotImplementedError(
+            'índice secundário para campo repetido ou clustering ainda indisponível')
     if organization == 'heap':
         source = HeapFile(pool, name + '.heap')
+        index = None
+        if secondary == 'hash_unique':
+            filename = name + '.secondary.hash'
+            pool.fm.open(filename, 'index')
+            table = HashPrimario(pool, filename, pool.allocate,
+                                 buckets=max(1, math.ceil(len(rows) / 31)),
+                                 campo=0, unique=True)
+            index = HashSecundario(table, source)
         for row in rows:
-            source.insert(registro.encode(*row))
-        return source
+            rid = source.insert(registro.encode(*row))
+            if index is not None:
+                index.insert(row[0], rid)
+        return SecondaryHashHeapSource(source, index) if index else source
     if organization == 'bplus':
         fields = ('aluno_id', 'dre', 'faixa_cr') if key == 0 else (
             'inscricao_id', 'aluno_id', 'turma_id')
@@ -116,7 +132,8 @@ def _access_paths(adapter, request, scenario, org_r, org_s):
     return scan(org_r), scan(org_s)
 
 
-def run_configurations(output, configurations, *, adapters=None, verbose=True):
+def run_configurations(output, configurations, *, adapters=None, verbose=True,
+                       oracle=None):
     """Uma configuração por execução; carrega relações fora de measure_join."""
     registry = ADAPTERS if adapters is None else adapters
     results = []
@@ -126,13 +143,20 @@ def run_configurations(output, configurations, *, adapters=None, verbose=True):
             raise ValueError('organização ou política desconhecida')
         if config.repetition < 1 or config.algorithm not in registry:
             raise ValueError('repetição ou algoritmo inválido')
+        org_r, org_s = config.organization.split('-')
+        if config.access_scenario == 'primary_secondary':
+            if not ((org_r != 'heap' and config.secondary_s != 'none') or
+                    (org_s != 'heap' and config.secondary_r != 'none')):
+                raise ValueError('primary_secondary exige primário de um lado e secundário do outro')
+        if config.access_scenario == 'secondary_secondary' and (
+                config.secondary_r == 'none' or config.secondary_s == 'none'):
+            raise ValueError('secondary_secondary exige dois índices secundários')
         r_size, s_size = scenario_sizes(config.scenario, config.small_size,
                                         config.large_size)
         dataset_key = (r_size, s_size, config.seed)
         if dataset_key not in datasets:
             datasets[dataset_key] = generate_master_detail(*dataset_key)
         data = datasets[dataset_key]
-        org_r, org_s = config.organization.split('-')
         factory = registry[config.algorithm]
         adapter = factory() if isinstance(factory, type) else factory
         with tempfile.TemporaryDirectory(prefix='cbd_join_') as directory:
@@ -140,9 +164,9 @@ def run_configurations(output, configurations, *, adapters=None, verbose=True):
                               config.policy)
             try:
                 relation_r = load_relation(pool, 'aluno', data.master_rows,
-                                           org_r, key=0)
+                                           org_r, key=0, secondary=config.secondary_r)
                 relation_s = load_relation(pool, 'inscricao', data.detail_rows,
-                                           org_s, key=1)
+                                           org_s, key=1, secondary=config.secondary_s)
                 pool.flush()
                 request = JoinRequest(relation_r, relation_s, 0, 1, pool,
                                       config.memory_pages, config.options or {})
@@ -151,21 +175,28 @@ def run_configurations(output, configurations, *, adapters=None, verbose=True):
                 prefix = 'phj' if config.algorithm == 'partition_hash_join' else config.algorithm
                 old_id = (config.algorithm == 'partition_hash_join'
                           and config.organization == 'heap-heap'
+                          and config.secondary_r == config.secondary_s == 'none'
                           and config.access_scenario == 'full_scan')
                 experiment_id = (
                     f'{prefix}-{config.scenario}-{config.policy.lower()}-seed{config.seed}-rep{config.repetition}'
                     if old_id else
                     f'{prefix}-{config.scenario}-{config.organization}-{config.access_scenario}-'
+                    f'idx{config.secondary_r}-{config.secondary_s}-'
                     f'{config.policy.lower()}-seed{config.seed}-mem{config.memory_pages}-rep{config.repetition}')
                 spec = ExperimentSpec(
                     experiment_id, r_size, s_size, config.buffer_pages,
                     config.memory_pages, config.policy, config.seed,
                     config.repetition, relation_r.data_blocks, relation_s.data_blocks,
-                    f'{org_r}_primary' if org_r != 'heap' else 'heap_scan',
-                    f'{org_s}_primary' if org_s != 'heap' else 'heap_scan',
+                    (f'{org_r}_primary' if org_r != 'heap' else 'heap_scan') +
+                    ('+hash_secondary_unique' if config.secondary_r != 'none' else ''),
+                    (f'{org_s}_primary' if org_s != 'heap' else 'heap_scan') +
+                    ('+bplus_secondary_nonunique' if config.secondary_s != 'none' else ''),
                     effective_r, effective_s, org_r, org_s,
                     config.access_scenario)
-                result = measure_join(adapter, request, spec, data.expected_summary)
+                # Uma validação externa opcional roda antes da medição; a
+                # própria measure_join sempre reinicia buffer e contadores.
+                expected = oracle(request, data) if oracle else data.expected_summary
+                result = measure_join(adapter, request, spec, expected)
                 results.append(result)
                 if verbose:
                     print(f'{experiment_id}: {result.validation_status}; '

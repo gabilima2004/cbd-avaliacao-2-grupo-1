@@ -1,5 +1,84 @@
 # Bancada experimental do Partition Hash Join
 
+## Campanha integrada do PHJ (28/11/2026)
+
+Execute na raiz do repositório:
+
+```powershell
+python -m unittest discover -q
+python -m unittest tests.test_phj_campaign -v
+python -m bancada.campaign
+```
+
+O último comando escreve arquivos novos, sem substituir os CSVs históricos:
+`results/phj_campanha_integrada.csv` (198 medições),
+`results/phj_campanha_integrada_resumo.csv` (66 grupos e CV de cada um),
+`results/phj_campanha_integrada_configs.json` (configurações executadas) e
+`docs/RELATORIO_CAMPANHA_PHJ.md` (cobertura, 20 grupos acima de 5% e pendências).
+O oráculo SQLite compara o multiconjunto completo das seis colunas antes de
+cada medição. O checksum de referência usado por `measure_join()` deriva do
+resultado SQLite. Buffer frio, contadores e flush seguem o contrato da bancada.
+As três repetições foram válidas em cada um dos 66 grupos; as 20 configurações
+com CV acima de 5% permanecem visíveis para análise, sem serem descartadas.
+
+## Cenários com índice secundário
+
+O enunciado exige Hash secundário para o campo UNIQUE de Aluno e B+ secundária
+sem repetição de chave nas folhas para o campo NOT UNIQUE de Inscrição. Na
+branch atual, `HashSecundario(HashPrimario, HeapFile)` permite guardar a chave
+e o RID de Aluno: a carga ocorre fora da medição, `find_rid()` recupera o RID e
+`find()` lê o registro pelo Buffer Pool. `SecondaryHashHeapSource` preserva a
+varredura do Heap para o PHJ e expõe a busca pelo índice separadamente.
+
+| Organização e predicado | Estado | Acesso efetivo do PHJ |
+|---|---|---|
+| Aluno Heap + Hash secundário UNIQUE; Inscrição B+ primária em `aluno_id` | executável (`primary_secondary`) | scan do Heap + folhas B+ |
+| Aluno B+ primária; Inscrição Heap + B+ secundária NOT UNIQUE | pendente: B+ secundária com lista de RIDs por chave repetida | indisponível |
+| Aluno Heap + Hash secundário UNIQUE; Inscrição Heap + B+ secundária NOT UNIQUE | pendente: mesma B+ secundária (`secondary_secondary`) | indisponível |
+| Aluno ou Inscrição organizados em B+/Hash com B+ secundária clustering | pendente: implementação e confirmação da semântica de clustering | indisponível |
+
+O PHJ sempre particiona a partir de `scan_pages()`; ele não executa buscas
+pontuais pelo Hash secundário. O CSV distingue `physical_organization_r/s`,
+`available_access_r/s` (inclui `+hash_secondary_unique`) e
+`effective_access_r/s` (varredura). A E/S da carga e da verificação por RID não
+entra na medição do join. Configurações sem índice secundário implementado
+falham explicitamente antes da medição, em vez de produzir linhas que sugiram
+uso de índice. A B+ primária para `aluno_id` repetido usa o desempate por
+`inscricao_id` e não substitui a B+ secundária exigida no enunciado.
+
+Exemplo de configuração JSON para o caso disponível:
+
+```json
+[{"algorithm":"partition_hash_join","organization":"heap-bplus","access_scenario":"primary_secondary","secondary_r":"hash_unique","scenario":"small-large","seed":42,"policy":"LRU","buffer_pages":32,"memory_pages":16}]
+```
+
+`python -m unittest tests.test_secondary_scenarios -v` verifica RIDs, chaves
+repetidas, E/S de dados e índice pelo Buffer Pool, a equivalência com SQLite,
+os metadados da bancada e os bloqueios explícitos das combinações pendentes.
+
+## Disponibilidade de joins e índices na branch `frente-6-hashjoin`
+
+Na revisão de integração, apenas `partition_hash_join/core.py` oferece um
+algoritmo de junção executável. Não há implementação de Block Nested Loop Join
+nem Sort-Merge Join nesta branch ou na árvore local de `origin/main`. Suas
+assinaturas e fórmulas de custo reais ainda não podem ser verificadas; por isso
+não foram criados adaptadores que simulassem os algoritmos dos colegas. Quando
+os módulos forem incorporados, seus adaptadores deverão implementar
+`execute(JoinRequest) -> JoinExecution`, `access_paths()` e `estimate_io()` com
+base nas interfaces e no acesso efetivo de cada implementação.
+
+`hash_externo.HashSecundario` oferece busca por RID sobre Heap, mas não é um
+algoritmo de join. A Árvore B+ primária expõe `scan_pages()`; o acesso
+`secondary` em `BPlusTree.find_equal/find_range` ainda lança
+`NotImplementedError`. O Hash secundário de Aluno pode estar disponível na
+configuração, mas o PHJ não consulta esse índice durante o join: os cenários
+disponíveis do PHJ usam varredura integral das fontes.
+
+`python -m unittest tests.test_phj_primary_integration -v` validou em SQLite
+Heap × Heap, B+ × Heap, B+ × B+ e B+ × Hash, inclusive o cenário pequeno de
+35 alunos × 100 inscrições em LRU e FIFO. Os pares foram comparados como
+multiconjuntos das seis colunas; a suíte completa passou com 99 testes.
+
 ## Revisão de comparabilidade
 
 `run_configurations()` prepara os dados lógicos, constrói as relações e os

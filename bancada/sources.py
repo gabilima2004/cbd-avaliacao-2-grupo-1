@@ -34,3 +34,26 @@ class HashPrimarySource:
 
     def scan_pages(self):
         yield from self.table.scan_pages()
+
+
+class SecondaryHashHeapSource:
+    """Heap de Aluno com índice Hash UNIQUE separado; scan usa apenas o heap."""
+
+    def __init__(self, heap, index):
+        self.heap = heap
+        self.index = index
+        self.buffer = heap.buffer
+        self.arquivo = heap.arquivo
+
+    @property
+    def data_blocks(self):
+        return self.heap.data_blocks
+
+    def scan_pages(self):
+        yield from self.heap.scan_pages()
+
+    def find_rid(self, key):
+        yield from self.index.find_rid(key)
+
+    def find(self, key):
+        yield from self.index.find(key)
