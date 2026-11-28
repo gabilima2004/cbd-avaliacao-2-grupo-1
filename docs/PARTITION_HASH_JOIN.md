@@ -1,5 +1,21 @@
 # Partition Hash Join
 
+## Campanha integrada da Frente 6
+
+O relatório técnico atualizado, com tabelas das 66 configurações, gráficos de
+E/S e CV, comparação com SQLite e checklist de integração, está em
+[`docs/RESULTADOS_PARTITION_HASH_JOIN.md`](RESULTADOS_PARTITION_HASH_JOIN.md).
+Ele usa somente os resultados novos de
+`results/phj_campanha_integrada.csv` e o resumo correspondente. O comando
+`python -m bancada.campaign_report` regenera as tabelas e gráficos a partir
+dos CSVs, sem executar novamente a campanha. O post-mortem atualizado está em
+`docs/ia/frente6/REVISAO_E_POST_MORTEM_FRENTE6.md`.
+
+Para reproduzir as medições antes de regenerar o relatório, execute
+`python -m bancada.campaign`; esse comando reconstrói dados/índices e valida
+os multiconjuntos contra SQLite fora do cronômetro. Os CSVs da campanha
+anterior permanecem como evidência histórica.
+
 ## Visão geral
 
 Este documento explica a implementação do **Partition Hash Join (PHJ)** feita
