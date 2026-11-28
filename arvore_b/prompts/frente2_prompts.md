@@ -210,6 +210,27 @@ A IA pediu uma decisão antes da Fase 3: reaproveitar os blocos livres (A) ou ma
 
 ---
 
-## Próximas fases (a preencher)
+## Prompts 22 a 31 – Commit da Fase 4 e ajustes de execução no Windows
 
-- Fase 5: medições e textos
+**27/11/2026, 23:32 a 23:51:** organização dos diretórios e commit da Fase 4. Dois problemas de ambiente:
+1. `ModuleNotFoundError: buffer_heap` ao rodar o script pelo botão "Run" do VS Code. A IA acrescentou aos scripts de teste a inclusão da raiz do repositório no `sys.path`.
+2. O estresse "parado" por mais de 3 minutos no Windows. Diagnóstico da IA: o `MockBuffer` bruto abre e fecha o arquivo a cada bloco (cerca de 40 mil vezes), e o antivírus inspeciona cada abertura. Correção no script de estresse: uma subclasse que mantém o arquivo aberto e conta igual ao original (contagens idênticas; o `ia_bruto/` não foi alterado). Na máquina do aluno, todos os números do estresse bateram exatamente com os da IA.
+
+---
+
+## Prompt 32 – Fase 5: medições e textos
+
+**27/11/2026, 23:51**
+
+> ok
+
+**Resposta da IA (Fase 5):**
+- `arvore_b/medicoes.py`: seleções do plano (`dre = valor`, `faixa_cr < 1`, `faixa_cr < 50` e as faixas opcionais em `aluno_id`) nas tabelas pequena e grande, com acesso primary e scan, LRU e FIFO, buffer frio, ≥ 3 repetições com CV < 5%, e uma carga quente de 1.000 buscas para comparar as políticas.
+- `arvore_b/resultados/selecoes_frente2.csv`: o CSV no formato do plano.
+- `arvore_b/review/RELATORIO_TECNICO_FRENTE2.md`: esquema físico, decisões justificadas, ocupação, estimado × medido com a explicação das diferenças, LRU × FIFO e recomendações.
+- `arvore_b/review/POST_MORTEM_FRENTE2.md`: a seção da Frente 2 para o `POST_MORTEM.md`.
+
+**Problemas encontrados pela IA durante a fase:**
+1. Com 20 valores, `dre = v` por scan deu 49 leituras contra 64 estimadas: efeito de amostragem. A amostra foi aumentada para 100 (58,3 contra 64).
+2. Arredondamento no CSV: 1 leitura de índice em 1.000 consultas aparecia como 0,00. Foram acrescentadas colunas com os totais.
+3. Um número da Fase 3 (`faixa_cr >= 50`) foi citado com dados de outro gerador e corrigido ao ser remedido com a base da Fase 5.
