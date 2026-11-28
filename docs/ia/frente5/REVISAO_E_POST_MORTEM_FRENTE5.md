@@ -33,7 +33,7 @@ Fonte: `bench_v2_lru.txt`. Com FIFO os números são os mesmos (`bench_v2_fifo.t
 | Sort-merge | pequena–pequena | 16 | 16 + 0 | Um lado fica na memória. A corrida de 8 páginas do outro nunca sai do pool de 32 páginas e é descartada sem gravar. |
 | Sort-merge | pequena–grande | 392 | 270 + 136 = 406 | O livro supõe 15 páginas para cada merge. Aqui os dois lados dividem 16: as 8 páginas da tabela pequena não cabem ao lado das 8 corridas da grande + 1 de saída, então ela vira uma corrida (+8 gravações, +8 leituras). Algumas páginas ainda estão no pool quando são relidas. |
 | Sort-merge | grande–grande | 768 | 544 + 288 = 832 | Mesma causa: 8 + 8 corridas + 1 saída = 17 > 16. A revisão junta só as 2 menores corridas (16 + 16 páginas: +32 leituras, +32 gravações) em vez de um passo inteiro. |
-| Sort-merge, Aluno já ordenado (B+ simulada) | grande–grande | 128 + 384 = 512 | resultado e custo teórico conferidos em `test_caminho_ordenado_pula_a_ordenacao`; E/S só com a B+ real | O lado ordenado não gera corridas. |
+| Sort-merge, Aluno em B+ primária | grande–grande | 128 + 384 = 512 | 383 + 128 = 511 com a B+ real, na bancada (`results/frente5_campanha.csv`) | O lado ordenado não gera corridas. |
 
 ## 3. Code review do código bruto (v1)
 
@@ -81,16 +81,16 @@ Estresse v1 × v2 (`estresse_v1_v2.txt`, sort-merge, leituras + gravações / re
 
 Na primeira bateria, um teste falhou por defeito do próprio teste: cada subcaso reabria o mesmo arquivo `aluno` e somava registros. Corrigi o teste (pasta nova por medição), e não o resultado esperado.
 
-## 5. Depende da integração
+## 5. Integração
 
-- **B+ primária (frente 2):** o sort-merge espera que a tabela ordenada tenha o atributo `ordem` (campo pelo qual `scan_pages()` sai em ordem) e `data_blocks`. Por enquanto, testado com uma B+ simulada.
+- **B+ primária (frente 2):** o sort-merge espera que a tabela ordenada tenha o atributo `ordem` (campo pelo qual `scan_pages()` sai em ordem) e `data_blocks`. Na bancada, a B+ real chega como `BPlusPrimarySource`; o adaptador (`bancada/frente5.py`) confere `tree.key_idx` e marca o lado como ordenado. Testado em `tests/test_frente5_bancada.py` e na campanha (B+ × B+ grande–grande: 256 transferências, nenhuma gravação).
 - **Descarte de temporários:** na `main` o buffer ainda não tem `remove_file`. A corrida usa `buffer.remove_file` se ele existir (a frente 6 propõe esse método); senão, tira os quadros do pool diretamente.
 - **Bancada (frente 6):** cada algoritmo expõe `nome`, `stats` (com `custo_teorico`) e `last_access`, que é o que a bancada precisa para o CSV.
 - Hash primário e índices secundários não mudam nenhum dos dois algoritmos: o nested-loop sempre varre, e o sort-merge só aproveita leitura já ordenada.
 
 ## 6. Trecho para o POST_MORTEM.md
 
-> **Frente 5 — junções.** A primeira versão da IA dava o resultado certo (igual ao SQLite) nos três pares de tabelas. O defeito estava no custo, não no resultado. Os testes funcionais passavam; foi a comparação com a fórmula do livro que mostrou o problema. O sort-merge fazia 1.298 transferências onde o livro prevê 768, porque gravava corridas desnecessárias e fazia um passo de merge a mais nos dois lados. Ele também fazia 17.682 requisições ao buffer, uma por registro, por usar o heap como arquivo de corrida. O nested-loop contava o lote em registros e, com páginas incompletas, passava da área reservada. A versão revisada fica em 832 transferências: a diferença para o livro vem de os dois lados dividirem as 16 páginas no merge final, o que o livro não considera. O nested-loop bate exatamente com a fórmula. Não foi testado: NOT UNIQUE × NOT UNIQUE com grupos maiores que a memória livre (gera erro explícito) e a integração com a B+ primária real.
+> **Frente 5 — junções.** A primeira versão da IA dava o resultado certo (igual ao SQLite) nos três pares de tabelas. O defeito estava no custo, não no resultado. Os testes funcionais passavam; foi a comparação com a fórmula do livro que mostrou o problema. O sort-merge fazia 1.298 transferências onde o livro prevê 768, porque gravava corridas desnecessárias e fazia um passo de merge a mais nos dois lados. Ele também fazia 17.682 requisições ao buffer, uma por registro, por usar o heap como arquivo de corrida. O nested-loop contava o lote em registros e, com páginas incompletas, passava da área reservada. A versão revisada fica em 832 transferências: a diferença para o livro vem de os dois lados dividirem as 16 páginas no merge final, o que o livro não considera. O nested-loop bate exatamente com a fórmula. Não foi testado: NOT UNIQUE × NOT UNIQUE com grupos maiores que a memória livre (gera erro explícito) e o cenário com índice secundário nas duas tabelas, que depende da B+ secundária. Com a B+ primária real, na bancada, o sort-merge pula a ordenação: B+ × B+ grande–grande custa 256 transferências, o menor valor da campanha.
 >
 > [completar pelo integrante: o que eu entendi revisando o código; o que eu faria diferente ao usar IA nesta parte]
 
