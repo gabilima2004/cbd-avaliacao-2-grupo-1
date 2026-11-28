@@ -168,8 +168,25 @@ A IA pediu uma decisão antes da Fase 3: reaproveitar os blocos livres (A) ou ma
 
 ---
 
+## Prompts 10 a 12 – Integração com a Frente 1 e Fase 3 (refatoração)
+
+**27/11/2026, 22:46:** envio do `buffer.py` da Frente 1 (sem texto).
+→ A IA comparou a API real com o `MockBuffer`: `pin`/`unpin` compatíveis; o D4 não existe no buffer real; `allocate()` substitui `pin_new`; é preciso decidir como separar as leituras de dados e de índice; e falta ver o `files.py`.
+
+**27/11/2026, 22:47:** envio do `files.py` da Frente 1, com o texto:
+
+> pode escolher
+
+→ A IA escolheu (1) **lista livre de blocos** (opção A do D7) e (2) **dois arquivos por tabela** (`.dat` com as folhas, `.idx` com os internos), para usar a separação por kind das métricas da Frente 1. Gerou a versão refatorada:
+- `arvore_b/bplustree.py`: versão corrigida, com marcas `[Dn]` em cada correção.
+- `verifica_fase3.py`: repete as sondas da Fase 2 na versão nova (13/13 OK).
+- `arvore_b/review/ANTES_DEPOIS_FASE3.md`: tabela antes → depois.
+
+**Defeito introduzido pela própria IA na refatoração (N1):** ao separar os arquivos, o teste `leaf == self.root` passou a comparar números de bloco de arquivos diferentes, e a fusão deixava de acontecer. O estresse detectou o erro no passo 127; a correção foi `self.height == 1`. Depois disso, a bateria passou a verificar os invariantes a cada operação.
+
+---
+
 ## Próximas fases (a preencher)
 
-- Fase 3: refatoração
-- Fase 4: testes
+- Fase 4: testes (unittest)
 - Fase 5: medições e textos
