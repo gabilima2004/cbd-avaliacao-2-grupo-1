@@ -20,6 +20,18 @@ class BPlusPrimarySource:
         for rows in self.tree.scan_pages():
             yield [registro.encode(*row) for row in rows]
 
+    @property
+    def last_access(self):
+        return self.tree.ultimo_acesso
+
+    def find_equal(self, campo, valor, acesso='primary'):
+        rows = self.tree.find_equal(self.tree.fields[campo], valor, acesso)
+        return (registro.encode(*row) for row in rows)
+
+    def find_range(self, campo, limite, operador, acesso='primary'):
+        rows = self.tree.find_range(self.tree.fields[campo], limite, operador, acesso)
+        return (registro.encode(*row) for row in rows)
+
 
 class HashPrimarySource:
     def __init__(self, table: HashPrimario):
@@ -36,8 +48,8 @@ class HashPrimarySource:
         yield from self.table.scan_pages()
 
 
-class SecondaryHashHeapSource:
-    """Heap de Aluno com índice Hash UNIQUE separado; scan usa apenas o heap."""
+class SecondaryHeapSource:
+    """Heap com índice separado; o scan percorre somente o heap."""
 
     def __init__(self, heap, index):
         self.heap = heap

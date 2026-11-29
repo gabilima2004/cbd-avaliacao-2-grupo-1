@@ -10,16 +10,16 @@ from bancada.phj import ExperimentConfig, run_configurations
 
 class CampaignTests(unittest.TestCase):
     def test_all_available_layouts_and_sqlite_oracle(self):
-        self.assertEqual(len(AVAILABLE), 11)
-        self.assertEqual(len(list(configurations())), 198)
+        self.assertEqual(len(AVAILABLE), 20)
+        self.assertEqual(len(list(configurations())), 360)
         with tempfile.TemporaryDirectory() as directory:
             oracle = SQLiteOracle()
             configs = [ExperimentConfig(organization=organization,
                                         access_scenario=access,
-                                        secondary_r=secondary,
+                                        secondary_r=secondary_r, secondary_s=secondary_s,
                                         small_size=12, buffer_pages=5,
                                         memory_pages=3)
-                       for organization, access, secondary in AVAILABLE]
+                       for organization, access, secondary_r, secondary_s in AVAILABLE]
             results = run_configurations(Path(directory) / 'small.csv', configs,
                                          oracle=oracle, verbose=False)
             self.assertEqual(oracle.validations, len(AVAILABLE))

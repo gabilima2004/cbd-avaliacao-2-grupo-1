@@ -17,8 +17,8 @@ class NestedLoopBlocos:
     nome = 'nested_loop_blocos'
 
     def __init__(self, buffer, paginas_trabalho=16):
-        if paginas_trabalho < 3:
-            raise ValueError('paginas_trabalho deve ser >= 3')
+        if paginas_trabalho < 3 or (buffer is not None and paginas_trabalho > buffer.capacity):
+            raise ValueError('paginas_trabalho deve estar entre 3 e a capacidade do buffer')
         self.buffer = buffer
         self.M = paginas_trabalho
         self.stats = {}

@@ -51,6 +51,8 @@ class PartitionHashJoinAdapter:
             raise ValueError(f'cenário de acesso indisponível: {scenario}')
         # O PHJ particiona as duas relações; não usa buscas pontuais de índices.
         def path(source):
+            if hasattr(source, 'primary'):
+                return 'clustered_data_scan'
             if hasattr(source, 'tree'):
                 return 'bplus_leaf_scan'
             if hasattr(source, 'table'):

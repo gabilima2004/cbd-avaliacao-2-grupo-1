@@ -67,13 +67,14 @@ class SQLiteOracleFrente5:
 
 def configurations(algorithm, repetitions=3):
     for scenario in ('small-small', 'small-large', 'large-large'):
-        for organization, access, secondary in AVAILABLE:
+        for organization, access, secondary_r, secondary_s in AVAILABLE:
             for policy in ('LRU', 'FIFO'):
                 for repetition in range(1, repetitions + 1):
                     yield ExperimentConfig(
                         algorithm=algorithm, organization=organization,
                         scenario=scenario, access_scenario=access,
-                        secondary_r=secondary, seed=42, policy=policy,
+                        secondary_r=secondary_r, secondary_s=secondary_s,
+                        seed=42, policy=policy,
                         buffer_pages=32, memory_pages=16, repetition=repetition)
 
 

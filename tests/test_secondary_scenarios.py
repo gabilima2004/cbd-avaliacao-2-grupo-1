@@ -1,14 +1,16 @@
-"""Hash secundário UNIQUE de Aluno e limites dos índices ainda ausentes."""
+"""Índices secundários reais e caminhos efetivos das junções."""
 
 from collections import Counter
 from pathlib import Path
 import tempfile
 import unittest
 
-from bancada import JoinRequest, PartitionHashJoinAdapter, measure_join
-from bancada.phj import (ExperimentConfig, generate_master_detail,
+from bancada import JoinRequest, PartitionHashJoinAdapter
+from bancada.phj import (ADAPTERS, ExperimentConfig, generate_master_detail,
                          load_relation, run_configurations)
+from bancada.campaign import sqlite_multiset, summary_of_pairs
 from buffer_heap import BufferPool, FileManager, registro
+from indice_bmais.clustered import ClusteredSecondary
 from tests.test_phj_primary_integration import sqlite_pairs
 
 
@@ -72,21 +74,65 @@ class SecondaryScenarioTests(unittest.TestCase):
             self.assertEqual(result.pinned_pages_after, 0)
             self.assertTrue(result.temporary_files_cleaned)
 
-    def test_nonunique_and_clustering_combinations_are_explicitly_blocked(self):
+    def test_real_nonunique_and_two_secondary_indexes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = generate_master_detail(8, 35, 42)
+            with BufferPool(FileManager(directory), 5, 'FIFO') as pool:
+                detail = load_relation(pool, 'inscricao', data.detail_rows, 'heap',
+                                       key=1, secondary='bplus_nonunique')
+                for key in (0, 4, 7):
+                    rows = [registro.decode(raw) for raw in detail.find(key)]
+                    self.assertCountEqual(rows, [row for row in data.detail_rows if row[1] == key])
+                self.assertEqual(pool.pinned_count(), 0)
+
+            configs = [ExperimentConfig(organization=organization, access_scenario=scenario,
+                                        algorithm=algorithm, secondary_r=secondary_r,
+                                        secondary_s='bplus_nonunique',
+                                        small_size=8, buffer_pages=5, memory_pages=3)
+                       for organization, scenario, secondary_r in (
+                           ('bplus-heap', 'primary_secondary', 'none'),
+                           ('hash-heap', 'primary_secondary', 'none'),
+                           ('heap-heap', 'secondary_secondary', 'hash_unique'))
+                       for algorithm in ADAPTERS]
+            results = run_configurations(Path(directory) / 'secondary.csv', configs,
+                                         verbose=False,
+                                         oracle=lambda _, data: summary_of_pairs(sqlite_multiset(data)))
+            for result in results:
+                self.assertEqual(result.validation_status, 'ok')
+                self.assertEqual(result.available_access_s, 'heap_scan+bplus_secondary_nonunique')
+                expected_access = 'scan+sort' if result.algorithm == 'sort_merge_join' else 'scan'
+                self.assertEqual(result.effective_access_s, expected_access)
+                self.assertEqual(result.pinned_pages_after, 0)
+
+    def test_clustered_rows_are_physically_grouped_and_persist(self):
+        rows = [(i, i % 3, 64 - i % 64) for i in range(150)]
+        for organization in ('bplus', 'hash'):
+            for policy in ('LRU', 'FIFO'):
+                with self.subTest(organization=organization, policy=policy), tempfile.TemporaryDirectory() as directory:
+                    with BufferPool(FileManager(directory), 3, policy) as pool:
+                        source = load_relation(pool, 'inscricao', rows, organization,
+                                               key=1, secondary='bplus_clustering')
+                        original = [registro.decode(raw) for page in source.primary.scan_pages()
+                                    for raw in page]
+                        self.assertCountEqual(original, rows)
+                    with BufferPool(FileManager(directory), 3, policy) as pool:
+                        index = ClusteredSecondary(pool, 'inscricao.secondary')
+                        ordered = [registro.decode(raw) for page in index.scan_pages() for raw in page]
+                        self.assertEqual(ordered, sorted(rows, key=lambda row: row[1]))
+                        rids = list(index.find_rid(1))
+                        self.assertEqual(len(rids), 50)
+                        self.assertEqual(len({rid.bloco for rid in rids}), 3)
+                        self.assertEqual(index.validate(check_records=True)['distinct_keys'], 3)
+                        pool.drop_all()
+                        pool.reset_stats()
+                        self.assertCountEqual([registro.decode(raw) for raw in index.find(1)],
+                                              [row for row in rows if row[1] == 1])
+                        self.assertEqual(pool.stats()['reads_by_kind']['data'], 3)
+                        self.assertEqual(pool.pinned_count(), 0)
+
+    def test_clustering_option_is_for_primary_bplus_or_hash(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'pending.csv'
-            with self.assertRaisesRegex(NotImplementedError, 'campo repetido'):
-                run_configurations(output, [ExperimentConfig(
-                    organization='bplus-heap',
-                    access_scenario='primary_secondary',
-                    secondary_s='bplus_nonunique', small_size=8)],
-                    verbose=False)
-            with self.assertRaisesRegex(NotImplementedError, 'campo repetido'):
-                run_configurations(output, [ExperimentConfig(
-                    organization='heap-heap',
-                    access_scenario='secondary_secondary',
-                    secondary_r='hash_unique', secondary_s='bplus_nonunique',
-                    small_size=8)], verbose=False)
             with self.assertRaisesRegex(NotImplementedError, 'clustering'):
                 run_configurations(output, [ExperimentConfig(
                     organization='hash-heap',
