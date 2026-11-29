@@ -1,0 +1,17 @@
+COMANDO: python tests/bench_frente5.py FIFO
+
+nested_loop_blocos   pequena-pequena  FIFO ok=True pares=248 L=16 G=0 req=16 teorico=16 fixadas=0
+    {'externa': 'esquerda', 'lotes_externos': 1, 'varreduras_internas': 1, 'pares': 248, 'max_paginas_lote': 8, 'custo_teorico': 16} acesso={'esquerda': 'scan', 'direita': 'scan'}
+nested_loop_blocos   pequena-grande   FIFO ok=True pares=3968 L=136 G=0 req=136 teorico=136 fixadas=0
+    {'externa': 'esquerda', 'lotes_externos': 1, 'varreduras_internas': 1, 'pares': 3968, 'max_paginas_lote': 8, 'custo_teorico': 136} acesso={'esquerda': 'scan', 'direita': 'scan'}
+nested_loop_blocos   grande-grande    FIFO ok=True pares=3968 L=1408 G=0 req=1408 teorico=1408 fixadas=0
+    {'externa': 'esquerda', 'lotes_externos': 10, 'varreduras_internas': 10, 'pares': 3968, 'max_paginas_lote': 14, 'custo_teorico': 1408} acesso={'esquerda': 'scan', 'direita': 'scan'}
+sort_merge           pequena-pequena  FIFO ok=True pares=248 L=16 G=0 req=32 teorico=16 fixadas=0
+    {'corridas_iniciais': {'esquerda': 1, 'direita': 0}, 'merges_parciais': 0, 'paginas_temp_gravadas': 8, 'lado_em_memoria': 'direita', 'max_paginas_memoria': 10, 'pares': 248, 'custo_teorico': 16} acesso={'esquerda': 'scan', 'direita': 'scan'}
+sort_merge           pequena-grande   FIFO ok=True pares=3968 L=270 G=136 req=408 teorico=392 fixadas=0
+    {'corridas_iniciais': {'esquerda': 1, 'direita': 8}, 'merges_parciais': 0, 'paginas_temp_gravadas': 136, 'lado_em_memoria': None, 'max_paginas_memoria': 16, 'pares': 3968, 'custo_teorico': 392} acesso={'esquerda': 'scan', 'direita': 'scan'}
+sort_merge           grande-grande    FIFO ok=True pares=3968 L=544 G=288 req=832 teorico=768 fixadas=0
+    {'corridas_iniciais': {'esquerda': 8, 'direita': 8}, 'merges_parciais': 1, 'paginas_temp_gravadas': 288, 'lado_em_memoria': None, 'max_paginas_memoria': 16, 'pares': 3968, 'custo_teorico': 768} acesso={'esquerda': 'scan', 'direita': 'scan'}
+FALHAS 0
+
+EXIT_CODE=0

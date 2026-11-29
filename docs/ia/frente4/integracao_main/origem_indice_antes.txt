@@ -1,0 +1,18 @@
+COMANDO: python -m unittest tests.test_integracao_frente4.TestRegressoesBMaisReal.test_reorganize_nao_permite_reabrir_indice_da_outra_origem -v
+
+test_reorganize_nao_permite_reabrir_indice_da_outra_origem (tests.test_integracao_frente4.TestRegressoesBMaisReal.test_reorganize_nao_permite_reabrir_indice_da_outra_origem) ... FAIL
+
+======================================================================
+FAIL: test_reorganize_nao_permite_reabrir_indice_da_outra_origem (tests.test_integracao_frente4.TestRegressoesBMaisReal.test_reorganize_nao_permite_reabrir_indice_da_outra_origem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\cecil\cbd-avaliacao-2-grupo-1\tests\test_integracao_frente4.py", line 69, in test_reorganize_nao_permite_reabrir_indice_da_outra_origem
+    with self.assertRaises(StaleIndexError):
+AssertionError: StaleIndexError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)
+
+EXIT_CODE=1

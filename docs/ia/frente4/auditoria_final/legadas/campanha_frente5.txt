@@ -1,0 +1,5 @@
+COMANDO: python -m bancada.campaign_frente5 --output C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\frente5.csv --metrics C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\frente5_metricas.csv --summary C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\frente5_resumo.csv --configs C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\frente5_configs.json
+
+396 medições válidas; 132 configurações; 396 comparações com SQLite; 111 com CV de tempo > 5%; CSV: C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\frente5.csv
+
+EXIT_CODE=0

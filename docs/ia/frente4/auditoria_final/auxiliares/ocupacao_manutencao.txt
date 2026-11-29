@@ -1,0 +1,5 @@
+COMANDO: python tests/bench_manutencao.py --saida docs/ia/frente4/auditoria_final/auxiliares/manutencao.csv
+
+MANUTENCAO=20; ESTADOS=60; OCUPACAO_ANTES_DEPOIS=OK; SQLITE=OK; PINS=0
+
+EXIT_CODE=0

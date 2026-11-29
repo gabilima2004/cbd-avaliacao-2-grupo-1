@@ -1,0 +1,36 @@
+COMANDO: python verifica_fase3.py
+
+Sondas da Fase 2 repetidas na versao refatorada
+----------------------------------------------------------------------
+D1   OK     | antes: fill=0.7 n=25 -> folhas com 12 e 13 (< 16)
+            depois: 5 cargas (fill 0.5 a 1.0): 0 violacoes
+D2   OK     | antes: Scan = [(5,50),(7,0)], n_records=2 (registro fantasma)
+            depois: Scan = [(5, 50)], n_records=1
+D3   OK     | antes: 1 pin pendente apos a excecao
+            depois: 0 pins pendentes
+D3b  OK     | antes: buffer de 2 paginas: BufferFullError e pins presos
+            depois: excecao=None, pins pendentes=0
+D4   OK     | antes: 133 requisicoes vs 2 acertos+faltas
+            depois: 260 requisicoes vs 260 acertos+faltas
+D5   OK     | antes: 3968 registros: 4096 requisicoes, 128 leituras
+            depois: 3968 registros: 128 requisicoes, 128 leituras
+D6   OK     | antes: cursor lia bloco FREE como folha (certo por sorte)
+            depois: cursor reposicionado: correto
+D7   OK     | antes: 556 blocos, 370 FREE (3968 registros)
+            depois: 186 blocos (185 dat + 1 idx), 0 FREE
+D8   OK     | antes: cabecalho com 4 blocos, arquivo com 29
+            depois: recusado com RuntimeError
+D9   OK     | antes: Reorganize: list(Scan()) com a tabela inteira em memoria
+            depois: streaming: 3968 registros, invariantes OK
+D10  OK     | antes: insercao crescente: 248 folhas (52%)
+            depois: 248 folhas (52%) - NAO corrigido; mitigado por Reorganize
+D11  OK     | antes: 11,3 us por descida (no interno inteiro desempacotado)
+            depois: 9.2 us por descida
+     estresse unique     -> OK | pins: 0 | {'variante': 'unique', 'campo_chave': 'id', 'registros': 153, 'altura': 5, 'folhas': 57, 'internos': 34, 'blocos_free': 10, 'blocos_dat': 65, 'blocos_idx': 37, 'blocos_total': 102, 'leaf_cap': 4, 'fanout': 4}
+     estresse not_unique -> OK | pins: 0 | {'variante': 'not_unique', 'campo_chave': 'k', 'registros': 116, 'altura': 5, 'folhas': 45, 'internos': 30, 'blocos_free': 24, 'blocos_dat': 63, 'blocos_idx': 37, 'blocos_total': 100, 'leaf_cap': 4, 'fanout': 4}
+S10  OK     | antes: 5000 ops por variante: OK
+            depois: 5000 ops por variante + invariantes novos
+
+Resumo: 13/13 verificacoes OK
+
+EXIT_CODE=0

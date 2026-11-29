@@ -1,0 +1,6 @@
+                                removed = (source.tree.Delete(row[key], None if key == 0 else row[0])
+                                           if hasattr(source, 'tree') else
+                                           source.tabela.delete(row[key], raw)
+                                           if isinstance(source, HashComRID) else source.delete(rid))
+                                if not removed:
+                                    raise AssertionError('registro não foi excluído')

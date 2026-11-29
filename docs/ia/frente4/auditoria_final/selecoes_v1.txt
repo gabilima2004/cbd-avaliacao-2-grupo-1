@@ -1,0 +1,17 @@
+COMANDO: python tests/bench_frente4.py --saida docs/ia/frente4/auditoria_final/selecoes_v1.csv
+
+Traceback (most recent call last):
+  File "C:\Users\cecil\cbd-avaliacao-2-grupo-1\tests\bench_frente4.py", line 271, in <module>
+    main()
+  File "C:\Users\cecil\cbd-avaliacao-2-grupo-1\tests\bench_frente4.py", line 247, in main
+    output.extend(run_config(n, policy, organization))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cecil\cbd-avaliacao-2-grupo-1\tests\bench_frente4.py", line 151, in run_config
+    lower, upper, formula = bplus_cost(bplus, limit, is_hash, op)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cecil\cbd-avaliacao-2-grupo-1\tests\bench_frente4.py", line 50, in bplus_cost
+    descent = index.height - 1
+              ^^^^^^^^^^^^
+AttributeError: 'BMaisSecundario' object has no attribute 'height'
+
+EXIT_CODE=1

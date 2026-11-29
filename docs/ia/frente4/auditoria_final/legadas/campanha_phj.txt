@@ -1,0 +1,5 @@
+COMANDO: python -m bancada.campaign --output C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\phj.csv --summary C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\phj_resumo.csv --report C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\phj_relatorio.md --configs C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\phj_configs.json
+
+198 medições válidas; 66 configurações; 60 com CV > 5%; CSV: C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\phj.csv; resumo: C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\phj_resumo.csv; relatório: C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\legadas\phj_relatorio.md
+
+EXIT_CODE=0

@@ -1,0 +1,12 @@
+COMANDO: python -m unittest tests.test_integracao_frente4.TestRegressoesBMaisReal -v
+
+test_codec_e_campos_da_bplus_real (tests.test_integracao_frente4.TestRegressoesBMaisReal.test_codec_e_campos_da_bplus_real) ... ok
+test_indice_recusa_rids_movidos_antes_do_primeiro_resultado (tests.test_integracao_frente4.TestRegressoesBMaisReal.test_indice_recusa_rids_movidos_antes_do_primeiro_resultado) ... ok
+test_reorganize_nao_permite_reabrir_indice_da_outra_origem (tests.test_integracao_frente4.TestRegressoesBMaisReal.test_reorganize_nao_permite_reabrir_indice_da_outra_origem) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.019s
+
+OK
+
+EXIT_CODE=0

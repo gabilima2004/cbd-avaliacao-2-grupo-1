@@ -1,0 +1,31 @@
+def bplus_cost(index, limit, hash_base, op='<'):
+    """Diagnóstico fora da medição: L folhas, P listas, D dados distintos, R RIDs."""
+    block, leaves, posts, records, data = index.first_leaf, 0, 0, 0, set()
+    stop, descent = False, 0
+    if op in ('>', '>='):
+        block, _, _ = index._descend(limit)
+        descent = index.height - 1
+    while block and not stop:
+        node = index._read(block)
+        leaves += 1
+        for entry in node.entries:
+            if not OPS[op](entry.key, limit):
+                if op in ('<', '<='):
+                    stop = True
+                    break
+                continue
+            records += entry.count
+            for rid in index._rids(entry):
+                data.add(rid.bloco)
+            posting = entry.head
+            while posting:
+                posts += 1
+                posting = index._read(posting).next
+        block = node.next
+    lower = descent + leaves + posts + len(data) + int(hash_base and records > 0)
+    # Uma folha da descida pode ser relida após expulsão durante as listas/RIDs.
+    upper = descent + leaves + int(op in ('>', '>=')) + posts + records * (2 if hash_base else 1)
+    formula = 'H+L+P+D <= custo <= H+L+P+R+releitura_folha'
+    if hash_base:
+        formula = 'H+L+P+D+cabecalho_hash <= custo <= H+L+P+2R+releitura_folha'
+    return lower, upper, formula

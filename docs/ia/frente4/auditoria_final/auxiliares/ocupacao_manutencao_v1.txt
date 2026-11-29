@@ -1,0 +1,16 @@
+COMANDO: python tests/bench_manutencao.py --saida docs/ia/frente4/auditoria_final/auxiliares/manutencao.csv
+
+Traceback (most recent call last):
+  File "C:\Users\cecil\cbd-avaliacao-2-grupo-1\tests\bench_manutencao.py", line 117, in <module>
+    main()
+  File "C:\Users\cecil\cbd-avaliacao-2-grupo-1\tests\bench_manutencao.py", line 106, in main
+    rows = [row for n in (248, 3968) for policy in ('LRU', 'FIFO')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cecil\cbd-avaliacao-2-grupo-1\tests\bench_manutencao.py", line 107, in <listcomp>
+    for organization in ORGANIZATIONS for row in run_case(n, policy, organization)]
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cecil\cbd-avaliacao-2-grupo-1\tests\bench_manutencao.py", line 64, in run_case
+    raise AssertionError('registro não foi excluído')
+AssertionError: registro não foi excluído
+
+EXIT_CODE=1

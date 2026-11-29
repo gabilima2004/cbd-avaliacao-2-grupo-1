@@ -1,0 +1,9 @@
+COMANDO: python tests/bench_integracao_frente4.py --saida C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\joins.csv
+
+partition_hash_join: 270 medicoes; SQLite NATURAL JOIN multiconjunto=OK
+block_nested_loop_join: 270 medicoes; SQLite NATURAL JOIN multiconjunto=OK
+sort_merge_join: 270 medicoes; SQLite NATURAL JOIN multiconjunto=OK
+CENARIOS=270; MEDICOES=810; SQLITE_EXATO=810; PEQUENA=248; GRANDE=3968; CLASSIFICACAO_FISICA=OK; ACESSOS_A_B_C_D_E=OK; NATURAL_JOIN=OK; PINS=0; TEMPORARIOS_LIMPOS=OK; VARIACAO_IO<5%=OK
+EXIT_CODE=0
+
+EXIT_CODE=0

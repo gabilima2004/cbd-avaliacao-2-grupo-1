@@ -1,0 +1,57 @@
+COMANDO: python tests/validar_entrega.py --interno medicoes-bplus --saida C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\auxiliares
+
+Medicoes da Frente 2 (selecoes sobre a B+ primaria)
+  tabela pequena ( 248 registros)  politica LRU ...
+  tabela pequena ( 248 registros)  politica FIFO ...
+  tabela grande  (3968 registros)  politica LRU ...
+  tabela grande  (3968 registros)  politica FIFO ...
+
+tabela   pol.  organizacao              predicado                    acesso efetivo             resp. estim. medido   taxa reps/cv
+pequena  LRU   or dre                   dre = valor (media de 100)   primary:descida              1.0      2    2.0    0.0   3/0.0
+pequena  LRU   or aluno_id              dre = valor (media de 100)   scan                         1.0    4.0   4.37    0.0   3/0.0
+pequena  LRU   or faixa_cr              faixa_cr < 1                 primary:primeira_folha       3.0      1    1.0    0.0   3/0.0
+pequena  LRU   or aluno_id              faixa_cr < 1                 scan                         3.0      8    8.0    0.0   3/0.0
+pequena  LRU   or faixa_cr              faixa_cr < 50                primary:primeira_folha     128.0      5    5.0    0.0   3/0.0
+pequena  LRU   or aluno_id              faixa_cr < 50                scan                       128.0      8    8.0    0.0   3/0.0
+pequena  LRU   or aluno_id              aluno_id <= 2                primary:primeira_folha       2.0      1    1.0    0.0   3/0.0
+pequena  LRU   or dre                   aluno_id <= 2                scan                         2.0      8    8.0    0.0   3/0.0
+pequena  LRU   or aluno_id              aluno_id <= 124              primary:primeira_folha     124.0      4    5.0    0.0   3/0.0
+pequena  LRU   or dre                   aluno_id <= 124              scan                       124.0      8    8.0    0.0   3/0.0
+pequena  LRU   or dre                   1000 x dre = valor sem esvaz primary:descida              1.0      2  0.009 0.9955   3/0.0
+pequena  FIFO  or dre                   dre = valor (media de 100)   primary:descida              1.0      2    2.0    0.0   3/0.0
+pequena  FIFO  or aluno_id              dre = valor (media de 100)   scan                         1.0    4.0   4.37    0.0   3/0.0
+pequena  FIFO  or faixa_cr              faixa_cr < 1                 primary:primeira_folha       3.0      1    1.0    0.0   3/0.0
+pequena  FIFO  or aluno_id              faixa_cr < 1                 scan                         3.0      8    8.0    0.0   3/0.0
+pequena  FIFO  or faixa_cr              faixa_cr < 50                primary:primeira_folha     128.0      5    5.0    0.0   3/0.0
+pequena  FIFO  or aluno_id              faixa_cr < 50                scan                       128.0      8    8.0    0.0   3/0.0
+pequena  FIFO  or aluno_id              aluno_id <= 2                primary:primeira_folha       2.0      1    1.0    0.0   3/0.0
+pequena  FIFO  or dre                   aluno_id <= 2                scan                         2.0      8    8.0    0.0   3/0.0
+pequena  FIFO  or aluno_id              aluno_id <= 124              primary:primeira_folha     124.0      4    5.0    0.0   3/0.0
+pequena  FIFO  or dre                   aluno_id <= 124              scan                       124.0      8    8.0    0.0   3/0.0
+pequena  FIFO  or dre                   1000 x dre = valor sem esvaz primary:descida              1.0      2  0.009 0.9955   3/0.0
+grande   LRU   or dre                   dre = valor (media de 100)   primary:descida              1.0      2    2.0    0.0   3/0.0
+grande   LRU   or aluno_id              dre = valor (media de 100)   scan                         1.0   64.0   58.3    0.0   3/0.0
+grande   LRU   or faixa_cr              faixa_cr < 1                 primary:primeira_folha      38.0      2    2.0    0.0   3/0.0
+grande   LRU   or aluno_id              faixa_cr < 1                 scan                        38.0    128  128.0    0.0   3/0.0
+grande   LRU   or faixa_cr              faixa_cr < 50                primary:primeira_folha    1958.0     64   64.0    0.0   3/0.0
+grande   LRU   or aluno_id              faixa_cr < 50                scan                      1958.0    128  128.0    0.0   3/0.0
+grande   LRU   or aluno_id              aluno_id <= 39               primary:primeira_folha      39.0      2    2.0    0.0   3/0.0
+grande   LRU   or dre                   aluno_id <= 39               scan                        39.0    128  128.0    0.0   3/0.0
+grande   LRU   or aluno_id              aluno_id <= 1984             primary:primeira_folha    1984.0     64   65.0    0.0   3/0.0
+grande   LRU   or dre                   aluno_id <= 1984             scan                      1984.0    128  128.0    0.0   3/0.0
+grande   LRU   or dre                   1000 x dre = valor sem esvaz primary:descida              1.0      2  0.778  0.611   3/0.0
+grande   FIFO  or dre                   dre = valor (media de 100)   primary:descida              1.0      2    2.0    0.0   3/0.0
+grande   FIFO  or aluno_id              dre = valor (media de 100)   scan                         1.0   64.0   58.3    0.0   3/0.0
+grande   FIFO  or faixa_cr              faixa_cr < 1                 primary:primeira_folha      38.0      2    2.0    0.0   3/0.0
+grande   FIFO  or aluno_id              faixa_cr < 1                 scan                        38.0    128  128.0    0.0   3/0.0
+grande   FIFO  or faixa_cr              faixa_cr < 50                primary:primeira_folha    1958.0     64   64.0    0.0   3/0.0
+grande   FIFO  or aluno_id              faixa_cr < 50                scan                      1958.0    128  128.0    0.0   3/0.0
+grande   FIFO  or aluno_id              aluno_id <= 39               primary:primeira_folha      39.0      2    2.0    0.0   3/0.0
+grande   FIFO  or dre                   aluno_id <= 39               scan                        39.0    128  128.0    0.0   3/0.0
+grande   FIFO  or aluno_id              aluno_id <= 1984             primary:primeira_folha    1984.0     64   65.0    0.0   3/0.0
+grande   FIFO  or dre                   aluno_id <= 1984             scan                      1984.0    128  128.0    0.0   3/0.0
+grande   FIFO  or dre                   1000 x dre = valor sem esvaz primary:descida              1.0      2   0.81  0.595   3/0.0
+
+CSV gravado em C:\Users\cecil\cbd-avaliacao-2-grupo-1\docs\ia\frente4\auditoria_final\auxiliares\selecoes_frente2.csv
+
+EXIT_CODE=0
