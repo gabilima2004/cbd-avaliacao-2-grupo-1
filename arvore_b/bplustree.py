@@ -23,6 +23,7 @@ import operator
 import os
 import struct
 from contextlib import contextmanager
+from buffer_heap import RID
 
 BLOCK_SIZE = 4096
 RECORD_SIZE = 128
@@ -44,6 +45,8 @@ SCHEMA_OFF = 64
 NAME_LEN = 16
 MAX_FIELDS = 8
 UNIQ_OFF = SCHEMA_OFF + NAME_LEN * MAX_FIELDS  # 192
+GENERATION_OFF = 200  # extensão do cabeçalho v2, antes reservada/zerada
+GENERATION = struct.Struct("<Q")
 assert HDR.size <= SCHEMA_OFF
 
 LEAF_H = struct.Struct("<BBHi")   # tipo, flags, n, next_leaf
@@ -170,6 +173,7 @@ class BPlusTree:
             for i in self.unique_fields:
                 mask |= 1 << i
             page[UNIQ_OFF] = mask
+            GENERATION.pack_into(page, GENERATION_OFF, self._version)
 
     def Open(self):
         self.fm.open(self.dat, "data")
@@ -189,6 +193,7 @@ class BPlusTree:
                 off = SCHEMA_OFF + i * NAME_LEN
                 names.append(bytes(page[off:off + NAME_LEN]).rstrip(b"\0").decode())
             mask = page[UNIQ_OFF]
+            generation = GENERATION.unpack_from(page, GENERATION_OFF)[0]
         self.fields = names
         self.key_idx = key_idx
         self.unique = variant == 0
@@ -201,6 +206,7 @@ class BPlusTree:
         self.free_dat, self.free_idx = free_dat, free_idx
         self.n_free_dat, self.n_free_idx = n_free_dat, n_free_idx
         self._setup()
+        self._version = generation
         self.is_open = True
         self.Reset()
         return self
@@ -367,6 +373,20 @@ class BPlusTree:
     def scan_pages(self):
         for _b, recs in self._leaf_chain(self.first_leaf):
             yield recs
+
+    @property
+    def rid_generation(self):
+        """Muda a cada manutenção; flush/Close preservam a geração no cabeçalho."""
+        return self._version
+
+    def scan_rids(self):
+        """RIDs físicos atuais; nenhuma página fica fixada entre yields."""
+        version = self._version
+        for block, recs in self._leaf_chain(self.first_leaf):
+            for slot, rec in enumerate(recs):
+                if self._version != version:
+                    raise RuntimeError("arvore alterada durante scan_rids")
+                yield RID(block, slot), rec
 
     def find_equal(self, campo, valor, acesso="primary"):
         idx = self.fields.index(campo)

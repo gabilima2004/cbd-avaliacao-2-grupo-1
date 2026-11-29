@@ -72,21 +72,28 @@ class SecondaryScenarioTests(unittest.TestCase):
             self.assertEqual(result.pinned_pages_after, 0)
             self.assertTrue(result.temporary_files_cleaned)
 
-    def test_nonunique_and_clustering_combinations_are_explicitly_blocked(self):
+    def test_nonunique_secondary_is_integrated_and_clustering_is_explicit(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'pending.csv'
-            with self.assertRaisesRegex(NotImplementedError, 'campo repetido'):
-                run_configurations(output, [ExperimentConfig(
+            result, = run_configurations(output, [ExperimentConfig(
                     organization='bplus-heap',
                     access_scenario='primary_secondary',
                     secondary_s='bplus_nonunique', small_size=8)],
                     verbose=False)
-            with self.assertRaisesRegex(NotImplementedError, 'campo repetido'):
-                run_configurations(output, [ExperimentConfig(
+            self.assertEqual(result.validation_status, 'ok')
+            self.assertIn('bplus_secondary_nonunique', result.available_access_s)
+            result, = run_configurations(output, [ExperimentConfig(
                     organization='heap-heap',
                     access_scenario='secondary_secondary',
                     secondary_r='hash_unique', secondary_s='bplus_nonunique',
                     small_size=8)], verbose=False)
+            self.assertEqual(result.validation_status, 'ok')
+            with self.assertRaisesRegex(NotImplementedError, 'frente 3'):
+                run_configurations(output, [ExperimentConfig(
+                    organization='bplus-hash',
+                    access_scenario='primary_secondary',
+                    secondary_s='bplus_clustering', small_size=8)],
+                    verbose=False)
             with self.assertRaisesRegex(NotImplementedError, 'clustering'):
                 run_configurations(output, [ExperimentConfig(
                     organization='hash-heap',

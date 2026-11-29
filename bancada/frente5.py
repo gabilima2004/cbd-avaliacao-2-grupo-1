@@ -17,7 +17,7 @@ from juncoes import NestedLoopBlocos, SortMerge
 from .core import JoinExecution, JoinRequest
 
 
-SCENARIOS = ('full_scan', 'primary_secondary')
+SCENARIOS = ('full_scan', 'primary_secondary', 'secondary_secondary')
 
 
 def _campo(key):

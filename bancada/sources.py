@@ -3,26 +3,16 @@
 from buffer_heap import registro
 from arvore_b.bplustree import BPlusTree
 from hash_externo import HashPrimario
+from selecoes import BMaisComRID, HashComRID, TabelaSelecao
 
 
-class BPlusPrimarySource:
-    def __init__(self, tree: BPlusTree):
-        self.tree = tree
-        self.buffer = tree.buffer
-        self.arquivo = tree.dat
-
-    @property
-    def data_blocks(self):
-        # Contagem da cadeia de folhas ativas, sem cabeçalho, nós internos ou livres.
-        return self.tree.n_leaves
-
-    def scan_pages(self):
-        for rows in self.tree.scan_pages():
-            yield [registro.encode(*row) for row in rows]
+class BPlusPrimarySource(BMaisComRID):
+    """Mesmo adaptador de codec/RID usado nas seleções da frente 4."""
 
 
-class HashPrimarySource:
+class HashPrimarySource(HashComRID):
     def __init__(self, table: HashPrimario):
+        super().__init__(table)
         self.table = table
         self.buffer = table.buffer
         self.arquivo = table.arquivo
@@ -57,3 +47,19 @@ class SecondaryHashHeapSource:
 
     def find(self, key):
         yield from self.index.find(key)
+
+
+class SecondaryBPlusSource(TabelaSelecao):
+    """Índice B+ disponível; as varreduras das junções continuam lendo a base."""
+    def __init__(self, source, index, campo):
+        self.source, self.index = source, index
+        super().__init__(source, {campo: index})
+
+    def __getattr__(self, name):
+        return getattr(self.source, name)
+
+    def find(self, key):
+        yield from self.index.find(key)
+
+    def find_rid(self, key):
+        yield from self.index.find_rid(key)

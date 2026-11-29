@@ -12,6 +12,8 @@ from buffer_heap import BufferPool, FileManager, HeapFile, registro
 from arvore_b.bplustree import BPlusTree
 from hash_externo import HashPrimario, HashSecundario
 from .sources import BPlusPrimarySource, HashPrimarySource, SecondaryHashHeapSource
+from .sources import SecondaryBPlusSource
+from selecoes import construir_indice_bmais
 
 from .core import (MASK128, ExperimentSpec, JoinRequest,
                    PartitionHashJoinAdapter, measure_join, pair_token, write_csv)
@@ -85,10 +87,20 @@ def scenario_sizes(scenario, small_size, large_size):
 
 def load_relation(pool, name, rows, organization, *, key, secondary='none'):
     """Persiste uma relação completa antes de iniciar qualquer medição."""
-    if secondary != 'none' and (organization, key, secondary) != (
-            'heap', 0, 'hash_unique'):
+    if secondary not in ('none', 'hash_unique', 'bplus_nonunique', 'bplus_clustering'):
+        raise ValueError('índice secundário desconhecido')
+    if secondary == 'hash_unique' and (organization, key) != ('heap', 0):
         raise NotImplementedError(
-            'índice secundário para campo repetido ou clustering ainda indisponível')
+            'hash UNIQUE secundário exige campo único no heap')
+    if secondary in ('bplus_nonunique', 'bplus_clustering') and key == 0:
+        raise ValueError('a B+ secundária deste cenário exige campo repetido')
+    if secondary == 'bplus_clustering' and organization != 'bplus':
+        raise NotImplementedError('clustering em hash depende da integração da frente 3')
+    def attach(source):
+        if secondary in ('bplus_nonunique', 'bplus_clustering'):
+            index = construir_indice_bmais(source, name + '.secondary.bplus', key)
+            return SecondaryBPlusSource(source, index, key)
+        return source
     if organization == 'heap':
         source = HeapFile(pool, name + '.heap')
         index = None
@@ -103,7 +115,7 @@ def load_relation(pool, name, rows, organization, *, key, secondary='none'):
             rid = source.insert(registro.encode(*row))
             if index is not None:
                 index.insert(row[0], rid)
-        return SecondaryHashHeapSource(source, index) if index else source
+        return SecondaryHashHeapSource(source, index) if index else attach(source)
     if organization == 'bplus':
         fields = ('aluno_id', 'dre', 'faixa_cr') if key == 0 else (
             'inscricao_id', 'aluno_id', 'turma_id')
@@ -112,16 +124,16 @@ def load_relation(pool, name, rows, organization, *, key, secondary='none'):
                                 campo_desempate=None if key == 0 else fields[0])
         tree.bulk_load(rows)
         tree.flush()
-        return BPlusPrimarySource(tree)
+        return attach(BPlusPrimarySource(tree))
     if organization == 'hash':
         filename = name + '.hash'
-        pool.fm.open(filename, 'data')
         buckets = max(1, math.ceil(len(rows) / 31))
+        pool.fm.open(filename, 'data')
         table = HashPrimario(pool, filename, pool.allocate, buckets=buckets,
                              campo=key, unique=key == 0)
         for row in rows:
             table.insert(registro.encode(*row))
-        return HashPrimarySource(table)
+        return attach(HashPrimarySource(table))
     raise ValueError(f'organização desconhecida: {organization}')
 
 
@@ -193,9 +205,13 @@ def run_configurations(output, configurations, *, adapters=None, verbose=True,
                     config.memory_pages, config.policy, config.seed,
                     config.repetition, relation_r.data_blocks, relation_s.data_blocks,
                     (f'{org_r}_primary' if org_r != 'heap' else 'heap_scan') +
-                    ('+hash_secondary_unique' if config.secondary_r != 'none' else ''),
+                    ({'none': '', 'hash_unique': '+hash_secondary_unique',
+                      'bplus_nonunique': '+bplus_secondary_nonunique',
+                      'bplus_clustering': '+bplus_secondary_clustering'}[config.secondary_r]),
                     (f'{org_s}_primary' if org_s != 'heap' else 'heap_scan') +
-                    ('+bplus_secondary_nonunique' if config.secondary_s != 'none' else ''),
+                    ({'none': '', 'hash_unique': '+hash_secondary_unique',
+                      'bplus_nonunique': '+bplus_secondary_nonunique',
+                      'bplus_clustering': '+bplus_secondary_clustering'}[config.secondary_s]),
                     effective_r, effective_s, org_r, org_s,
                     config.access_scenario)
                 # Uma validação externa opcional roda antes da medição; a

@@ -149,6 +149,18 @@ class HeapFile:
         for recs in self.scan_pages():
             yield from recs
 
+    def scan_rids(self):
+        """Itera pares (RID, bytes), uma página por vez e sem pin entre yields."""
+        for block in range(1, self.buffer.fm.nblocks(self.arquivo)):
+            page = self.buffer.pin(self.arquivo, block)
+            try:
+                rows = [(RID(block, slot),
+                         bytes(page[PAGE_HEADER + RECORD * slot:PAGE_HEADER + RECORD * (slot + 1)]))
+                        for slot in range(SLOTS) if page[MARKS + slot]]
+            finally:
+                self.buffer.unpin(self.arquivo, block)
+            yield from rows
+
     def find_equal(self, campo, valor, acesso='scan'):
         self._only_scan(acesso)
         return (r for r in self.scan() if field(r, campo) == valor)

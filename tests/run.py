@@ -5,7 +5,7 @@ import sys
 
 root = pathlib.Path(__file__).resolve().parents[1]
 result = subprocess.run(
-    [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'],
+    [sys.executable, '-m', 'tests.todas_suites'],
     cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
     encoding='utf-8', env={**__import__('os').environ, 'PYTHONIOENCODING': 'utf-8'},
 )

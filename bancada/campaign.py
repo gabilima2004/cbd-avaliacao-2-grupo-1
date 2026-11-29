@@ -14,6 +14,9 @@ from .phj import (ExperimentConfig, ORGANIZATIONS, generate_master_detail,
                   run_configurations)
 
 
+# Matriz histórica de 11 layouts, preservada para reproduzir os relatórios.
+# Os cenários novos da frente 4 são exercitados por bench_integracao_frente4.py
+# e também aceitos pelo executor via ExperimentConfig/JSON.
 AVAILABLE = tuple((organization, 'full_scan', 'none')
                   for organization in ORGANIZATIONS) + (
     ('heap-bplus', 'primary_secondary', 'hash_unique'),
@@ -21,16 +24,8 @@ AVAILABLE = tuple((organization, 'full_scan', 'none')
 )
 
 PENDING = (
-    ('bplus-heap + B+ secundária em Inscrição',
-     'B+ secundária NOT UNIQUE com uma chave por folha e lista de RIDs'),
-    ('hash-heap + B+ secundária em Inscrição',
-     'B+ secundária NOT UNIQUE e confirmação de clustering'),
-    ('heap-heap com secundários em ambos',
-     'B+ secundária NOT UNIQUE de Inscrição; Hash UNIQUE de Aluno já disponível'),
-    ('B+/Hash com índice secundário clustering',
-     'índice B+ secundário e confirmação da semântica de clustering'),
-    ('Block Nested Loop e Sort-Merge',
-     'entrega dos algoritmos e adaptadores pelo outro integrante'),
+    ('Clustering físico em hash',
+     'integrar a implementação da branch frente-3-hash-externo; fora da frente 4'),
 )
 
 
