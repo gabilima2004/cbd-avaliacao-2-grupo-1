@@ -1,0 +1,1 @@
+Matriz completa e repeticao clustering: 324 linhas identicas fora do tempo de relogio.

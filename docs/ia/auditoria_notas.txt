@@ -1,0 +1,28 @@
+Prompt desta etapa
+
+quero finalizar as pendências técnicas antes de gerar relatórios e slides.
+
+Já temos 154 testes passando, 360 medições de seleção e 756 de junção conferidas com SQLite.
+
+Faça o seguinte:
+1. Releia o enunciado do professor e audite todos os requisitos obrigatórios, classificando cada um como implementado, parcialmente implementado ou ausente, indicando os arquivos e testes correspondentes.
+2. Verifique a implementação do índice B+ secundário clustering NOT UNIQUE sobre organizações primárias B+ e hash. Se estiver incompleta, implemente o comportamento físico exigido, preservando as interfaces existentes.
+3. Consolide as métricas de ocupação em blocos dos arquivos de dados, índices, diretórios e overflow, antes e depois das cargas de manutenção.
+4. Execute novamente todos os testes e experimentos afetados, comparando os resultados das consultas com SQLite.
+5. Verifique se todas as operações contabilizam os acessos físicos pelo buffer, se as junções respeitam o limite de memória e se os custos medidos podem ser comparados com os custos teóricos.
+6. Preserve prompts, versões brutas, falhas encontradas e evidências de correção para o relatório de IA. Não invente defeitos nem resultados.
+
+Ao final, gere um arquivo `docs/AUDITORIA_FINAL.md` contendo uma tabela dos requisitos do enunciado, com status, evidências e pendências.
+
+Mostre também um resumo curto com os testes executados, os problemas corrigidos e tudo que ainda falta para a entrega.
+
+Não gere o relatório técnico nem os slides nesta etapa. Não faça push ou merge na main sem minha autorização.
+
+Observações verificadas
+
+- A configuração clustering estava bloqueada na integração anterior. A B+ secundária existente sobre hash apontava para RIDs do arquivo hash. O novo caminho cria páginas ordenadas por chave secundária, mantendo o acesso primário e cobrando o espaço adicional da cópia.
+- A revisão do sort-merge mostrou que a formação da corrida podia manter M páginas de registros enquanto escrevia a corrida, além de receber a página seguinte antes de liberar o lote. Ela agora separa M-1 páginas de registros e uma de escrita. No merge final, a página reservada para a saída lazy pode ser usada pelo grupo de chaves iguais, contabilizado no orçamento.
+- Primeira suíte intermediária, 154 testes: quatro falhas de expectativas de I/O/corridas e um erro. test_sort_merge_grande_grande e test_um_lado_ordenado esperavam oito corridas de 16 páginas; o novo limite produz nove corridas de até 15. test_heap_heap_base_do_plano esperava 406/832 transferências nos casos pequeno-grande/grande-grande do sort-merge; foram observadas 405/874. O caso grande-grande acrescenta um merge parcial de 53 páginas. No caso pequeno-grande, o total é sensível à retenção das corridas temporárias.
+- O erro do teste test_lote_por_paginas_com_paginas_incompletas foi AttributeError porque uma nova validação tentou ler capacity de buffer=None. O teste isolado usa somente fontes em memória, contrato preservado pela correção.
+- A suíte corrigida está em auditoria_testes.txt. Códigos brutos, prompts e saídas anteriores permanecem em seus locais históricos.
+- Inspeção de I/O: rg -n '\.read_block\(|\.write_block\(' --glob '*.py' buffer_heap hash_externo arvore_b indice_bmais juncoes partition_hash_join bancada. Encontradas somente três chamadas de produção em buffer_heap/buffer.py, em pin, flush e expulsão.

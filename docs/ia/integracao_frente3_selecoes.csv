@@ -1,0 +1,361 @@
+n,politica,organizacao,consulta,acesso_solicitado,acesso_efetivo,repeticao,resultado,seletividade_pct,blocos_dados_com_cabecalho,blocos_bplus,blocos_hash_secundario,altura_bplus,custo_min_leituras,custo_max_leituras,formula,leituras_fisicas,gravacoes_fisicas,requisicoes,acertos,faltas,taxa_acerto,gravacoes_expulsao,gravacoes_flush,leituras_dados,leituras_indices,tempo_s,variacao_leituras_pct
+248,LRU,heap,dre_igual,scan,scan,1,1,0.4032,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.001261,0.0
+248,LRU,heap,dre_igual,scan,scan,2,1,0.4032,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000686,0.0
+248,LRU,heap,dre_igual,scan,scan,3,1,0.4032,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000385,0.0
+248,LRU,heap,dre_igual,secondary,secondary,1,1,0.4032,9,75,9,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,0.000139,0.0
+248,LRU,heap,dre_igual,secondary,secondary,2,1,0.4032,9,75,9,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,6.4e-05,0.0
+248,LRU,heap,dre_igual,secondary,secondary,3,1,0.4032,9,75,9,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,5.7e-05,0.0
+248,LRU,heap,faixa_cr_lt_1,scan,scan,1,3,1.2097,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000286,0.0
+248,LRU,heap,faixa_cr_lt_1,scan,scan,2,3,1.2097,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000325,0.0
+248,LRU,heap,faixa_cr_lt_1,scan,scan,3,3,1.2097,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000464,0.0
+248,LRU,heap,faixa_cr_lt_1,secondary,secondary,1,3,1.2097,9,75,9,2,5,5,L+P+D <= custo <= L+P+R,5,0,5,0,5,0.0,0,0,3,2,0.000176,0.0
+248,LRU,heap,faixa_cr_lt_1,secondary,secondary,2,3,1.2097,9,75,9,2,5,5,L+P+D <= custo <= L+P+R,5,0,5,0,5,0.0,0,0,3,2,0.000124,0.0
+248,LRU,heap,faixa_cr_lt_1,secondary,secondary,3,3,1.2097,9,75,9,2,5,5,L+P+D <= custo <= L+P+R,5,0,5,0,5,0.0,0,0,3,2,0.000117,0.0
+248,LRU,heap,faixa_cr_lt_50,scan,scan,1,124,50.0,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000563,0.0
+248,LRU,heap,faixa_cr_lt_50,scan,scan,2,124,50.0,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000508,0.0
+248,LRU,heap,faixa_cr_lt_50,scan,scan,3,124,50.0,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000442,0.0
+248,LRU,heap,faixa_cr_lt_50,secondary,secondary,1,124,50.0,9,75,9,2,45,161,L+P+D <= custo <= L+P+R,45,0,161,116,45,0.7204968944099379,0,0,8,37,0.001164,0.0
+248,LRU,heap,faixa_cr_lt_50,secondary,secondary,2,124,50.0,9,75,9,2,45,161,L+P+D <= custo <= L+P+R,45,0,161,116,45,0.7204968944099379,0,0,8,37,0.001243,0.0
+248,LRU,heap,faixa_cr_lt_50,secondary,secondary,3,124,50.0,9,75,9,2,45,161,L+P+D <= custo <= L+P+R,45,0,161,116,45,0.7204968944099379,0,0,8,37,0.001115,0.0
+248,LRU,hash_unique,dre_igual,scan,scan,1,1,0.4032,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000516,0.0
+248,LRU,hash_unique,dre_igual,scan,scan,2,1,0.4032,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000662,0.0
+248,LRU,hash_unique,dre_igual,scan,scan,3,1,0.4032,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.001872,0.0
+248,LRU,hash_unique,dre_igual,primary,primary,1,1,0.4032,9,75,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,8e-05,0.0
+248,LRU,hash_unique,dre_igual,primary,primary,2,1,0.4032,9,75,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,7.9e-05,0.0
+248,LRU,hash_unique,dre_igual,primary,primary,3,1,0.4032,9,75,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,6e-05,0.0
+248,LRU,hash_unique,faixa_cr_lt_1,scan,scan,1,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000287,0.0
+248,LRU,hash_unique,faixa_cr_lt_1,scan,scan,2,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000464,0.0
+248,LRU,hash_unique,faixa_cr_lt_1,scan,scan,3,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000252,0.0
+248,LRU,hash_unique,faixa_cr_lt_1,primary,scan,1,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000444,0.0
+248,LRU,hash_unique,faixa_cr_lt_1,primary,scan,2,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000422,0.0
+248,LRU,hash_unique,faixa_cr_lt_1,primary,scan,3,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000583,0.0
+248,LRU,hash_unique,faixa_cr_lt_1,secondary,secondary,1,3,1.2097,9,75,0,2,6,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,6,0,8,2,6,0.25,0,0,4,2,0.000165,0.0
+248,LRU,hash_unique,faixa_cr_lt_1,secondary,secondary,2,3,1.2097,9,75,0,2,6,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,6,0,8,2,6,0.25,0,0,4,2,0.00019,0.0
+248,LRU,hash_unique,faixa_cr_lt_1,secondary,secondary,3,3,1.2097,9,75,0,2,6,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,6,0,8,2,6,0.25,0,0,4,2,0.000154,0.0
+248,LRU,hash_unique,faixa_cr_lt_50,scan,scan,1,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000765,0.0
+248,LRU,hash_unique,faixa_cr_lt_50,scan,scan,2,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.00054,0.0
+248,LRU,hash_unique,faixa_cr_lt_50,scan,scan,3,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000537,0.0
+248,LRU,hash_unique,faixa_cr_lt_50,primary,scan,1,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000539,0.0
+248,LRU,hash_unique,faixa_cr_lt_50,primary,scan,2,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000357,0.0
+248,LRU,hash_unique,faixa_cr_lt_50,primary,scan,3,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000493,0.0
+248,LRU,hash_unique,faixa_cr_lt_50,secondary,secondary,1,124,50.0,9,75,0,2,46,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,46,0,285,239,46,0.8385964912280702,0,0,9,37,0.0028,0.0
+248,LRU,hash_unique,faixa_cr_lt_50,secondary,secondary,2,124,50.0,9,75,0,2,46,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,46,0,285,239,46,0.8385964912280702,0,0,9,37,0.00207,0.0
+248,LRU,hash_unique,faixa_cr_lt_50,secondary,secondary,3,124,50.0,9,75,0,2,46,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,46,0,285,239,46,0.8385964912280702,0,0,9,37,0.003298,0.0
+248,LRU,hash_not_unique,dre_igual,scan,scan,1,1,0.4032,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000258,0.0
+248,LRU,hash_not_unique,dre_igual,scan,scan,2,1,0.4032,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000259,0.0
+248,LRU,hash_not_unique,dre_igual,scan,scan,3,1,0.4032,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000256,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_1,scan,scan,1,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000256,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_1,scan,scan,2,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.00023,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_1,scan,scan,3,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000243,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_1,primary,scan,1,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000236,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_1,primary,scan,2,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000223,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_1,primary,scan,3,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000234,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_1,secondary,secondary,1,3,1.2097,13,75,0,2,4,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,8,4,4,0.5,0,0,2,2,0.000101,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_1,secondary,secondary,2,3,1.2097,13,75,0,2,4,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,8,4,4,0.5,0,0,2,2,9.5e-05,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_1,secondary,secondary,3,3,1.2097,13,75,0,2,4,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,8,4,4,0.5,0,0,2,2,8.3e-05,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_50,scan,scan,1,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000389,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_50,scan,scan,2,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.00052,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_50,scan,scan,3,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000388,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_50,primary,scan,1,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000385,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_50,primary,scan,2,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000383,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_50,primary,scan,3,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000361,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_50,secondary,secondary,1,124,50.0,13,75,0,2,48,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,48,0,285,237,48,0.8315789473684211,0,0,11,37,0.001171,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_50,secondary,secondary,2,124,50.0,13,75,0,2,48,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,48,0,285,237,48,0.8315789473684211,0,0,11,37,0.001211,0.0
+248,LRU,hash_not_unique,faixa_cr_lt_50,secondary,secondary,3,124,50.0,13,75,0,2,48,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,48,0,285,237,48,0.8315789473684211,0,0,11,37,0.001225,0.0
+248,LRU,bplus_unique,dre_igual,scan,scan,1,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.00025,0.0
+248,LRU,bplus_unique,dre_igual,scan,scan,2,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000209,0.0
+248,LRU,bplus_unique,dre_igual,scan,scan,3,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.0002,0.0
+248,LRU,bplus_unique,dre_igual,primary,primary:descida,1,1,0.4032,9,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,4.4e-05,0.0
+248,LRU,bplus_unique,dre_igual,primary,primary:descida,2,1,0.4032,9,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,3.1e-05,0.0
+248,LRU,bplus_unique,dre_igual,primary,primary:descida,3,1,0.4032,9,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,2.9e-05,0.0
+248,LRU,bplus_unique,faixa_cr_lt_1,scan,scan,1,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000203,0.0
+248,LRU,bplus_unique,faixa_cr_lt_1,scan,scan,2,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000194,0.0
+248,LRU,bplus_unique,faixa_cr_lt_1,scan,scan,3,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000192,0.0
+248,LRU,bplus_unique,faixa_cr_lt_50,scan,scan,1,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000325,0.0
+248,LRU,bplus_unique,faixa_cr_lt_50,scan,scan,2,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000314,0.0
+248,LRU,bplus_unique,faixa_cr_lt_50,scan,scan,3,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.00036,0.0
+248,LRU,bplus_not_unique,dre_igual,scan,scan,1,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000269,0.0
+248,LRU,bplus_not_unique,dre_igual,scan,scan,2,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000223,0.0
+248,LRU,bplus_not_unique,dre_igual,scan,scan,3,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.00022,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_1,scan,scan,1,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000227,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_1,scan,scan,2,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000212,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_1,scan,scan,3,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000193,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,1,3,1.2097,9,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,3.3e-05,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,2,3,1.2097,9,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,3.1e-05,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,3,3,1.2097,9,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,2.6e-05,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_50,scan,scan,1,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000307,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_50,scan,scan,2,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000358,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_50,scan,scan,3,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.0003,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,1,124,50.0,9,1,0,2,5,5,folhas_ate_primeira_chave_fora_da_faixa,5,0,5,0,5,0.0,0,0,5,0,0.000273,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,2,124,50.0,9,1,0,2,5,5,folhas_ate_primeira_chave_fora_da_faixa,5,0,5,0,5,0.0,0,0,5,0,0.000255,0.0
+248,LRU,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,3,124,50.0,9,1,0,2,5,5,folhas_ate_primeira_chave_fora_da_faixa,5,0,5,0,5,0.0,0,0,5,0,0.00027,0.0
+248,FIFO,heap,dre_igual,scan,scan,1,1,0.4032,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000191,0.0
+248,FIFO,heap,dre_igual,scan,scan,2,1,0.4032,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000163,0.0
+248,FIFO,heap,dre_igual,scan,scan,3,1,0.4032,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000148,0.0
+248,FIFO,heap,dre_igual,secondary,secondary,1,1,0.4032,9,75,9,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,4.2e-05,0.0
+248,FIFO,heap,dre_igual,secondary,secondary,2,1,0.4032,9,75,9,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,3.4e-05,0.0
+248,FIFO,heap,dre_igual,secondary,secondary,3,1,0.4032,9,75,9,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,5.1e-05,0.0
+248,FIFO,heap,faixa_cr_lt_1,scan,scan,1,3,1.2097,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000183,0.0
+248,FIFO,heap,faixa_cr_lt_1,scan,scan,2,3,1.2097,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000176,0.0
+248,FIFO,heap,faixa_cr_lt_1,scan,scan,3,3,1.2097,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000233,0.0
+248,FIFO,heap,faixa_cr_lt_1,secondary,secondary,1,3,1.2097,9,75,9,2,5,5,L+P+D <= custo <= L+P+R,5,0,5,0,5,0.0,0,0,3,2,8.3e-05,0.0
+248,FIFO,heap,faixa_cr_lt_1,secondary,secondary,2,3,1.2097,9,75,9,2,5,5,L+P+D <= custo <= L+P+R,5,0,5,0,5,0.0,0,0,3,2,8.5e-05,0.0
+248,FIFO,heap,faixa_cr_lt_1,secondary,secondary,3,3,1.2097,9,75,9,2,5,5,L+P+D <= custo <= L+P+R,5,0,5,0,5,0.0,0,0,3,2,8.3e-05,0.0
+248,FIFO,heap,faixa_cr_lt_50,scan,scan,1,124,50.0,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000375,0.0
+248,FIFO,heap,faixa_cr_lt_50,scan,scan,2,124,50.0,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000291,0.0
+248,FIFO,heap,faixa_cr_lt_50,scan,scan,3,124,50.0,9,75,9,2,8,8,blocos_heap_sem_cabecalho,8,0,8,0,8,0.0,0,0,8,0,0.000274,0.0
+248,FIFO,heap,faixa_cr_lt_50,secondary,secondary,1,124,50.0,9,75,9,2,45,161,L+P+D <= custo <= L+P+R,52,0,161,109,52,0.6770186335403726,0,0,15,37,0.0007,0.0
+248,FIFO,heap,faixa_cr_lt_50,secondary,secondary,2,124,50.0,9,75,9,2,45,161,L+P+D <= custo <= L+P+R,52,0,161,109,52,0.6770186335403726,0,0,15,37,0.000689,0.0
+248,FIFO,heap,faixa_cr_lt_50,secondary,secondary,3,124,50.0,9,75,9,2,45,161,L+P+D <= custo <= L+P+R,52,0,161,109,52,0.6770186335403726,0,0,15,37,0.00083,0.0
+248,FIFO,hash_unique,dre_igual,scan,scan,1,1,0.4032,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.00022,0.0
+248,FIFO,hash_unique,dre_igual,scan,scan,2,1,0.4032,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000201,0.0
+248,FIFO,hash_unique,dre_igual,scan,scan,3,1,0.4032,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000196,0.0
+248,FIFO,hash_unique,dre_igual,primary,primary,1,1,0.4032,9,75,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,3.6e-05,0.0
+248,FIFO,hash_unique,dre_igual,primary,primary,2,1,0.4032,9,75,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,2.8e-05,0.0
+248,FIFO,hash_unique,dre_igual,primary,primary,3,1,0.4032,9,75,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,2.5e-05,0.0
+248,FIFO,hash_unique,faixa_cr_lt_1,scan,scan,1,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000237,0.0
+248,FIFO,hash_unique,faixa_cr_lt_1,scan,scan,2,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000177,0.0
+248,FIFO,hash_unique,faixa_cr_lt_1,scan,scan,3,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000171,0.0
+248,FIFO,hash_unique,faixa_cr_lt_1,primary,scan,1,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000168,0.0
+248,FIFO,hash_unique,faixa_cr_lt_1,primary,scan,2,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000188,0.0
+248,FIFO,hash_unique,faixa_cr_lt_1,primary,scan,3,3,1.2097,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000212,0.0
+248,FIFO,hash_unique,faixa_cr_lt_1,secondary,secondary,1,3,1.2097,9,75,0,2,6,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,6,0,8,2,6,0.25,0,0,4,2,0.000118,0.0
+248,FIFO,hash_unique,faixa_cr_lt_1,secondary,secondary,2,3,1.2097,9,75,0,2,6,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,6,0,8,2,6,0.25,0,0,4,2,9.7e-05,0.0
+248,FIFO,hash_unique,faixa_cr_lt_1,secondary,secondary,3,3,1.2097,9,75,0,2,6,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,6,0,8,2,6,0.25,0,0,4,2,7.9e-05,0.0
+248,FIFO,hash_unique,faixa_cr_lt_50,scan,scan,1,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000303,0.0
+248,FIFO,hash_unique,faixa_cr_lt_50,scan,scan,2,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000285,0.0
+248,FIFO,hash_unique,faixa_cr_lt_50,scan,scan,3,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000305,0.0
+248,FIFO,hash_unique,faixa_cr_lt_50,primary,scan,1,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000332,0.0
+248,FIFO,hash_unique,faixa_cr_lt_50,primary,scan,2,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000304,0.0
+248,FIFO,hash_unique,faixa_cr_lt_50,primary,scan,3,124,50.0,9,75,0,2,9,9,todos_blocos_hash_com_cabecalho,9,0,9,0,9,0.0,0,0,9,0,0.000311,0.0
+248,FIFO,hash_unique,faixa_cr_lt_50,secondary,secondary,1,124,50.0,9,75,0,2,46,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,55,0,285,230,55,0.8070175438596491,0,0,18,37,0.001091,0.0
+248,FIFO,hash_unique,faixa_cr_lt_50,secondary,secondary,2,124,50.0,9,75,0,2,46,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,55,0,285,230,55,0.8070175438596491,0,0,18,37,0.001179,0.0
+248,FIFO,hash_unique,faixa_cr_lt_50,secondary,secondary,3,124,50.0,9,75,0,2,46,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,55,0,285,230,55,0.8070175438596491,0,0,18,37,0.001133,0.0
+248,FIFO,hash_not_unique,dre_igual,scan,scan,1,1,0.4032,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000251,0.0
+248,FIFO,hash_not_unique,dre_igual,scan,scan,2,1,0.4032,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000227,0.0
+248,FIFO,hash_not_unique,dre_igual,scan,scan,3,1,0.4032,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000225,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_1,scan,scan,1,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000225,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_1,scan,scan,2,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000218,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_1,scan,scan,3,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000214,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_1,primary,scan,1,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000214,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_1,primary,scan,2,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000206,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_1,primary,scan,3,3,1.2097,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000206,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_1,secondary,secondary,1,3,1.2097,13,75,0,2,4,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,8,4,4,0.5,0,0,2,2,8.8e-05,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_1,secondary,secondary,2,3,1.2097,13,75,0,2,4,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,8,4,4,0.5,0,0,2,2,7.1e-05,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_1,secondary,secondary,3,3,1.2097,13,75,0,2,4,8,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,8,4,4,0.5,0,0,2,2,8.2e-05,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_50,scan,scan,1,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000345,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_50,scan,scan,2,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000329,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_50,scan,scan,3,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000342,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_50,primary,scan,1,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000336,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_50,primary,scan,2,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000339,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_50,primary,scan,3,124,50.0,13,75,0,2,13,13,todos_blocos_hash_com_cabecalho,13,0,13,0,13,0.0,0,0,13,0,0.000337,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_50,secondary,secondary,1,124,50.0,13,75,0,2,48,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,57,0,285,228,57,0.8,0,0,20,37,0.001249,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_50,secondary,secondary,2,124,50.0,13,75,0,2,48,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,57,0,285,228,57,0.8,0,0,20,37,0.001159,0.0
+248,FIFO,hash_not_unique,faixa_cr_lt_50,secondary,secondary,3,124,50.0,13,75,0,2,48,285,L+P+D+cabecalho_hash <= custo <= L+P+2R,57,0,285,228,57,0.8,0,0,20,37,0.001227,0.0
+248,FIFO,bplus_unique,dre_igual,scan,scan,1,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000251,0.0
+248,FIFO,bplus_unique,dre_igual,scan,scan,2,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000212,0.0
+248,FIFO,bplus_unique,dre_igual,scan,scan,3,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000217,0.0
+248,FIFO,bplus_unique,dre_igual,primary,primary:descida,1,1,0.4032,9,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,5.5e-05,0.0
+248,FIFO,bplus_unique,dre_igual,primary,primary:descida,2,1,0.4032,9,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,3.3e-05,0.0
+248,FIFO,bplus_unique,dre_igual,primary,primary:descida,3,1,0.4032,9,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,2.9e-05,0.0
+248,FIFO,bplus_unique,faixa_cr_lt_1,scan,scan,1,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000235,0.0
+248,FIFO,bplus_unique,faixa_cr_lt_1,scan,scan,2,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000229,0.0
+248,FIFO,bplus_unique,faixa_cr_lt_1,scan,scan,3,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000209,0.0
+248,FIFO,bplus_unique,faixa_cr_lt_50,scan,scan,1,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000341,0.0
+248,FIFO,bplus_unique,faixa_cr_lt_50,scan,scan,2,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000338,0.0
+248,FIFO,bplus_unique,faixa_cr_lt_50,scan,scan,3,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000352,0.0
+248,FIFO,bplus_not_unique,dre_igual,scan,scan,1,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000251,0.0
+248,FIFO,bplus_not_unique,dre_igual,scan,scan,2,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000217,0.0
+248,FIFO,bplus_not_unique,dre_igual,scan,scan,3,1,0.4032,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.00021,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_1,scan,scan,1,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000213,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_1,scan,scan,2,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000192,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_1,scan,scan,3,3,1.2097,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000201,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,1,3,1.2097,9,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,3e-05,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,2,3,1.2097,9,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,2.5e-05,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,3,3,1.2097,9,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,2.1e-05,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_50,scan,scan,1,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000326,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_50,scan,scan,2,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000317,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_50,scan,scan,3,124,50.0,9,1,0,2,8,8,folhas_bplus,8,0,8,0,8,0.0,0,0,8,0,0.000316,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,1,124,50.0,9,1,0,2,5,5,folhas_ate_primeira_chave_fora_da_faixa,5,0,5,0,5,0.0,0,0,5,0,0.000243,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,2,124,50.0,9,1,0,2,5,5,folhas_ate_primeira_chave_fora_da_faixa,5,0,5,0,5,0.0,0,0,5,0,0.000244,0.0
+248,FIFO,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,3,124,50.0,9,1,0,2,5,5,folhas_ate_primeira_chave_fora_da_faixa,5,0,5,0,5,0.0,0,0,5,0,0.000241,0.0
+3968,LRU,heap,dre_igual,scan,scan,1,1,0.0252,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.004783,0.0
+3968,LRU,heap,dre_igual,scan,scan,2,1,0.0252,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.012876,0.0
+3968,LRU,heap,dre_igual,scan,scan,3,1,0.0252,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.009948,0.0
+3968,LRU,heap,dre_igual,secondary,secondary,1,1,0.0252,129,104,129,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,0.000192,0.0
+3968,LRU,heap,dre_igual,secondary,secondary,2,1,0.0252,129,104,129,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,0.000137,0.0
+3968,LRU,heap,dre_igual,secondary,secondary,3,1,0.0252,129,104,129,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,0.000152,0.0
+3968,LRU,heap,faixa_cr_lt_1,scan,scan,1,29,0.7308,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.025826,0.0
+3968,LRU,heap,faixa_cr_lt_1,scan,scan,2,29,0.7308,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.01219,0.0
+3968,LRU,heap,faixa_cr_lt_1,scan,scan,3,29,0.7308,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.006434,0.0
+3968,LRU,heap,faixa_cr_lt_1,secondary,secondary,1,29,0.7308,129,104,129,2,29,31,L+P+D <= custo <= L+P+R,29,0,31,2,29,0.06451612903225806,0,0,27,2,0.001112,0.0
+3968,LRU,heap,faixa_cr_lt_1,secondary,secondary,2,29,0.7308,129,104,129,2,29,31,L+P+D <= custo <= L+P+R,29,0,31,2,29,0.06451612903225806,0,0,27,2,0.000628,0.0
+3968,LRU,heap,faixa_cr_lt_1,secondary,secondary,3,29,0.7308,129,104,129,2,29,31,L+P+D <= custo <= L+P+R,29,0,31,2,29,0.06451612903225806,0,0,27,2,0.000736,0.0
+3968,LRU,heap,faixa_cr_lt_50,scan,scan,1,1926,48.5383,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.013483,0.0
+3968,LRU,heap,faixa_cr_lt_50,scan,scan,2,1926,48.5383,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.010371,0.0
+3968,LRU,heap,faixa_cr_lt_50,scan,scan,3,1926,48.5383,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.006931,0.0
+3968,LRU,heap,faixa_cr_lt_50,secondary,secondary,1,1926,48.5383,129,104,129,2,180,1978,L+P+D <= custo <= L+P+R,1606,0,1978,372,1606,0.18806875631951467,0,0,1554,52,0.020149,0.0
+3968,LRU,heap,faixa_cr_lt_50,secondary,secondary,2,1926,48.5383,129,104,129,2,180,1978,L+P+D <= custo <= L+P+R,1606,0,1978,372,1606,0.18806875631951467,0,0,1554,52,0.018525,0.0
+3968,LRU,heap,faixa_cr_lt_50,secondary,secondary,3,1926,48.5383,129,104,129,2,180,1978,L+P+D <= custo <= L+P+R,1606,0,1978,372,1606,0.18806875631951467,0,0,1554,52,0.02014,0.0
+3968,LRU,hash_unique,dre_igual,scan,scan,1,1,0.0252,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002718,0.0
+3968,LRU,hash_unique,dre_igual,scan,scan,2,1,0.0252,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.00431,0.0
+3968,LRU,hash_unique,dre_igual,scan,scan,3,1,0.0252,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.004851,0.0
+3968,LRU,hash_unique,dre_igual,primary,primary,1,1,0.0252,129,104,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,6.2e-05,0.0
+3968,LRU,hash_unique,dre_igual,primary,primary,2,1,0.0252,129,104,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,4.6e-05,0.0
+3968,LRU,hash_unique,dre_igual,primary,primary,3,1,0.0252,129,104,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,4.5e-05,0.0
+3968,LRU,hash_unique,faixa_cr_lt_1,scan,scan,1,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.004484,0.0
+3968,LRU,hash_unique,faixa_cr_lt_1,scan,scan,2,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.004894,0.0
+3968,LRU,hash_unique,faixa_cr_lt_1,scan,scan,3,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.004888,0.0
+3968,LRU,hash_unique,faixa_cr_lt_1,primary,scan,1,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.00464,0.0
+3968,LRU,hash_unique,faixa_cr_lt_1,primary,scan,2,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.00636,0.0
+3968,LRU,hash_unique,faixa_cr_lt_1,primary,scan,3,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.005924,0.0
+3968,LRU,hash_unique,faixa_cr_lt_1,secondary,secondary,1,29,0.7308,129,104,0,2,29,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,29,0,60,31,29,0.5166666666666667,0,0,27,2,0.000453,0.0
+3968,LRU,hash_unique,faixa_cr_lt_1,secondary,secondary,2,29,0.7308,129,104,0,2,29,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,29,0,60,31,29,0.5166666666666667,0,0,27,2,0.000324,0.0
+3968,LRU,hash_unique,faixa_cr_lt_1,secondary,secondary,3,29,0.7308,129,104,0,2,29,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,29,0,60,31,29,0.5166666666666667,0,0,27,2,0.000316,0.0
+3968,LRU,hash_unique,faixa_cr_lt_50,scan,scan,1,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.007896,0.0
+3968,LRU,hash_unique,faixa_cr_lt_50,scan,scan,2,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.008086,0.0
+3968,LRU,hash_unique,faixa_cr_lt_50,scan,scan,3,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.007812,0.0
+3968,LRU,hash_unique,faixa_cr_lt_50,primary,scan,1,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.00471,0.0
+3968,LRU,hash_unique,faixa_cr_lt_50,primary,scan,2,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.004372,0.0
+3968,LRU,hash_unique,faixa_cr_lt_50,primary,scan,3,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.004781,0.0
+3968,LRU,hash_unique,faixa_cr_lt_50,secondary,secondary,1,1926,48.5383,129,104,0,2,181,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,1634,0,3904,2270,1634,0.5814549180327869,0,0,1582,52,0.017534,0.0
+3968,LRU,hash_unique,faixa_cr_lt_50,secondary,secondary,2,1926,48.5383,129,104,0,2,181,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,1634,0,3904,2270,1634,0.5814549180327869,0,0,1582,52,0.017529,0.0
+3968,LRU,hash_unique,faixa_cr_lt_50,secondary,secondary,3,1926,48.5383,129,104,0,2,181,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,1634,0,3904,2270,1634,0.5814549180327869,0,0,1582,52,0.017315,0.0
+3968,LRU,hash_not_unique,dre_igual,scan,scan,1,1,0.0252,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003435,0.0
+3968,LRU,hash_not_unique,dre_igual,scan,scan,2,1,0.0252,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003715,0.0
+3968,LRU,hash_not_unique,dre_igual,scan,scan,3,1,0.0252,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003371,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_1,scan,scan,1,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003276,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_1,scan,scan,2,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003243,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_1,scan,scan,3,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003256,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_1,primary,scan,1,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003083,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_1,primary,scan,2,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003074,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_1,primary,scan,3,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003066,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_1,secondary,secondary,1,29,0.7308,222,104,0,2,4,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,60,56,4,0.9333333333333333,0,0,2,2,0.000226,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_1,secondary,secondary,2,29,0.7308,222,104,0,2,4,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,60,56,4,0.9333333333333333,0,0,2,2,0.000216,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_1,secondary,secondary,3,29,0.7308,222,104,0,2,4,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,60,56,4,0.9333333333333333,0,0,2,2,0.000218,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_50,scan,scan,1,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004997,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_50,scan,scan,2,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004973,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_50,scan,scan,3,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004958,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_50,primary,scan,1,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004972,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_50,primary,scan,2,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004947,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_50,primary,scan,3,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004985,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_50,secondary,secondary,1,1926,48.5383,222,104,0,2,148,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,148,0,3904,3756,148,0.9620901639344263,0,0,96,52,0.01144,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_50,secondary,secondary,2,1926,48.5383,222,104,0,2,148,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,148,0,3904,3756,148,0.9620901639344263,0,0,96,52,0.011342,0.0
+3968,LRU,hash_not_unique,faixa_cr_lt_50,secondary,secondary,3,1926,48.5383,222,104,0,2,148,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,148,0,3904,3756,148,0.9620901639344263,0,0,96,52,0.011575,0.0
+3968,LRU,bplus_unique,dre_igual,scan,scan,1,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003214,0.0
+3968,LRU,bplus_unique,dre_igual,scan,scan,2,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003087,0.0
+3968,LRU,bplus_unique,dre_igual,scan,scan,3,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003273,0.0
+3968,LRU,bplus_unique,dre_igual,primary,primary:descida,1,1,0.0252,129,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,5e-05,0.0
+3968,LRU,bplus_unique,dre_igual,primary,primary:descida,2,1,0.0252,129,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,3.5e-05,0.0
+3968,LRU,bplus_unique,dre_igual,primary,primary:descida,3,1,0.0252,129,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,2.9e-05,0.0
+3968,LRU,bplus_unique,faixa_cr_lt_1,scan,scan,1,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002992,0.0
+3968,LRU,bplus_unique,faixa_cr_lt_1,scan,scan,2,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002963,0.0
+3968,LRU,bplus_unique,faixa_cr_lt_1,scan,scan,3,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002968,0.0
+3968,LRU,bplus_unique,faixa_cr_lt_50,scan,scan,1,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.00476,0.0
+3968,LRU,bplus_unique,faixa_cr_lt_50,scan,scan,2,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.004718,0.0
+3968,LRU,bplus_unique,faixa_cr_lt_50,scan,scan,3,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.004722,0.0
+3968,LRU,bplus_not_unique,dre_igual,scan,scan,1,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003208,0.0
+3968,LRU,bplus_not_unique,dre_igual,scan,scan,2,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003137,0.0
+3968,LRU,bplus_not_unique,dre_igual,scan,scan,3,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.00308,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_1,scan,scan,1,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002989,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_1,scan,scan,2,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002982,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_1,scan,scan,3,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002969,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,1,29,0.7308,129,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,6.4e-05,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,2,29,0.7308,129,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,5.8e-05,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,3,29,0.7308,129,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,5.7e-05,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_50,scan,scan,1,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.004688,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_50,scan,scan,2,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.004662,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_50,scan,scan,3,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.004709,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,1,1926,48.5383,129,1,0,2,63,63,folhas_ate_primeira_chave_fora_da_faixa,63,0,63,0,63,0.0,0,0,63,0,0.003347,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,2,1926,48.5383,129,1,0,2,63,63,folhas_ate_primeira_chave_fora_da_faixa,63,0,63,0,63,0.0,0,0,63,0,0.00333,0.0
+3968,LRU,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,3,1926,48.5383,129,1,0,2,63,63,folhas_ate_primeira_chave_fora_da_faixa,63,0,63,0,63,0.0,0,0,63,0,0.003323,0.0
+3968,FIFO,heap,dre_igual,scan,scan,1,1,0.0252,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.002338,0.0
+3968,FIFO,heap,dre_igual,scan,scan,2,1,0.0252,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.002278,0.0
+3968,FIFO,heap,dre_igual,scan,scan,3,1,0.0252,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.002273,0.0
+3968,FIFO,heap,dre_igual,secondary,secondary,1,1,0.0252,129,104,129,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,4.3e-05,0.0
+3968,FIFO,heap,dre_igual,secondary,secondary,2,1,0.0252,129,104,129,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,3.2e-05,0.0
+3968,FIFO,heap,dre_igual,secondary,secondary,3,1,0.0252,129,104,129,2,2,2,cadeia_hash_indice + 1 bloco_heap,2,0,2,0,2,0.0,0,0,1,1,3.3e-05,0.0
+3968,FIFO,heap,faixa_cr_lt_1,scan,scan,1,29,0.7308,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.002397,0.0
+3968,FIFO,heap,faixa_cr_lt_1,scan,scan,2,29,0.7308,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.002239,0.0
+3968,FIFO,heap,faixa_cr_lt_1,scan,scan,3,29,0.7308,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.002168,0.0
+3968,FIFO,heap,faixa_cr_lt_1,secondary,secondary,1,29,0.7308,129,104,129,2,29,31,L+P+D <= custo <= L+P+R,29,0,31,2,29,0.06451612903225806,0,0,27,2,0.000224,0.0
+3968,FIFO,heap,faixa_cr_lt_1,secondary,secondary,2,29,0.7308,129,104,129,2,29,31,L+P+D <= custo <= L+P+R,29,0,31,2,29,0.06451612903225806,0,0,27,2,0.000214,0.0
+3968,FIFO,heap,faixa_cr_lt_1,secondary,secondary,3,29,0.7308,129,104,129,2,29,31,L+P+D <= custo <= L+P+R,29,0,31,2,29,0.06451612903225806,0,0,27,2,0.000216,0.0
+3968,FIFO,heap,faixa_cr_lt_50,scan,scan,1,1926,48.5383,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.003915,0.0
+3968,FIFO,heap,faixa_cr_lt_50,scan,scan,2,1926,48.5383,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.004122,0.0
+3968,FIFO,heap,faixa_cr_lt_50,scan,scan,3,1926,48.5383,129,104,129,2,128,128,blocos_heap_sem_cabecalho,128,0,128,0,128,0.0,0,0,128,0,0.003923,0.0
+3968,FIFO,heap,faixa_cr_lt_50,secondary,secondary,1,1926,48.5383,129,104,129,2,180,1978,L+P+D <= custo <= L+P+R,1488,0,1978,490,1488,0.24772497472194135,0,0,1436,52,0.010808,0.0
+3968,FIFO,heap,faixa_cr_lt_50,secondary,secondary,2,1926,48.5383,129,104,129,2,180,1978,L+P+D <= custo <= L+P+R,1488,0,1978,490,1488,0.24772497472194135,0,0,1436,52,0.010776,0.0
+3968,FIFO,heap,faixa_cr_lt_50,secondary,secondary,3,1926,48.5383,129,104,129,2,180,1978,L+P+D <= custo <= L+P+R,1488,0,1978,490,1488,0.24772497472194135,0,0,1436,52,0.012696,0.0
+3968,FIFO,hash_unique,dre_igual,scan,scan,1,1,0.0252,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002719,0.0
+3968,FIFO,hash_unique,dre_igual,scan,scan,2,1,0.0252,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002825,0.0
+3968,FIFO,hash_unique,dre_igual,scan,scan,3,1,0.0252,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002648,0.0
+3968,FIFO,hash_unique,dre_igual,primary,primary,1,1,0.0252,129,104,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,3.5e-05,0.0
+3968,FIFO,hash_unique,dre_igual,primary,primary,2,1,0.0252,129,104,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,2.7e-05,0.0
+3968,FIFO,hash_unique,dre_igual,primary,primary,3,1,0.0252,129,104,0,2,1,1,cadeia_bucket_hash,1,0,1,0,1,0.0,0,0,1,0,2.6e-05,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_1,scan,scan,1,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002586,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_1,scan,scan,2,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002556,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_1,scan,scan,3,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002542,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_1,primary,scan,1,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002412,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_1,primary,scan,2,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002511,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_1,primary,scan,3,29,0.7308,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.002394,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_1,secondary,secondary,1,29,0.7308,129,104,0,2,29,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,29,0,60,31,29,0.5166666666666667,0,0,27,2,0.000315,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_1,secondary,secondary,2,29,0.7308,129,104,0,2,29,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,29,0,60,31,29,0.5166666666666667,0,0,27,2,0.000312,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_1,secondary,secondary,3,29,0.7308,129,104,0,2,29,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,29,0,60,31,29,0.5166666666666667,0,0,27,2,0.000306,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_50,scan,scan,1,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.00434,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_50,scan,scan,2,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.005498,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_50,scan,scan,3,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.004372,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_50,primary,scan,1,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.005014,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_50,primary,scan,2,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.004456,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_50,primary,scan,3,1926,48.5383,129,104,0,2,129,129,todos_blocos_hash_com_cabecalho,129,0,129,0,129,0.0,0,0,129,0,0.004383,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_50,secondary,secondary,1,1926,48.5383,129,104,0,2,181,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,1638,0,3904,2266,1638,0.5804303278688525,0,0,1586,52,0.017231,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_50,secondary,secondary,2,1926,48.5383,129,104,0,2,181,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,1638,0,3904,2266,1638,0.5804303278688525,0,0,1586,52,0.017339,0.0
+3968,FIFO,hash_unique,faixa_cr_lt_50,secondary,secondary,3,1926,48.5383,129,104,0,2,181,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,1638,0,3904,2266,1638,0.5804303278688525,0,0,1586,52,0.01722,0.0
+3968,FIFO,hash_not_unique,dre_igual,scan,scan,1,1,0.0252,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003468,0.0
+3968,FIFO,hash_not_unique,dre_igual,scan,scan,2,1,0.0252,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003377,0.0
+3968,FIFO,hash_not_unique,dre_igual,scan,scan,3,1,0.0252,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003331,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_1,scan,scan,1,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003436,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_1,scan,scan,2,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003521,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_1,scan,scan,3,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003265,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_1,primary,scan,1,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003073,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_1,primary,scan,2,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003045,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_1,primary,scan,3,29,0.7308,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.003053,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_1,secondary,secondary,1,29,0.7308,222,104,0,2,4,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,60,56,4,0.9333333333333333,0,0,2,2,0.000215,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_1,secondary,secondary,2,29,0.7308,222,104,0,2,4,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,60,56,4,0.9333333333333333,0,0,2,2,0.000212,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_1,secondary,secondary,3,29,0.7308,222,104,0,2,4,60,L+P+D+cabecalho_hash <= custo <= L+P+2R,4,0,60,56,4,0.9333333333333333,0,0,2,2,0.000208,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_50,scan,scan,1,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004976,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_50,scan,scan,2,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.00495,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_50,scan,scan,3,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.00531,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_50,primary,scan,1,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004987,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_50,primary,scan,2,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004966,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_50,primary,scan,3,1926,48.5383,222,104,0,2,222,222,todos_blocos_hash_com_cabecalho,222,0,222,0,222,0.0,0,0,222,0,0.004962,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_50,secondary,secondary,1,1926,48.5383,222,104,0,2,148,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,152,0,3904,3752,152,0.9610655737704918,0,0,100,52,0.010985,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_50,secondary,secondary,2,1926,48.5383,222,104,0,2,148,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,152,0,3904,3752,152,0.9610655737704918,0,0,100,52,0.010971,0.0
+3968,FIFO,hash_not_unique,faixa_cr_lt_50,secondary,secondary,3,1926,48.5383,222,104,0,2,148,3904,L+P+D+cabecalho_hash <= custo <= L+P+2R,152,0,3904,3752,152,0.9610655737704918,0,0,100,52,0.011019,0.0
+3968,FIFO,bplus_unique,dre_igual,scan,scan,1,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.00317,0.0
+3968,FIFO,bplus_unique,dre_igual,scan,scan,2,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003067,0.0
+3968,FIFO,bplus_unique,dre_igual,scan,scan,3,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003088,0.0
+3968,FIFO,bplus_unique,dre_igual,primary,primary:descida,1,1,0.0252,129,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,4.5e-05,0.0
+3968,FIFO,bplus_unique,dre_igual,primary,primary:descida,2,1,0.0252,129,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,2.9e-05,0.0
+3968,FIFO,bplus_unique,dre_igual,primary,primary:descida,3,1,0.0252,129,1,0,2,2,2,altura_bplus,2,0,2,0,2,0.0,0,0,1,1,2.8e-05,0.0
+3968,FIFO,bplus_unique,faixa_cr_lt_1,scan,scan,1,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002996,0.0
+3968,FIFO,bplus_unique,faixa_cr_lt_1,scan,scan,2,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.00297,0.0
+3968,FIFO,bplus_unique,faixa_cr_lt_1,scan,scan,3,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002968,0.0
+3968,FIFO,bplus_unique,faixa_cr_lt_50,scan,scan,1,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.00556,0.0
+3968,FIFO,bplus_unique,faixa_cr_lt_50,scan,scan,2,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.00477,0.0
+3968,FIFO,bplus_unique,faixa_cr_lt_50,scan,scan,3,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.004857,0.0
+3968,FIFO,bplus_not_unique,dre_igual,scan,scan,1,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003305,0.0
+3968,FIFO,bplus_not_unique,dre_igual,scan,scan,2,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003097,0.0
+3968,FIFO,bplus_not_unique,dre_igual,scan,scan,3,1,0.0252,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003073,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_1,scan,scan,1,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002989,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_1,scan,scan,2,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.002975,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_1,scan,scan,3,29,0.7308,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.003008,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,1,29,0.7308,129,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,6.5e-05,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,2,29,0.7308,129,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,5.9e-05,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_1,primary,primary:primeira_folha,3,29,0.7308,129,1,0,2,1,1,folhas_ate_primeira_chave_fora_da_faixa,1,0,1,0,1,0.0,0,0,1,0,5.7e-05,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_50,scan,scan,1,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.004696,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_50,scan,scan,2,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.004669,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_50,scan,scan,3,1926,48.5383,129,1,0,2,128,128,folhas_bplus,128,0,128,0,128,0.0,0,0,128,0,0.004767,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,1,1926,48.5383,129,1,0,2,63,63,folhas_ate_primeira_chave_fora_da_faixa,63,0,63,0,63,0.0,0,0,63,0,0.003324,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,2,1926,48.5383,129,1,0,2,63,63,folhas_ate_primeira_chave_fora_da_faixa,63,0,63,0,63,0.0,0,0,63,0,0.003317,0.0
+3968,FIFO,bplus_not_unique,faixa_cr_lt_50,primary,primary:primeira_folha,3,1926,48.5383,129,1,0,2,63,63,folhas_ate_primeira_chave_fora_da_faixa,63,0,63,0,63,0.0,0,0,63,0,0.003377,0.0

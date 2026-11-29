@@ -1,0 +1,37 @@
+test_skewed_churn_with_minimum_pool (tests.test_integracao_hash_buffer.TestEstresseIntegrado.test_skewed_churn_with_minimum_pool)
+Chaves múltiplas de B (cadeias longas) + inserções/exclusões, pool de 2 páginas. ... ok
+test_dirty_pages_survive_eviction_with_tiny_pool (tests.test_integracao_hash_buffer.TestHashNoBufferReal.test_dirty_pages_survive_eviction_with_tiny_pool) ... ok
+test_matches_sqlite_lru_and_fifo (tests.test_integracao_hash_buffer.TestHashNoBufferReal.test_matches_sqlite_lru_and_fifo) ... ok
+test_non_unique_primary_scan_pages (tests.test_integracao_hash_buffer.TestHashNoBufferReal.test_non_unique_primary_scan_pages) ... ok
+test_overflow_chain_and_known_cold_cost (tests.test_integracao_hash_buffer.TestHashNoBufferReal.test_overflow_chain_and_known_cold_cost) ... ok
+test_persistence_after_close_and_reopen (tests.test_integracao_hash_buffer.TestHashNoBufferReal.test_persistence_after_close_and_reopen) ... ok
+test_range_scan_reads_every_block_once (tests.test_integracao_hash_buffer.TestHashNoBufferReal.test_range_scan_reads_every_block_once) ... ok
+test_secondary_hash_over_real_heap (tests.test_integracao_hash_buffer.TestSecundarioComHeapReal.test_secondary_hash_over_real_heap) ... ok
+test_secondary_survives_reopen (tests.test_integracao_hash_buffer.TestSecundarioComHeapReal.test_secondary_survives_reopen) ... ok
+test_clustering_is_explicitly_blocked (tests.test_secondary_scenarios.SecondaryScenarioTests.test_clustering_is_explicitly_blocked) ... ok
+test_configuration_records_available_and_effective_access (tests.test_secondary_scenarios.SecondaryScenarioTests.test_configuration_records_available_and_effective_access) ... ok
+test_real_nonunique_and_two_secondary_indexes (tests.test_secondary_scenarios.SecondaryScenarioTests.test_real_nonunique_and_two_secondary_indexes) ... ok
+test_unique_secondary_rid_and_primary_secondary_phj (tests.test_secondary_scenarios.SecondaryScenarioTests.test_unique_secondary_rid_and_primary_secondary_phj) ... ok
+test_all_available_layouts_and_sqlite_oracle (tests.test_phj_campaign.CampaignTests.test_all_available_layouts_and_sqlite_oracle) ... ok
+test_01_divisoes_fusoes_redistribuicao_e_raiz (tests.test_frente4.TestEstresse.test_01_divisoes_fusoes_redistribuicao_e_raiz) ... ok
+test_02_fanout_fisico_divide_no_interno_e_raiz (tests.test_frente4.TestEstresse.test_02_fanout_fisico_divide_no_interno_e_raiz) ... ok
+test_03_3968_registros_manutencao_e_sqlite_lru_fifo (tests.test_frente4.TestEstresse.test_03_3968_registros_manutencao_e_sqlite_lru_fifo) ... ok
+test_04_churn_intercalado_em_arvore_profunda (tests.test_frente4.TestEstresse.test_04_churn_intercalado_em_arvore_profunda) ... ok
+test_01_heap_real_hash_unique_e_bplus_not_unique (tests.test_frente4.TestSelecoes.test_01_heap_real_hash_unique_e_bplus_not_unique) ... ok
+test_02_hash_real_primary_faixa_vira_scan_e_secondary (tests.test_frente4.TestSelecoes.test_02_hash_real_primary_faixa_vira_scan_e_secondary) ... ok
+test_04_remocao_e_reuso_de_rid_exigem_manutencao (tests.test_frente4.TestSelecoes.test_04_remocao_e_reuso_de_rid_exigem_manutencao) ... ok
+test_05_persistencia_real_e_evicao_dirty_lru_fifo (tests.test_frente4.TestSelecoes.test_05_persistencia_real_e_evicao_dirty_lru_fifo) ... ok
+test_06_erros_de_catalogo_parametros_e_cabecalho (tests.test_frente4.TestSelecoes.test_06_erros_de_catalogo_parametros_e_cabecalho) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 22.876s
+
+OK
+ESTRESSE ESTRUTURAL: capacidades 3/4/5; altura >=4, exclusao total, raiz reduzida e paginas reutilizadas
+ESTRESSE FISICO: 11000 chaves, folhas=82, fanout=248, altura=3; sem capacidade artificial
+ESTRESSE SQLITE: semente=42; 3968 cargas, 1984 exclusoes e reinsercoes; LRU/FIFO, todos os operadores OK
+CHURN: 5000 operacoes intercaladas, chaves repetidas, exclusao de pares/grupos; buffer real de 3 paginas
+SELECOES REAIS: heap + hash secundario UNIQUE + B+ NOT UNIQUE; resultados iguais ao SQLite
+HASH REAL: igualdade usa primary; faixa solicitada como primary registra scan; B+ secundaria OK
+
+EXIT_CODE=0

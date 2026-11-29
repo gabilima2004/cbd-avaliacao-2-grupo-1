@@ -1,0 +1,171 @@
+Estamos finalizando a Avaliação 2 de Construção de Banco de Dados (CBD) da UFRJ, Grupo 1.
+
+O projeto foi desenvolvido em seis frentes, com auxílio de IA. A implementação integrada já passou em 155 testes, e temos campanhas experimentais de seleção, junção e ocupação.
+
+Quero organizar o repositório, consolidar a documentação, preparar os relatórios finais e registrar adequadamente o processo colaborativo de desenvolvimento.
+
+**IMPORTANTE:** priorize aproveitar o material existente, eliminar redundâncias e preservar as evidências reais. Não reimplemente funcionalidades sem necessidade.
+
+# ETAPA 1 — Organização do Git
+
+1. Verifique o estado atual do repositório e da branch `integracao/frente-3`.
+2. Identifique alterações não commitadas, arquivos temporários, duplicados e documentos desatualizados.
+3. Confira se todas as seis frentes estão integradas corretamente.
+4. Organize as alterações em commits com mensagens descritivas.
+5. Não faça push ou merge na `main` sem minha autorização.
+
+Não descarte arquivos ou alterações sem primeiro verificar sua importância.
+
+# ETAPA 2 — Organização da documentação
+
+Faça um levantamento completo dos documentos existentes, incluindo:
+
+- README.md
+- AUDITORIA_FINAL.md
+- POST_MORTEM.md
+- docs/ia/
+- docs/relatorio/
+- Documentações individuais das seis frentes
+- Resultados experimentais e CSVs
+
+Identifique qual é a versão mais atualizada de cada documento.
+
+Organize a documentação para evitar informações repetidas, versões contraditórias e arquivos espalhados sem necessidade.
+
+Crie uma estrutura clara, por exemplo:
+
+docs/
+- AUDITORIA_FINAL.md
+- RELATORIO_TECNICO.md
+- RELATORIO_IA.md
+- TRACK_IA.md
+- ia/
+- resultados/
+- figuras/
+
+Mantenha os arquivos de evidências originais, código bruto e histórico de prompts preservados.
+
+Se algum documento antigo contiver informações importantes que não estejam na versão atual, incorpore essas informações antes de arquivá-lo.
+
+Atualize o README principal com a arquitetura do projeto, instruções de execução, testes, estrutura do repositório e localização dos relatórios.
+
+Corrija links internos que deixarem de funcionar após a reorganização.
+
+# ETAPA 3 — TRACK_IA.md: histórico colaborativo do uso de IA
+
+Crie `docs/TRACK_IA.md` para documentar como o grupo utilizou IA ao longo do desenvolvimento.
+
+Quero que o documento demonstre o processo colaborativo, incluindo planejamento, organização das tarefas, implementação, testes, revisão de código e integração.
+
+Organize o histórico cronologicamente, com seções como:
+
+1. Planejamento inicial e interpretação do enunciado.
+2. Definição dos parâmetros compartilhados e divisão do trabalho entre seis integrantes.
+3. Desenvolvimento das seis frentes.
+4. Testes individuais e identificação de limitações.
+5. Integração dos módulos.
+6. Auditoria final e correção de problemas.
+7. Consolidação dos resultados e preparação da entrega.
+
+Para cada etapa, registre:
+
+- Objetivo da interação com a IA.
+- Prompt original, quando disponível.
+- Integrante ou frente responsável, quando identificável.
+- Arquivos ou commits relacionados.
+- Resposta ou contribuição da IA.
+- Verificação e decisões tomadas pelo grupo.
+- Resultado obtido.
+
+Consulte os prompts existentes em `docs/ia/`, os históricos versionados, os commits e a documentação das frentes.
+
+Quando não existir o prompt original, pode incluir uma **reconstrução retrospectiva ilustrativa**, claramente identificada como tal e separada dos registros reais.
+
+Esses exemplos podem representar perguntas de orientação e revisão, como:
+
+- Como dividir o trabalho entre seis pessoas?
+- Como padronizar as interfaces para desenvolver em paralelo?
+- Como verificar se uma implementação de hash trata corretamente o overflow?
+- Como testar a árvore B+ em divisões e fusões de nós?
+- Como conferir se uma junção respeita o limite de memória?
+- Como comparar os resultados da bancada com SQLite?
+- Como integrar os módulos sem alterar os contratos compartilhados?
+
+Não apresente exemplos reconstruídos como transcrições autênticas, nem atribua a integrantes interações que não estejam documentadas.
+
+O objetivo é apresentar com clareza o processo de aprendizagem, colaboração e revisão do grupo, preservando a distinção entre histórico real e exemplos explicativos.
+
+# ETAPA 4 — Relatório técnico
+
+Gere um relatório técnico final completo, utilizando as versões mais atualizadas dos documentos e os resultados reais dos experimentos.
+
+Inclua:
+
+1. Introdução e objetivos.
+2. Arquitetura da bancada.
+3. Parâmetros e decisões de implementação, com justificativas.
+4. Organizações primárias: heap, B+ e hash.
+5. Índices secundários e métodos de acesso.
+6. Algoritmos de seleção e junção.
+7. Metodologia experimental.
+8. Indicadores e custos teóricos versus medidos.
+9. Tabelas e gráficos comparativos.
+10. Interpretação dos resultados.
+11. Recomendações de configurações para diferentes cargas de trabalho.
+12. Limitações e conclusão.
+
+Utilize os CSVs reais e gere gráficos com identificação clara de unidades, cenários e configurações.
+
+Explique resultados inesperados, especialmente diferenças entre custos teóricos e medidos.
+
+Não invente medições, conclusões ou referências bibliográficas.
+
+# ETAPA 5 — Relatório de IA
+
+Gere o relatório de IA exigido pelo professor, consolidando as evidências das seis frentes.
+
+Inclua:
+
+1. Metodologia de uso de IA.
+2. Organização colaborativa.
+3. Referências aos prompts originais e ao TRACK_IA.md.
+4. Registro do código bruto gerado.
+5. Revisão crítica por frente.
+6. Defeitos e problemas realmente identificados.
+7. Correções e refatorações.
+8. Testes individuais, de integração e de estresse.
+9. Comparações antes/depois, quando houver evidências reais.
+10. Análise crítica das limitações da IA.
+11. Conclusão sobre a contribuição humana e da IA.
+
+Atualize o POST_MORTEM.md para que represente o trabalho completo do grupo, incluindo todas as frentes.
+
+Não invente defeitos, correções, prompts históricos ou resultados de testes.
+
+# ETAPA 6 — Validação final
+
+Antes de concluir:
+
+1. Compare os relatórios com todos os requisitos obrigatórios do enunciado.
+2. Confirme que os números apresentados coincidem com os CSVs.
+3. Verifique a consistência entre README, TRACK_IA, POST_MORTEM, auditoria e relatórios.
+4. Confira se as referências para arquivos e evidências estão corretas.
+5. Execute a suíte de testes, se necessário, e registre os resultados reais.
+6. Confira se todos os arquivos necessários estão presentes.
+7. Prepare os documentos para posterior conversão em PDF, com espaços identificados para nomes e DREs.
+8. Gere `docs/CHECKLIST_ENTREGA.md` indicando o que está pronto e o que ainda falta.
+
+Não crie os slides nesta etapa, mas organize as principais figuras, tabelas e conclusões para que possam ser reutilizadas na apresentação.
+
+# RESULTADO ESPERADO
+
+Ao finalizar, apresente um resumo objetivo:
+
+- Arquivos criados e atualizados.
+- Documentos consolidados ou arquivados.
+- Estado dos testes.
+- Pendências identificadas.
+- O que ainda depende de decisão humana.
+- Estado da branch e dos commits.
+
+Não faça push ou merge sem autorização. Não apague evidências originais. Não trate informações reconstruídas como fatos históricos.
