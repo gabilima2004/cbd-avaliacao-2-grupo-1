@@ -1,5 +1,82 @@
 # Relatório técnico da Frente 6 — campanha integrada do PHJ
 
+## Integração comparativa posterior: Block Nested Loop e Sort-Merge
+
+Esta atualização usa os arquivos existentes
+`results/phj_campanha_integrada.csv`, `results/frente5_campanha.csv` e seus
+resumos, sem alterar as medições originais. Os operadores da Frente 5 estão
+em `juncoes/nested_loop.py` e `juncoes/sort_merge.py`; os adaptadores em
+`bancada/frente5.py` expõem `JoinRequest → JoinExecution`, caminhos efetivos e
+estimativas próprias. A CLI geral `bancada.phj` aceita os três algoritmos por
+JSON. O histórico de pendências ao fim deste documento é anterior à integração.
+
+Ambas as campanhas usaram seed 42, 32 páginas de buffer, 16 páginas de
+trabalho, LRU/FIFO, três tamanhos, 11 layouts e três repetições. Cada campanha
+comparou as seis colunas **com multiplicidade** ao SQLite antes da região
+cronometrada. `python -m bancada.comparar_campanhas` verificou 66 configurações
+comuns e 594 linhas `ok`: por configuração, contagem e checksum coincidem nas
+nove execuções, e todas terminaram com flush, zero pins e temporários limpos.
+A suíte completa passou com 137 testes (saída em
+`docs/ia/frente6/testes_integracao_tres_joins.txt`). A validação nova cobre
+os 11 layouts em LRU/FIFO para os dois joins da Frente 5, incluindo B+ e Hash
+reais; a CLI foi exercitada com os três operadores.
+
+E/S física medida pelo Buffer Pool; cada célula é **medida (estimada)** nas
+três repetições. Exemplos selecionados, sem agregar organizações diferentes:
+
+| Tamanho Aluno × Inscrição | Join | Heap/Heap LRU | Heap/Heap FIFO | B+/B+ LRU | B+/B+ FIFO |
+|---|---|---:|---:|---:|---:|
+| 248 × 248 | PHJ | 50 (48) | 50 (48) | 50 (48) | 50 (48) |
+| 248 × 248 | BNL | 16 (16) | 16 (16) | 16 (16) | 16 (16) |
+| 248 × 248 | SMJ | 16 (16) | 16 (16) | 16 (16) | 16 (16) |
+| 248 × 3.968 | PHJ | 410 (408) | 424 (408) | 410 (408) | 424 (408) |
+| 248 × 3.968 | BNL | 136 (136) | 136 (136) | 136 (136) | 136 (136) |
+| 248 × 3.968 | SMJ | 406 (392) | 406 (392) | 136 (136) | 136 (136) |
+| 3.968 × 3.968 | PHJ | 1.264 (768) | 1.200 (768) | 1.268 (768) | 1.218 (768) |
+| 3.968 × 3.968 | BNL | 1.408 (1.408) | 1.408 (1.408) | 1.408 (1.408) | 1.408 (1.408) |
+| 3.968 × 3.968 | SMJ | 832 (768) | 832 (768) | 256 (256) | 256 (256) |
+
+O BNL escolhe o menor lado externo e sua fórmula é
+`B_externo + ceil(B_externo/(M−2)) × B_interno`; as leituras medidas coincidiram
+com essa base nesses exemplos. O SMJ pula a ordenação quando as duas B+
+primárias entregam folhas pela chave de junção: no maior B+/B+ foram 256 E/S,
+sem escrita temporária. Em Heap/Heap maior, as corridas e o merge parcial
+explicam o desvio de 64 E/S acima da fórmula base do SMJ. A diferença entre
+PHJ medido e estimado no maior par inclui reparticionamento, temporários e
+metadados, conforme evidência detalhada abaixo. Índice secundário disponível
+continua registrado mesmo quando o algoritmo varre a relação.
+
+O CV temporal excedeu 5% em **20/66** grupos PHJ, **30/66** BNL e **37/66**
+SMJ. Os grupos não foram filtrados. Os tempos das campanhas foram obtidos em
+execuções separadas, sem esvaziar cache do sistema operacional nem `fsync`;
+essas medidas não sustentam uma classificação temporal geral dos operadores.
+Os cenários B+ secundária NOT UNIQUE de Inscrição e clustering continuam fora
+dos 11 layouts disponíveis.
+
+Como confirmação independente da integração, a campanha Frente 5 foi
+**reexecutada nesta branch** em `results/frente5_integracao_validada.csv` (mais
+`_metricas.csv`, `_resumo.csv`, `_configs.json`): 396 medições `ok`, 396
+validações SQLite, E/S medida e estimada idênticas nos 132 grupos da campanha
+anterior. A checagem cruzada com o CSV PHJ confirmou novamente os 66 grupos
+e as 594 saídas. Nesta reexecução, o CV > 5% ocorreu em **54/66** grupos BNL
+e **45/66** SMJ; a diferença entre sessões evidencia a sensibilidade temporal
+da medição, sem mudar o resultado lógico ou a E/S desta matriz.
+
+```powershell
+python -m unittest discover -v *> docs/ia/frente6/testes_integracao_tres_joins.txt
+python -m bancada.campaign
+python -m bancada.campaign_frente5
+python -m bancada.comparar_campanhas
+python -m bancada.graficos_frente5
+python -m bancada.campaign_frente5 --output results/frente5_integracao_validada.csv --metrics results/frente5_integracao_validada_metricas.csv --summary results/frente5_integracao_validada_resumo.csv --configs results/frente5_integracao_validada_configs.json
+python -c "from bancada.comparar_campanhas import check; print(check(['results/phj_campanha_integrada.csv','results/frente5_integracao_validada.csv']))"
+```
+
+Gráficos comparativos existentes:
+`results/charts/frente5_estimado_x_medido.svg` e
+`results/charts/frente5_grande_grande_organizacoes.svg`. Os CSVs brutos,
+configurações e resumos de cada campanha ficam em `results/`.
+
 ## Escopo e rastreabilidade
 
 Fonte exclusiva desta análise: `results/phj_campanha_integrada.csv` e `results/phj_campanha_integrada_resumo.csv`. Os CSVs anteriores permanecem como histórico e não são misturados aos números abaixo.

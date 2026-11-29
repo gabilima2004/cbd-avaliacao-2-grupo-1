@@ -1,5 +1,64 @@
 # Bancada experimental do Partition Hash Join
 
+## Atualização: integração dos três joins (29/11/2026)
+
+As implementações recebidas em `juncoes/nested_loop.py` e
+`juncoes/sort_merge.py` foram integradas pelo módulo `bancada/frente5.py`.
+Os adaptadores `block_nested_loop_join` e `sort_merge_join` seguem
+`JoinRequest → JoinExecution`; agora também estão no registro da CLI geral
+`bancada.phj`. O comando antigo sem JSON continua a executar PHJ + Heap/Heap.
+O primeiro calcula `B_externo + ceil(B_externo/(M-2)) × B_interno` (menor lado
+externo); o segundo estima ordenação e merge conforme os lados já ordenados.
+Em B+ primária pela chave do join, usa as folhas em ordem sem gerar corridas.
+
+```powershell
+python -m unittest discover -v *> docs/ia/frente6/testes_integracao_tres_joins.txt
+python -m bancada.comparar_campanhas
+python -m bancada.campaign_frente5
+python -m bancada.graficos_frente5
+python -m bancada.phj --configurations results/frente5_campanha_configs.json --output results/joins_cli_reproducao.csv
+```
+
+O comando `campaign_frente5` recria seus próprios quatro arquivos
+`results/frente5_campanha*` (CSV bruto, métricas, resumo e configurações), sem
+alterar os resultados PHJ. Para comparação reproduzível dos três operadores,
+execute também `python -m bancada.campaign` e então
+`python -m bancada.comparar_campanhas`. A CLI geral aceita uma lista JSON com
+qualquer um dos três `algorithm`; o último comando acima é uma demonstração
+opcional e reexecuta as 396 configurações do colega em arquivo separado.
+
+No estado verificado, os dois CSVs de campanha contêm 594 medições `ok`:
+66 configurações comuns, três operadores e três repetições por operador.
+As 594 saídas têm o mesmo par (contagem, checksum) por configuração; cada
+campanha valida separadamente o multiconjunto completo das seis colunas com
+SQLite fora do cronômetro. Não sobraram pins ou arquivos temporários e todas
+as linhas registraram flush. A suíte completa passou: 137 testes.
+Os testes de bancada cobrem os 11 layouts disponíveis em LRU/FIFO para os
+dois novos joins, incluindo B+ e Hash reais, e exercitam a CLI com os três.
+
+Uma execução independente na branch atual foi salva em
+`results/frente5_integracao_validada.csv`, com seus arquivos `_metricas.csv`,
+`_resumo.csv` e `_configs.json` homônimos. Foram 396/396 medições válidas e
+396 validações SQLite; os 132 grupos mantiveram a mesma E/S medida e estimada
+da campanha anterior. Comparada ao PHJ, essa nova execução também passou nas
+66 configurações comuns e 594 linhas. O novo resumo registrou CV > 5% em
+54 grupos BNL e 45 SMJ (99/132); o resumo antigo registrava 30 e 37.
+Comando exato para refazer a execução independente:
+
+```powershell
+python -m bancada.campaign_frente5 --output results/frente5_integracao_validada.csv --metrics results/frente5_integracao_validada_metricas.csv --summary results/frente5_integracao_validada_resumo.csv --configs results/frente5_integracao_validada_configs.json
+python -c "from bancada.comparar_campanhas import check; print(check(['results/phj_campanha_integrada.csv','results/frente5_integracao_validada.csv']))"
+```
+
+O CSV distingue organização física, acesso disponível e efetivo. BNL varre
+os dois lados; SMJ usa `bplus_ordered_scan` na B+ primária pertinente ou
+`scan+sort`/`hash_full_scan+sort` nos outros lados. Hash secundário UNIQUE
+de Aluno continua registrado como disponível, mesmo quando não é consultado.
+O contrato de temporários, buffer frio, cronômetro, checksum e flush é o de
+`measure_join()` para todos. As seções históricas abaixo descrevem o estado
+anterior à entrega dos joins. A B+ secundária NOT UNIQUE de Inscrição e os
+casos dependentes de clustering permanecem pendentes.
+
 ## Campanha integrada do PHJ (28/11/2026)
 
 Execute na raiz do repositório:

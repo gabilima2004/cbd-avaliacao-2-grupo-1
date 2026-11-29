@@ -108,3 +108,23 @@ nova = self._grava(heapq.merge(*(c.le() for c in grupo), key=lado.k))
 ```
 
 O merge final precisa de uma página por corrida, mais uma de saída. Se passar de M, junta só as corridas que faltam: juntar k corridas reduz a contagem em k − 1.
+
+## Atualização de integração na bancada geral (29/11/2026)
+
+O registro de adaptadores da CLI `bancada.phj` agora aceita
+`block_nested_loop_join`, `sort_merge_join` e `partition_hash_join` via JSON,
+preservando o comando antigo Heap/Heap PHJ. O teste da bancada cobre os 11
+layouts disponíveis em LRU e FIFO para os dois joins desta frente e verifica
+os três algoritmos na CLI. A suíte completa atual passou com 137 testes; a
+saída está em `docs/ia/frente6/testes_integracao_tres_joins.txt` (substitui as
+contagens históricas de 8/99 testes nesta revisão).
+
+`python -m bancada.comparar_campanhas` conferiu os CSVs brutos de PHJ e desta
+frente: 66 configurações comuns, 594 medições `ok`, mesmas contagens e
+checksums em cada grupo de nove repetições, zero pins e temporários ao final.
+Cada campanha também validou os multiconjuntos completos de seis colunas
+contra SQLite fora do cronômetro. Os valores comparativos de E/S, a variação
+temporal e os comandos estão em `docs/RESULTADOS_PARTITION_HASH_JOIN.md`.
+Uma reexecução em `results/frente5_integracao_validada.csv` e seus arquivos
+associados confirmou 396 comparações SQLite, 132 grupos com mesma E/S e
+estimativa do CSV original, e CV > 5% em 54 grupos BNL e 45 SMJ nesta sessão.

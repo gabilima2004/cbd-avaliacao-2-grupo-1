@@ -176,3 +176,45 @@ detalhes de E/S medida/estimada e as pendências.
   três tamanhos, orçamento 16, Buffer Pool 32, LRU/FIFO, SQLite e política de
   checksum/flush; validar o multiconjunto e os temporários antes de executar
   uma nova campanha comparativa em CSVs separados.
+
+## Encerramento da integração dos joins da Frente 5 (29/11/2026)
+
+Os dois itens finais do checklist histórico acima foram concluídos para os
+**11 layouts disponíveis**. As assinaturas recebidas são
+`NestedLoopBlocos(buffer, paginas_trabalho).join(esquerda, direita, campos)` e
+`SortMerge(buffer, paginas_trabalho, prefixo).join(...)`. Os algoritmos dos
+colegas permanecem em `juncoes/`; `bancada/frente5.py` os adapta para
+`JoinRequest → JoinExecution` e fornece `access_paths()`/`estimate_io()`.
+`bancada.phj` passou a registrar os dois adaptadores para a CLI por JSON.
+
+`measure_join()` continua a definir o mesmo buffer frio, contadores,
+cronômetro, consumo do gerador, checksum, fechamento, flush e limpeza; carga
+das relações/índices e comparação multiconjunto de seis colunas com SQLite
+ocorrem fora do tempo. O BNL varre e usa a menor relação externa; o SMJ
+reconhece as folhas B+ ordenadas pela chave e evita corridas nesses lados.
+Acesso secundário disponível permanece visível no CSV mesmo quando não usado.
+
+Executado: `python -m unittest discover -v` (137 testes, `OK`; registro em
+`testes_integracao_tres_joins.txt`) e `python -m bancada.comparar_campanhas`.
+Os arquivos brutos preservados em `results/phj_campanha_integrada.csv` e
+`results/frente5_campanha.csv` somam 594 execuções válidas, 66 configurações
+comuns, três repetições por join e configuração. Todas as nove saídas por
+configuração coincidiram em contagem e checksum, sem pins ou temporários
+remanescentes. Os resumos registram CV > 5% em 20 grupos PHJ, 30 BNL e 37
+SMJ; permanecem visíveis e não justificam ordenar tempos de campanhas
+separadas. E/S medida versus estimada, exemplos e comandos reprodutíveis estão
+no começo de `docs/RESULTADOS_PARTITION_HASH_JOIN.md`.
+
+Uma reexecução independente ficou em `results/frente5_integracao_validada.csv`
+e arquivos de métricas, resumo e configurações correspondentes: 396/396
+medições válidas e 396 validações SQLite. A E/S medida e a estimativa foram
+iguais às anteriores em todos os 132 grupos. No novo resumo, CV > 5% subiu
+para 54/66 grupos BNL e 45/66 SMJ; a variação de tempo entre sessões deve
+continuar explícita. O cruzamento com o CSV PHJ confirmou novamente as 594
+linhas sem divergência de contagem/checksum ou recursos remanescentes.
+
+Permanecem pendentes a B+ secundária NOT UNIQUE de Inscrição e a confirmação
+de clustering para os cenários secundários correspondentes. A comparação
+futura desses layouts deve reutilizar seed 42, os dados de Aluno/Inscrição,
+32 páginas de buffer, 16 páginas de trabalho, LRU/FIFO, os três pares de
+tamanhos e a mesma validação e política de medição.

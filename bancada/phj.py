@@ -15,6 +15,7 @@ from .sources import BPlusPrimarySource, HashPrimarySource, SecondaryHashHeapSou
 
 from .core import (MASK128, ExperimentSpec, JoinRequest,
                    PartitionHashJoinAdapter, measure_join, pair_token, write_csv)
+from .frente5 import BlockNestedLoopJoinAdapter, SortMergeJoinAdapter
 
 
 SCENARIOS = ('small-small', 'small-large', 'large-large')
@@ -22,7 +23,11 @@ POLICIES = ('LRU', 'FIFO')
 ORGANIZATIONS = ('heap-heap', 'bplus-heap', 'bplus-bplus',
                  'heap-hash', 'bplus-hash', 'heap-bplus', 'hash-heap',
                  'hash-bplus', 'hash-hash')
-ADAPTERS = {'partition_hash_join': PartitionHashJoinAdapter}
+ADAPTERS = {
+    PartitionHashJoinAdapter.name: PartitionHashJoinAdapter,
+    BlockNestedLoopJoinAdapter.name: BlockNestedLoopJoinAdapter,
+    SortMergeJoinAdapter.name: SortMergeJoinAdapter,
+}
 
 
 @dataclass(frozen=True)

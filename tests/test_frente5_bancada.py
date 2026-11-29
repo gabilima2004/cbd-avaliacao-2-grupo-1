@@ -1,11 +1,15 @@
 """Frente 5 na bancada da frente 6: adaptadores, B+ primária real e SQLite."""
 
 import unittest
+import json
+from pathlib import Path
+import tempfile
 
 from bancada.campaign_frente5 import SQLiteOracleFrente5
+from bancada.campaign import AVAILABLE
 from bancada.frente5 import (BlockNestedLoopJoinAdapter, FonteOrdenada,
                              SortMergeJoinAdapter, ordenada_por)
-from bancada.phj import ExperimentConfig, run_configurations
+from bancada.phj import ExperimentConfig, main, run_configurations
 
 NL, SM = BlockNestedLoopJoinAdapter.name, SortMergeJoinAdapter.name
 
@@ -31,10 +35,7 @@ class SQLiteNasOrganizacoes(unittest.TestCase):
     """Cada algoritmo, cada organização disponível, LRU e FIFO: igual ao SQLite."""
 
     def test_multiconjunto_igual_ao_sqlite(self):
-        layouts = [('heap-heap', 'full_scan', 'none'), ('bplus-heap', 'full_scan', 'none'),
-                   ('heap-bplus', 'full_scan', 'none'), ('bplus-bplus', 'full_scan', 'none'),
-                   ('bplus-hash', 'full_scan', 'none'), ('hash-hash', 'full_scan', 'none'),
-                   ('heap-bplus', 'primary_secondary', 'hash_unique')]
+        layouts = AVAILABLE
         for algorithm in (NL, SM):
             for org, access, sec in layouts:
                 for policy in ('LRU', 'FIFO'):
@@ -45,6 +46,26 @@ class SQLiteNasOrganizacoes(unittest.TestCase):
                         self.assertEqual(r.validation_status, 'ok', r.error_message)
                         self.assertTrue(r.temporary_files_cleaned)
                         self.assertEqual(r.pinned_pages_after, 0)
+
+    def test_cli_geral_aceita_os_tres_adaptadores(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config = Path(directory) / 'configs.json'
+            output = Path(directory) / 'joins.csv'
+            config.write_text(json.dumps([
+                {'algorithm': algorithm, 'organization': 'heap-heap',
+                 'scenario': 'small-small', 'small_size': 12,
+                 'buffer_pages': 5, 'memory_pages': 3}
+                for algorithm in ('partition_hash_join', NL, SM)]),
+                encoding='utf-8')
+            self.assertEqual(main(['--configurations', str(config),
+                                   '--output', str(output)]), 0)
+            from bancada.analysis import read_results
+            rows = read_results(output)
+            self.assertEqual([r['validation_status'] for r in rows], ['ok'] * 3)
+            self.assertEqual(len({(r['result_count'], r['result_checksum'])
+                                  for r in rows}), 1)
+            self.assertEqual({r['algorithm'] for r in rows},
+                             {'partition_hash_join', NL, SM})
 
 
 class BPlusRealOrdenada(unittest.TestCase):
