@@ -1,0 +1,7 @@
+# Keep evidence and captured results byte-for-byte, including line endings.
+docs/ia/frente4/** -text
+docs/ia/auditoria_* -text
+docs/ia/integracao_frente3_* -text
+docs/ia/prompt_consolidacao_entrega.txt -text
+docs/ia/validacao_entrega.txt -text
+results/auditoria_* -text
