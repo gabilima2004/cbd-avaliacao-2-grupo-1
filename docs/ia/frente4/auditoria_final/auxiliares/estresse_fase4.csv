@@ -1,0 +1,19 @@
+cenario,versao,variante,ordem,operacoes,tempo_s,requisicoes,acertos,leituras,gravacoes,blocos_arquivo,blocos_free,resultado_correto,registros_fantasmas,violacoes_finais,checagens_com_violacao,rejeicoes_validas,falhas_inesperadas,primeira_falha,pins_presos
+E1 manutencao 31/510,bruto,unique,31/510,20000,3.571,47826,37356,9845,10438,755,561,True,0,0,0,0,0,,0
+E1 manutencao 31/510,novo,unique,31/510,20000,1.742,45260,35306,9954,9994,202,8,True,0,0,0,0,0,,0
+E2 manutencao 4/4,bruto,unique,4/4,5000,0.217,22892,21446,253,1410,1195,1187,True,0,0,0,0,0,,0
+E2 manutencao 4/4,novo,unique,4/4,5000,0.222,20507,20419,88,105,52,44,True,0,0,0,0,0,,0
+E3 robustez 2% invalidas,bruto,unique,4/4,5000,0.111,9818,5472,292,552,312,290,False,scan falhou: BufferFullError,falhou: BufferFullError,0,0,3766,passo 40: error,32
+E3 robustez 2% invalidas,novo,unique,4/4,5000,0.401,25030,23430,1600,1562,67,17,True,0,0,0,88,0,,0
+E5 bulk_load fill=0.7,bruto,unique,31/510,0,0.0,0,0,0,0,183,0,True,0,2,0,0,0,,0
+E5 bulk_load fill=0.7,novo,unique,31/510,0,0.0,0,0,0,0,182,0,True,0,0,0,0,0,,0
+E1 manutencao 31/510,bruto,not_unique,31/340,20000,2.671,47520,29383,17695,18105,572,378,True,0,0,0,0,0,,0
+E1 manutencao 31/510,novo,not_unique,31/340,20000,1.906,45056,27182,17874,17912,200,6,True,0,0,0,0,0,,0
+E2 manutencao 4/4,bruto,not_unique,4/4,5000,0.129,18507,17882,56,592,571,565,True,0,0,0,0,0,,0
+E2 manutencao 4/4,novo,not_unique,4/4,5000,0.185,17131,17090,41,47,40,34,True,0,0,0,0,0,,0
+E3 robustez 2% invalidas,bruto,not_unique,4/4,5000,0.169,13156,8717,1438,867,278,204,False,scan falhou: BufferFullError,falhou: BufferFullError,0,0,2763,passo 40: error,32
+E3 robustez 2% invalidas,novo,not_unique,4/4,5000,0.303,19450,18616,834,818,51,12,True,0,0,0,88,0,,0
+E5 bulk_load fill=0.7,bruto,not_unique,31/340,0,0.0,0,0,0,0,183,0,True,0,2,0,0,0,,0
+E5 bulk_load fill=0.7,novo,not_unique,31/340,0,0.0,0,0,0,0,182,0,True,0,0,0,0,0,,0
+E4 leitura (cursor + 2000 buscas),bruto,unique,31/510,5968,0.154,8096,6448,1648,0,130,0,True,0,0,0,0,0,,0
+E4 leitura (cursor + 2000 buscas),novo,unique,31/510,5968,0.082,4128,2480,1648,0,130,0,True,0,0,0,0,0,,0

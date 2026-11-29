@@ -1,4 +1,39 @@
-# Frente 3 — hash externo
+# Avaliação 2 de CBD — Grupo 1
+
+Python 3.11 e biblioteca padrão. Módulos atuais: `buffer_heap` (frente 1),
+`arvore_b` (frente 2), `hash_externo` (frente 3), `indice_bmais` e
+`selecoes` (frente 4), `juncoes` (frente 5), `partition_hash_join` e
+`bancada` (frente 6).
+
+## Frente 4 — índice B+ secundário e seleções
+
+Python 3.11, sem pacotes externos. Na raiz:
+
+```powershell
+python tests/validar_entrega.py --saida results/validacao_ultima_execucao
+python tests/verificar_integracao_frente4.py
+```
+
+Procure `Ran 166 tests`, `OK`, `EXIT_CODE=0` e `HASHES=OK`.
+São 1.440 medições de seleções nas cinco organizações primárias e 810 dos
+três joins com os índices integrados. O executor registra stdout/stderr
+e propaga as falhas; os resultados preservados ficam em
+`docs/ia/frente4/auditoria_final/`.
+
+A B+ secundária mantém uma entrada por valor e listas paginadas de RIDs,
+com divisão, redistribuição/fusão e reuso de páginas.
+`TabelaSelecao` oferece scan/primary/secondary. O adaptador `BMaisComRID`
+usa a B+ primária real; gerações e origem impedem consultar RIDs obsoletos.
+
+A implementação física de clustering no hash pertence à frente 3 e está
+na branch `frente-3-hash-externo`. Ela não faz parte desta contribuição.
+A integração desse recurso deve ser feita a partir da branch responsável.
+
+Uso e apresentação: [docs/FRENTE4.md](docs/FRENTE4.md).
+Bruto, prompts e revisão: [docs/ia/frente4/REVISAO.md](docs/ia/frente4/REVISAO.md).
+Cobertura e limites: [docs/AUDITORIA_ENUNCIADO.md](docs/AUDITORIA_ENUNCIADO.md).
+
+## Frente 3 — hash externo
 
 Implementação em Python 3.11, somente biblioteca padrão. Fontes: enunciado da Avaliação 2 (seções 3.5, 4.2 e 7) e plano do grupo. O repositório recebido continha somente esses dois documentos, sem interfaces implementadas nem AGENTS.md.
 
@@ -8,7 +43,7 @@ Na raiz, execute:
 python tests/run.py
 ```
 
-Confira seis testes `ok`, `Ran 6 tests`, `OK` e `EXIT_CODE=0`. As linhas UNIQUE, REPETIDA, SECUNDARIO e ESTRESSE descrevem as verificações, feitas com asserts. A saída é salva em `docs/ia/testes_ultima_execucao.txt`. Não é necessário instalar dependências. `pypdf` foi usado apenas para ler o enunciado, não faz parte da implementação.
+Os seis testes de hash agora executam junto com as demais frentes. As linhas UNIQUE, REPETIDA, SECUNDARIO e ESTRESSE descrevem suas verificações, feitas com asserts. A saída desse comando é salva em `docs/ia/testes_ultima_execucao.txt`. Para executar só o hash: `python -m unittest tests.test_hash -v`. Não é necessário instalar dependências. `pypdf` foi usado apenas para ler o enunciado, não faz parte da implementação.
 
 ## Uso e integração
 
@@ -22,7 +57,7 @@ registros = list(h.find_equal(0, 1, 'primary'))
 h = HashPrimario(buffer, arquivo, allocate)
 ```
 
-`buffer.pin(arquivo, bloco)` deve devolver bytes mutáveis de 4096 bytes e `buffer.unpin(arquivo, bloco, dirty=False)` deve liberar a página. Não há I/O direto no hash. O adaptador `allocate(arquivo)` deve reservar um bloco zerado no fim e retornar seu número; criação exige arquivo vazio. A alocação é responsabilidade do gerente de arquivos, ainda ausente. Arquivos de dados e índice devem ter identificadores distintos.
+`buffer.pin(arquivo, bloco)` deve devolver bytes mutáveis de 4096 bytes e `buffer.unpin(arquivo, bloco, dirty=False)` deve liberar a página. Não há I/O direto no hash. O adaptador `allocate(arquivo)` deve reservar um bloco zerado no fim e retornar seu número; criação exige arquivo vazio. Com a frente 1, abra o arquivo com `buffer.fm.open(arquivo, 'data')` (ou `'index'`) e forneça `buffer.allocate`. Arquivos de dados e índice devem ter identificadores distintos.
 
 `Registro` é um codec provisório para três inteiros signed de 64 bits, little-endian, mais 104 bytes de preenchimento. Os campos 0/1/2 representam `aluno_id/dre/faixa_cr` ou `inscricao_id/aluno_id/turma_id`. As consultas devolvem iteradores de registros em `bytes`; `scan_pages()` entrega uma lista por página, sem manter páginas fixadas entre yields. `campo` usa posição, a tradução de nomes deve vir do catálogo.
 
