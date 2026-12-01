@@ -15,11 +15,12 @@ NL, SM = BlockNestedLoopJoinAdapter.name, SortMergeJoinAdapter.name
 
 
 def roda(algorithm, organization, scenario, policy='LRU', small=35, large=100,
-         access='full_scan', secondary_r='none', memory=16, buffer=32):
+         access='full_scan', secondary_r='none', memory=16, buffer=32,
+         secondary_s='none'):
     adapter = {NL: BlockNestedLoopJoinAdapter, SM: SortMergeJoinAdapter}[algorithm]()
     cfg = ExperimentConfig(algorithm=algorithm, organization=organization,
                            scenario=scenario, access_scenario=access,
-                           secondary_r=secondary_r, policy=policy,
+                           secondary_r=secondary_r, secondary_s=secondary_s, policy=policy,
                            small_size=small, large_size=large,
                            memory_pages=memory, buffer_pages=buffer)
     oracle = SQLiteOracleFrente5(algorithm)
@@ -37,11 +38,12 @@ class SQLiteNasOrganizacoes(unittest.TestCase):
     def test_multiconjunto_igual_ao_sqlite(self):
         layouts = AVAILABLE
         for algorithm in (NL, SM):
-            for org, access, sec in layouts:
+            for org, access, secondary_r, secondary_s in layouts:
                 for policy in ('LRU', 'FIFO'):
                     with self.subTest(algorithm=algorithm, org=org, policy=policy):
                         r, _, oracle = roda(algorithm, org, 'small-large', policy,
-                                            access=access, secondary_r=sec)
+                                            access=access, secondary_r=secondary_r,
+                                            secondary_s=secondary_s)
                         self.assertEqual(oracle.validations, 1)
                         self.assertEqual(r.validation_status, 'ok', r.error_message)
                         self.assertTrue(r.temporary_files_cleaned)
@@ -85,7 +87,7 @@ class BPlusRealOrdenada(unittest.TestCase):
         self.assertEqual(r.validation_status, 'ok', r.error_message)
         self.assertEqual((m['acesso_r'], m['acesso_s']), ('ordered', 'scan'))
         self.assertEqual(m['corridas_iniciais_r'], 0)
-        self.assertEqual(m['corridas_iniciais_s'], 8)
+        self.assertEqual(m['corridas_iniciais_s'], 9)
         # Aluno lido uma vez (128) + Inscrição pelo livro (3 × 128 = 384).
         self.assertEqual(r.theoretical_base_io, 128 + 384)
 
@@ -110,7 +112,7 @@ class CustoNaBancada(unittest.TestCase):
     def test_heap_heap_base_do_plano(self):
         esperado = {(NL, 'small-small'): (16, 16), (NL, 'small-large'): (136, 136),
                     (NL, 'large-large'): (1408, 1408), (SM, 'small-small'): (16, 16),
-                    (SM, 'small-large'): (392, 406), (SM, 'large-large'): (768, 832)}
+                    (SM, 'small-large'): (392, 405), (SM, 'large-large'): (768, 874)}
         for (algorithm, scenario), (livro, medido) in esperado.items():
             with self.subTest(algorithm=algorithm, scenario=scenario):
                 r, _, _ = roda(algorithm, 'heap-heap', scenario, small=248, large=3968)

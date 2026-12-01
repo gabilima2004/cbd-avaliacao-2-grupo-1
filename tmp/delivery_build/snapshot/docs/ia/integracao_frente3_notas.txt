@@ -1,0 +1,34 @@
+Base verificada no GitHub: origin/main ff0b152. Suíte inicial: 137 testes, OK.
+A frente 3 já estava na main, incluindo os testes com o buffer real.
+O código e as evidências da frente 4 vieram de 6b5fa15. Os 22 arquivos
+em docs/ia/frente4 foram comparados byte a byte com os blobs desse commit.
+
+Falhas intermediárias e correções
+- O teste legado da bancada esperava NotImplementedError para B+ secundária
+  NOT UNIQUE. Após conectar o índice ao carregador do heap, o cenário passou
+  a ser testado contra SQLite, mantendo o teste de bloqueio para clustering.
+- integracao_frente3_integrados_primeira_execucao.txt: a nova asserção esperava
+  scan para todos os algoritmos. O sort-merge em heap reporta scan+sort.
+  A asserção passou a exigir o rótulo próprio de cada algoritmo.
+- integracao_frente3_suite_completa_primeira_execucao.txt: o teste parametrizado
+  da frente 5 ainda desempacotava apenas um índice secundário por configuração.
+  O teste foi adaptado para repassar o índice de cada lado.
+
+Evidências finais
+- integracao_frente3_isolados.txt: seis testes com buffer/heap simulados do hash,
+  seis testes básicos simulados da B+ secundária e um contrato de B+ primária
+  simulada.
+- integracao_frente3_integrados.txt: hash/buffer/heap reais, testes de seleção
+  e estresse da B+ secundária, e cenários com índices na bancada.
+- integracao_frente3_suite_completa.txt: unittest discover a partir da raiz.
+  Inclui as duas categorias acima e as demais frentes.
+- integracao_frente3_selecoes.csv e .txt: saídas de tests/bench_frente4.py.
+  Abaixo de 5% refere-se à variação das leituras físicas.
+- integracao_frente3_juncoes.csv e .txt: bancada.phj.run_configurations com
+  bancada.campaign.configurations() para cada um dos três algoritmos em
+  bancada.phj.ADAPTERS. A referência foi calculada por sqlite_multiset e
+  summary_of_pairs, fora da medição. Variação por configuração calculada como
+  100 × (máximo − mínimo) / média, zero quando a média é zero.
+- A cobertura de dublês fora dessa bateria inclui as tabelas ordenada e
+  esparsa de test_frente5.py, o adaptador de contrato de test_bancada_contract.py
+  e o mock histórico de arvore_b/ia_bruto. As campanhas usaram arquivos reais.

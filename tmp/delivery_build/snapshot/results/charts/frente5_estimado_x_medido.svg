@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="412" viewBox="0 0 960 412" role="img" aria-label="Frente 5: custo estimado × medido, heap × heap, LRU (blocos transferidos)">
+<rect width="960" height="412" fill="#ffffff"/>
+<text x="20.0" y="26.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Frente 5: custo estimado × medido, heap × heap, LRU (blocos transferidos)</text>
+<rect x="20" y="41" width="10" height="10" rx="2" fill="#a3a3a3"/>
+<text x="35.0" y="50.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#191919" text-anchor="start" font-weight="normal">Estimado (fórmula do livro)</text>
+<rect x="220.5" y="41" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="235.5" y="50.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#191919" text-anchor="start" font-weight="normal">Medido</text>
+<text x="190.0" y="80.0" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">pequena–pequena</text>
+<line x1="70" x2="310" y1="350.0" y2="350.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="70" x2="310" y1="288.0" y2="288.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="292.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">5</text>
+<line x1="70" x2="310" y1="226.0" y2="226.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="230.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">10</text>
+<line x1="70" x2="310" y1="164.0" y2="164.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="168.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">15</text>
+<line x1="70" x2="310" y1="102.0" y2="102.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="106.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">20</text>
+<path d="M97.0,350.0 V155.6 Q97.0,151.6 101.0,151.6 H125.0 Q129.0,151.6 129.0,155.6 V350.0 Z" fill="#a3a3a3"/>
+<text x="113.0" y="147.6" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">16</text>
+<path d="M131.0,350.0 V155.6 Q131.0,151.6 135.0,151.6 H159.0 Q163.0,151.6 163.0,155.6 V350.0 Z" fill="#257de0"/>
+<text x="147.0" y="147.6" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">16</text>
+<text x="130.0" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">Nested-loop em blocos</text>
+<path d="M217.0,350.0 V155.6 Q217.0,151.6 221.0,151.6 H245.0 Q249.0,151.6 249.0,155.6 V350.0 Z" fill="#a3a3a3"/>
+<text x="233.0" y="147.6" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">16</text>
+<path d="M251.0,350.0 V155.6 Q251.0,151.6 255.0,151.6 H279.0 Q283.0,151.6 283.0,155.6 V350.0 Z" fill="#257de0"/>
+<text x="267.0" y="147.6" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">16</text>
+<text x="250.0" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">Sort-merge</text>
+<line x1="70" x2="310" y1="350" y2="350" stroke="#666666" stroke-width="1"/>
+<text x="490.0" y="80.0" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">pequena–grande</text>
+<line x1="370" x2="610" y1="350.0" y2="350.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="364.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="370" x2="610" y1="288.0" y2="288.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="364.0" y="292.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">150</text>
+<line x1="370" x2="610" y1="226.0" y2="226.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="364.0" y="230.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">300</text>
+<line x1="370" x2="610" y1="164.0" y2="164.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="364.0" y="168.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">450</text>
+<line x1="370" x2="610" y1="102.0" y2="102.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="364.0" y="106.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">600</text>
+<path d="M397.0,350.0 V297.8 Q397.0,293.8 401.0,293.8 H425.0 Q429.0,293.8 429.0,297.8 V350.0 Z" fill="#a3a3a3"/>
+<text x="413.0" y="289.8" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">136</text>
+<path d="M431.0,350.0 V297.8 Q431.0,293.8 435.0,293.8 H459.0 Q463.0,293.8 463.0,297.8 V350.0 Z" fill="#257de0"/>
+<text x="447.0" y="289.8" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">136</text>
+<text x="430.0" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">Nested-loop em blocos</text>
+<path d="M517.0,350.0 V192.0 Q517.0,188.0 521.0,188.0 H545.0 Q549.0,188.0 549.0,192.0 V350.0 Z" fill="#a3a3a3"/>
+<text x="533.0" y="184.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">392</text>
+<path d="M551.0,350.0 V186.2 Q551.0,182.2 555.0,182.2 H579.0 Q583.0,182.2 583.0,186.2 V350.0 Z" fill="#257de0"/>
+<text x="567.0" y="178.2" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">406</text>
+<text x="550.0" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">Sort-merge</text>
+<line x1="370" x2="610" y1="350" y2="350" stroke="#666666" stroke-width="1"/>
+<text x="790.0" y="80.0" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">grande–grande</text>
+<line x1="670" x2="910" y1="350.0" y2="350.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="664.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="670" x2="910" y1="288.0" y2="288.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="664.0" y="292.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">400</text>
+<line x1="670" x2="910" y1="226.0" y2="226.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="664.0" y="230.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">800</text>
+<line x1="670" x2="910" y1="164.0" y2="164.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="664.0" y="168.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">1.200</text>
+<line x1="670" x2="910" y1="102.0" y2="102.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="664.0" y="106.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">1.600</text>
+<path d="M697.0,350.0 V135.8 Q697.0,131.8 701.0,131.8 H725.0 Q729.0,131.8 729.0,135.8 V350.0 Z" fill="#a3a3a3"/>
+<text x="713.0" y="127.8" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.408</text>
+<path d="M731.0,350.0 V135.8 Q731.0,131.8 735.0,131.8 H759.0 Q763.0,131.8 763.0,135.8 V350.0 Z" fill="#257de0"/>
+<text x="747.0" y="127.8" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.408</text>
+<text x="730.0" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">Nested-loop em blocos</text>
+<path d="M817.0,350.0 V235.0 Q817.0,231.0 821.0,231.0 H845.0 Q849.0,231.0 849.0,235.0 V350.0 Z" fill="#a3a3a3"/>
+<text x="833.0" y="227.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">768</text>
+<path d="M851.0,350.0 V225.0 Q851.0,221.0 855.0,221.0 H879.0 Q883.0,221.0 883.0,225.0 V350.0 Z" fill="#257de0"/>
+<text x="867.0" y="217.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">832</text>
+<text x="850.0" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">Sort-merge</text>
+<line x1="670" x2="910" y1="350" y2="350" stroke="#666666" stroke-width="1"/>
+<text x="20.0" y="400.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="start" font-weight="normal">Cada painel tem a própria escala. Fonte: results/frente5_campanha_resumo.csv.</text>
+</svg>

@@ -1,0 +1,5 @@
+Execu??es v?lidas: 756/756
+Configura??es: 252
+Configura??es com varia??o de leituras/grava??es >= 5%: 0
+Configura??es com varia??o de tempo >= 5%: 211
+EXIT_CODE=0

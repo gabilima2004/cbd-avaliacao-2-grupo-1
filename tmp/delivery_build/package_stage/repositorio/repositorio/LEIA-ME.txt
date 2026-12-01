@@ -1,0 +1,11 @@
+ORIGEM DA ENTREGA CONSOLIDADA
+
+Repositório: https://github.com/gabilima2004/cbd-avaliacao-2-grupo-1.git
+Commit do snapshot: 5ee38a5
+Branch remota em que o commit foi localizado: origin/frente-3-hash-externo
+Branch padrão local no momento da inspeção: main, commit c5b55d1
+
+O arquivo ZIP contém a árvore do commit 5ee38a5 sem a pasta .git.
+O arquivo BUNDLE contém o histórico e as referências Git presentes no repositório local.
+
+Antes de postar o link do repositório, revise e integre a branch de entrega à branch que será avaliada.

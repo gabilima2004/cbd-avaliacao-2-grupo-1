@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="444" viewBox="0 0 960 444" role="img" aria-label="Grande–grande (128 × 128 páginas), LRU: blocos transferidos por organização">
+<rect width="960" height="444" fill="#ffffff"/>
+<text x="20.0" y="26.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Grande–grande (128 × 128 páginas), LRU: blocos transferidos por organização</text>
+<rect x="20" y="41" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="35.0" y="50.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#191919" text-anchor="start" font-weight="normal">Nested-loop em blocos</text>
+<rect x="181.5" y="41" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="196.5" y="50.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#191919" text-anchor="start" font-weight="normal">Sort-merge</text>
+<rect x="271.5" y="41" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="286.5" y="50.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#191919" text-anchor="start" font-weight="normal">Partition-hash (Frente 6)</text>
+<text x="500.0" y="80.0" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">Aluno × Inscrição</text>
+<line x1="70" x2="930" y1="380.0" y2="380.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="384.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="70" x2="930" y1="310.5" y2="310.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="314.5" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">600</text>
+<line x1="70" x2="930" y1="241.0" y2="241.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="245.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">1.200</text>
+<line x1="70" x2="930" y1="171.5" y2="171.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="175.5" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">1.800</text>
+<line x1="70" x2="930" y1="102.0" y2="102.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64.0" y="106.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="end" font-weight="normal">2.400</text>
+<path d="M127.5,380.0 V220.9 Q127.5,216.9 131.5,216.9 H155.5 Q159.5,216.9 159.5,220.9 V380.0 Z" fill="#257de0"/>
+<text x="143.5" y="212.9" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.408</text>
+<path d="M161.5,380.0 V287.6 Q161.5,283.6 165.5,283.6 H189.5 Q193.5,283.6 193.5,287.6 V380.0 Z" fill="#f47230"/>
+<text x="177.5" y="279.6" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">832</text>
+<path d="M195.5,380.0 V237.6 Q195.5,233.6 199.5,233.6 H223.5 Q227.5,233.6 227.5,237.6 V380.0 Z" fill="#00b894"/>
+<text x="211.5" y="229.6" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.264</text>
+<text x="177.5" y="396.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">heap × heap</text>
+<path d="M342.5,380.0 V220.9 Q342.5,216.9 346.5,216.9 H370.5 Q374.5,216.9 374.5,220.9 V380.0 Z" fill="#257de0"/>
+<text x="358.5" y="212.9" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.408</text>
+<path d="M376.5,380.0 V324.8 Q376.5,320.8 380.5,320.8 H404.5 Q408.5,320.8 408.5,324.8 V380.0 Z" fill="#f47230"/>
+<text x="392.5" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">511</text>
+<path d="M410.5,380.0 V237.6 Q410.5,233.6 414.5,233.6 H438.5 Q442.5,233.6 442.5,237.6 V380.0 Z" fill="#00b894"/>
+<text x="426.5" y="229.6" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.264</text>
+<text x="392.5" y="396.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">B+ × heap</text>
+<path d="M557.5,380.0 V220.9 Q557.5,216.9 561.5,216.9 H585.5 Q589.5,216.9 589.5,220.9 V380.0 Z" fill="#257de0"/>
+<text x="573.5" y="212.9" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.408</text>
+<path d="M591.5,380.0 V354.3 Q591.5,350.3 595.5,350.3 H619.5 Q623.5,350.3 623.5,354.3 V380.0 Z" fill="#f47230"/>
+<text x="607.5" y="346.3" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">256</text>
+<path d="M625.5,380.0 V237.1 Q625.5,233.1 629.5,233.1 H653.5 Q657.5,233.1 657.5,237.1 V380.0 Z" fill="#00b894"/>
+<text x="641.5" y="229.1" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.268</text>
+<text x="607.5" y="396.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">B+ × B+</text>
+<path d="M772.5,380.0 V152.4 Q772.5,148.4 776.5,148.4 H800.5 Q804.5,148.4 804.5,152.4 V380.0 Z" fill="#257de0"/>
+<text x="788.5" y="144.4" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.999</text>
+<path d="M806.5,380.0 V277.9 Q806.5,273.9 810.5,273.9 H834.5 Q838.5,273.9 838.5,277.9 V380.0 Z" fill="#f47230"/>
+<text x="822.5" y="269.9" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">916</text>
+<path d="M840.5,380.0 V229.5 Q840.5,225.5 844.5,225.5 H868.5 Q872.5,225.5 872.5,229.5 V380.0 Z" fill="#00b894"/>
+<text x="856.5" y="221.5" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#191919" text-anchor="middle" font-weight="normal">1.334</text>
+<text x="822.5" y="396.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">hash × hash</text>
+<line x1="70" x2="930" y1="380" y2="380" stroke="#666666" stroke-width="1"/>
+<text x="20.0" y="432.0" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666666" text-anchor="start" font-weight="normal">Fontes: results/frente5_campanha_resumo.csv e results/phj_campanha_integrada_resumo.csv.</text>
+</svg>

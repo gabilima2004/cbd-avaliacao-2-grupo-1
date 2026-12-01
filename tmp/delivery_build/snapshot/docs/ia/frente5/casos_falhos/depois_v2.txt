@@ -1,0 +1,7 @@
+OK      C1 nested-loop guarda no máximo M-2 páginas por lote: varreduras da interna=20 (esperado 20 = 40 páginas / 2), pares=40
+OK      C2 sort-merge fica perto da fórmula do livro (<= 1,1x): E/S=832 (L=544 G=288), livro=768, pares=3968
+OK      C3 corridas descartadas não são gravadas depois da junção: gravações no flush depois da junção=0
+OK      C4 requisições ao buffer por página, não por registro (<= 2x livro): requisições=832
+OK      C5 custo teórico informado é o da fórmula do livro: custo_teorico=768
+OK      C6 pequena-pequena: um lado fica na memória (E/S <= 32): E/S=16 (livro 16; 32 = um lado gravado e relido)
+FALHAS 0

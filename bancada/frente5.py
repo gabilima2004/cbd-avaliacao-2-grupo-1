@@ -28,6 +28,8 @@ def _campo(key):
 
 def _scan_path(source):
     # Mesmos rótulos do PHJ: o nested-loop e a ordenação leem por varredura.
+    if hasattr(source, 'primary'):
+        return 'clustered_data_scan'
     if hasattr(source, 'tree'):
         return 'bplus_leaf_scan'
     if hasattr(source, 'table'):
@@ -126,6 +128,8 @@ class SortMergeJoinAdapter:
         _, _, ord_r, ord_s = self._lados(request)
 
         def path(source, ordenado):
+            if ordenado and hasattr(source, 'primary'):
+                return 'clustered_ordered_scan'
             return 'bplus_ordered_scan' if ordenado else _scan_path(source) + '+sort'
         return (path(request.relation_r, ord_r), path(request.relation_s, ord_s))
 

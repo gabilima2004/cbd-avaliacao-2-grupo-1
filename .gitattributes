@@ -1,5 +1,10 @@
-# Preservar byte a byte as evidencias e as copias originais do relatorio de IA.
+# Preservar byte a byte as evidencias, capturas e resultados de auditoria.
 docs/ia/frente4/** -text
+docs/ia/auditoria_* -text
+docs/ia/integracao_frente3_* -text
+docs/ia/prompt_consolidacao_entrega.txt -text
+docs/ia/validacao_entrega.txt -text
+results/auditoria_* -text
 
 # Os hashes do codigo auditado foram calculados com quebras LF.
 indice_bmais/*.py text eol=lf

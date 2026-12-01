@@ -185,14 +185,14 @@ class TestCusto(Base):
         self.assertEqual(op.stats['varreduras_internas'], 1)
 
     def test_sort_merge_grande_grande(self):
-        # Livro: 128*(2*1+1) por lado = 768. Medido: 8+8 corridas + 1 saída = 17 > 16
-        # páginas, então junta 2 corridas de 16 páginas (+64) => 832.
+        # Cada corrida inicial usa até 15 páginas de dados. As 9+9 entradas
+        # exigem um merge de quatro corridas (8+15+15+15 = 53 páginas).
         op, n, s = self.medir(SortMerge, 3968, 3968)
         self.assertEqual(n, 3968)
         self.assertEqual(op.stats['custo_teorico'], 768)
-        self.assertEqual(op.stats['corridas_iniciais'], {'esquerda': 8, 'direita': 8})
+        self.assertEqual(op.stats['corridas_iniciais'], {'esquerda': 9, 'direita': 9})
         self.assertEqual(op.stats['merges_parciais'], 1)
-        self.assertEqual((s['physical_reads'], s['physical_writes']), (544, 288))
+        self.assertEqual((s['physical_reads'], s['physical_writes']), (565, 309))
         self.assertLessEqual(op.stats['max_paginas_memoria'], 16)
 
     def test_sort_merge_pequena_pequena_fica_no_pool(self):

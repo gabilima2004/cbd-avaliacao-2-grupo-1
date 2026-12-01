@@ -11,9 +11,9 @@ from pathlib import Path
 from buffer_heap import BufferPool, FileManager, HeapFile, registro
 from arvore_b.bplustree import BPlusTree
 from hash_externo import HashPrimario, HashSecundario
-from .sources import BPlusPrimarySource, HashPrimarySource, SecondaryHashHeapSource
-from .sources import SecondaryBPlusSource
-from selecoes import construir_indice_bmais
+from indice_bmais import BMaisSecundario
+from indice_bmais.clustered import ClusteredSecondary
+from .sources import BPlusPrimarySource, HashPrimarySource, SecondaryHeapSource
 
 from .core import (MASK128, ExperimentSpec, JoinRequest,
                    PartitionHashJoinAdapter, measure_join, pair_token, write_csv)
@@ -22,6 +22,9 @@ from .frente5 import BlockNestedLoopJoinAdapter, SortMergeJoinAdapter
 
 SCENARIOS = ('small-small', 'small-large', 'large-large')
 POLICIES = ('LRU', 'FIFO')
+SECONDARY_PATH = {'none': '', 'hash_unique': '+hash_secondary_unique',
+                  'bplus_nonunique': '+bplus_secondary_nonunique',
+                  'bplus_clustering': '+bplus_secondary_clustering'}
 ORGANIZATIONS = ('heap-heap', 'bplus-heap', 'bplus-bplus',
                  'heap-hash', 'bplus-hash', 'heap-bplus', 'hash-heap',
                  'hash-bplus', 'hash-hash')
@@ -87,20 +90,11 @@ def scenario_sizes(scenario, small_size, large_size):
 
 def load_relation(pool, name, rows, organization, *, key, secondary='none'):
     """Persiste uma relação completa antes de iniciar qualquer medição."""
-    if secondary not in ('none', 'hash_unique', 'bplus_nonunique', 'bplus_clustering'):
-        raise ValueError('índice secundário desconhecido')
-    if secondary == 'hash_unique' and (organization, key) != ('heap', 0):
+    clustering = secondary == 'bplus_clustering' and organization in ('bplus', 'hash') and key == 1
+    if not clustering and secondary != 'none' and (organization, key, secondary) not in (
+            ('heap', 0, 'hash_unique'), ('heap', 1, 'bplus_nonunique')):
         raise NotImplementedError(
-            'hash UNIQUE secundário exige campo único no heap')
-    if secondary in ('bplus_nonunique', 'bplus_clustering') and key == 0:
-        raise ValueError('a B+ secundária deste cenário exige campo repetido')
-    if secondary == 'bplus_clustering' and organization != 'bplus':
-        raise NotImplementedError('clustering em hash depende da integração da frente 3')
-    def attach(source):
-        if secondary in ('bplus_nonunique', 'bplus_clustering'):
-            index = construir_indice_bmais(source, name + '.secondary.bplus', key)
-            return SecondaryBPlusSource(source, index, key)
-        return source
+            'índice secundário para campo repetido ou clustering ainda indisponível')
     if organization == 'heap':
         source = HeapFile(pool, name + '.heap')
         index = None
@@ -110,31 +104,41 @@ def load_relation(pool, name, rows, organization, *, key, secondary='none'):
             table = HashPrimario(pool, filename, pool.allocate,
                                  buckets=max(1, math.ceil(len(rows) / 31)),
                                  campo=0, unique=True)
-            index = HashSecundario(table, source)
+            index = HashSecundario(table, source, campo=key)
+        elif secondary == 'bplus_nonunique':
+            index = BMaisSecundario(pool, name + '.secondary.bplus', source, campo=key)
         for row in rows:
             rid = source.insert(registro.encode(*row))
             if index is not None:
-                index.insert(row[0], rid)
-        return SecondaryHashHeapSource(source, index) if index else attach(source)
+                index.insert(row[key], rid)
+        return SecondaryHeapSource(source, index) if index is not None else source
+    # No cenário clustering a FK é secundária e a primária usa a PK.
+    primary_key = 0 if clustering else key
     if organization == 'bplus':
         fields = ('aluno_id', 'dre', 'faixa_cr') if key == 0 else (
             'inscricao_id', 'aluno_id', 'turma_id')
-        tree = BPlusTree.create(name, pool, fields, fields[key],
-                                unique=key == 0,
-                                campo_desempate=None if key == 0 else fields[0])
+        tree = BPlusTree.create(name, pool, fields, fields[primary_key],
+                                unique=primary_key == 0,
+                                campo_desempate=None if primary_key == 0 else fields[0])
         tree.bulk_load(rows)
         tree.flush()
-        return attach(BPlusPrimarySource(tree))
-    if organization == 'hash':
+        source = BPlusPrimarySource(tree)
+    elif organization == 'hash':
         filename = name + '.hash'
-        buckets = max(1, math.ceil(len(rows) / 31))
         pool.fm.open(filename, 'data')
+        buckets = max(1, math.ceil(len(rows) / 31))
         table = HashPrimario(pool, filename, pool.allocate, buckets=buckets,
-                             campo=key, unique=key == 0)
+                             campo=primary_key, unique=primary_key == 0)
         for row in rows:
             table.insert(registro.encode(*row))
-        return attach(HashPrimarySource(table))
-    raise ValueError(f'organização desconhecida: {organization}')
+        source = HashPrimarySource(table)
+    else:
+        raise ValueError(f'organização desconhecida: {organization}')
+    if clustering:
+        clustered = ClusteredSecondary(pool, name + '.secondary', campo=key, rows=rows)
+        clustered.primary = source
+        return clustered
+    return source
 
 
 def _access_paths(adapter, request, scenario, org_r, org_s):
@@ -163,7 +167,8 @@ def run_configurations(output, configurations, *, adapters=None, verbose=True,
         org_r, org_s = config.organization.split('-')
         if config.access_scenario == 'primary_secondary':
             if not ((org_r != 'heap' and config.secondary_s != 'none') or
-                    (org_s != 'heap' and config.secondary_r != 'none')):
+                    (org_s != 'heap' and config.secondary_s != 'bplus_clustering'
+                     and config.secondary_r != 'none')):
                 raise ValueError('primary_secondary exige primário de um lado e secundário do outro')
         if config.access_scenario == 'secondary_secondary' and (
                 config.secondary_r == 'none' or config.secondary_s == 'none'):
@@ -205,13 +210,10 @@ def run_configurations(output, configurations, *, adapters=None, verbose=True,
                     config.memory_pages, config.policy, config.seed,
                     config.repetition, relation_r.data_blocks, relation_s.data_blocks,
                     (f'{org_r}_primary' if org_r != 'heap' else 'heap_scan') +
-                    ({'none': '', 'hash_unique': '+hash_secondary_unique',
-                      'bplus_nonunique': '+bplus_secondary_nonunique',
-                      'bplus_clustering': '+bplus_secondary_clustering'}[config.secondary_r]),
-                    (f'{org_s}_primary' if org_s != 'heap' else 'heap_scan') +
-                    ({'none': '', 'hash_unique': '+hash_secondary_unique',
-                      'bplus_nonunique': '+bplus_secondary_nonunique',
-                      'bplus_clustering': '+bplus_secondary_clustering'}[config.secondary_s]),
+                    SECONDARY_PATH[config.secondary_r],
+                    ('primary_other_field' if config.secondary_s == 'bplus_clustering' else
+                     f'{org_s}_primary' if org_s != 'heap' else 'heap_scan') +
+                    SECONDARY_PATH[config.secondary_s],
                     effective_r, effective_s, org_r, org_s,
                     config.access_scenario)
                 # Uma validação externa opcional roda antes da medição; a

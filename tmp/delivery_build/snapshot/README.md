@@ -1,0 +1,38 @@
+# CBD · Avaliação 2 · Grupo 1
+
+Bancada em Python para comparar seleções e junções mestre–detalhe em heap, B+ e hash. A implementação integra seis frentes e mede transferências físicas de blocos por meio de um Buffer Pool compartilhado. A matriz final foi conferida com SQLite.
+
+## Arquitetura
+
+| Camada | Código | Responsabilidade |
+|---|---|---|
+| Bancada | [bancada/](bancada/) | Gerar Aluno e Inscrição, configurar os operadores, controlar a medição e exportar CSVs. |
+| Execução | [selecoes/](selecoes/), [juncoes/](juncoes/), [partition_hash_join/](partition_hash_join/) | Seleções por caminho explícito, nested-loop em blocos, sort-merge e partition hash. |
+| Armazenamento | [buffer_heap/](buffer_heap/), [arvore_b/](arvore_b/), [hash_externo/](hash_externo/), [indice_bmais/](indice_bmais/) | Heap, B+ e hash primários, índices secundários e cópia agrupada para acesso clustering. |
+| Arquivos e páginas | [FileManager](buffer_heap/files.py), [BufferPool](buffer_heap/buffer.py) | Alocação e E/S de blocos de 4 KiB, pin/unpin, dirty, flush e LRU/FIFO. |
+
+A configuração-base usa 32 páginas de buffer, até 16 de trabalho para junções e relações com 248 e 3.968 registros. A contagem física exclui a carga da base e a consulta de referência no SQLite. Os detalhes estão no [enunciado](Avaliacao_2_v2_Indexacao_e_Processamento_de_Consultas.pdf), no [plano](Plano_de_trabalho_CBD.docx) e no [relatório técnico](docs/RELATORIO_TECNICO.md).
+
+## Executar e conferir
+
+Python 3.11. Os testes e as bancadas usam a biblioteca padrão. A regeneração das figuras requer Matplotlib.
+
+```powershell
+python -m unittest discover -v
+python -m unittest -v tests.test_hash tests.test_integracao_hash_buffer
+python tests/bench_frente4.py --saida "$env:TEMP/cbd-selecoes.csv"
+python -m bancada.auditoria_juncoes --saida "$env:TEMP/cbd-juncoes.csv"
+python -m bancada.ocupacao --saida "$env:TEMP/cbd-ocupacao.csv"
+python docs/gerar_figuras.py
+```
+
+A regeneração das figuras lê os CSVs finais em `results/`. A suíte completa inclui testes isolados e de integração. A última validação registrou **155 testes aprovados**. [Saída da suíte](docs/ia/validacao_entrega.txt)
+
+## Documentos e resultados
+
+- [Relatório técnico](docs/RELATORIO_TECNICO.md) · [relatório de IA](docs/RELATORIO_IA.md) · [histórico de uso de IA](docs/TRACK_IA.md) · [post-mortem](POST_MORTEM.md)
+- [Auditoria por requisito](docs/AUDITORIA_FINAL.md) · [checklist de entrega](docs/CHECKLIST_ENTREGA.md) · [mapa das fontes e versões](docs/INDICE_DOCUMENTACAO.md)
+- [Seleções, 1.680 medições](results/auditoria_selecoes_completa.csv) · [junções, 1.080 medições](results/auditoria_juncoes.csv) · [ocupação, 128 linhas por arquivo e fase](results/auditoria_ocupacao.csv)
+- [Figuras finais](docs/figuras/) · [evidências e prompts](docs/ia/) · [testes](tests/)
+
+O clustering usa uma cópia física adicional ordenada pelo campo secundário. A manutenção da cópia é feita por reconstrução em lote. A interpretação do §4.2 e as etapas finais de entrega estão no [checklist](docs/CHECKLIST_ENTREGA.md).

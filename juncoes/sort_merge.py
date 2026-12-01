@@ -5,7 +5,7 @@ Memória: M páginas de trabalho (paginas_trabalho).
 1. Preparação de cada lado:
    - já ordenado: a tabela entrega scan_pages() em ordem do campo da junção
      (atributo `ordem`, como na B+ primária) e é lida direto, sem ordenar;
-   - senão, passo 0 da ordenação externa: lê M páginas, ordena em memória e
+   - senão, passo 0 da ordenação externa: lê M - 1 páginas, ordena em memória e
      grava uma corrida temporária. O lado maior é preparado primeiro. O lado
      menor fica só na memória (sem gravar) se couber ao lado do que o outro
      lado precisa no merge final.
@@ -22,7 +22,7 @@ ou quando o consumidor para no meio.
 Custo teórico (Silberschatz, sort-merge com o último merge junto da junção),
 em blocos transferidos, sem gravar o resultado, por lado com b páginas:
     ordenado:   b
-    senão:      b * (2 * ceil(log_{M-1}(ceil(b / M))) + 1)
+    senão:      b * (2 * ceil(log_{M-1}(ceil(b / (M - 1)))) + 1)
 """
 import heapq
 import math
@@ -66,8 +66,8 @@ class SortMerge:
     nome = 'sort_merge'
 
     def __init__(self, buffer, paginas_trabalho=16, prefixo='smj'):
-        if paginas_trabalho < 3:
-            raise ValueError('paginas_trabalho deve ser >= 3')
+        if not 3 <= paginas_trabalho <= buffer.capacity:
+            raise ValueError('paginas_trabalho deve estar entre 3 e a capacidade do buffer')
         self.buffer = buffer
         self.M = paginas_trabalho
         self.prefixo = prefixo
@@ -77,7 +77,7 @@ class SortMerge:
     def custo_teorico(self, b, ordenado):
         if ordenado or b == 0:
             return b
-        corridas, passes = math.ceil(b / self.M), 0
+        corridas, passes = math.ceil(b / (self.M - 1)), 0
         while corridas > 1:
             corridas = math.ceil(corridas / (self.M - 1))
             passes += 1
@@ -85,11 +85,18 @@ class SortMerge:
 
     # --- auxiliares ---------------------------------------------------------
     def _memoria(self, paginas_em_uso):
+        if paginas_em_uso > self.M:
+            raise MemoriaInsuficiente('o operador excedeu paginas_trabalho')
         self.stats['max_paginas_memoria'] = max(self.stats['max_paginas_memoria'],
                                                 paginas_em_uso)
 
     def _grava(self, registros):
-        c = Corrida(self.buffer, self.prefixo).grava(registros)
+        c = Corrida(self.buffer, self.prefixo)
+        try:
+            c.grava(registros)
+        except BaseException:
+            c.descarta()
+            raise
         self.stats['paginas_temp_gravadas'] += c.paginas
         return c
 
@@ -99,18 +106,20 @@ class SortMerge:
         limite_mem = 0 if reservado is None else self.M - 1 - reservado
         buf, pags = [], 0
         for page in lado.tabela.scan_pages():
-            if pags == self.M:
-                buf.sort(key=lado.k)
-                lado.corridas.append(self._grava(buf))
-                buf, pags = [], 0
             buf.extend(page)
             pags += 1
             self._memoria(pags)
+            if pags == self.M - 1:
+                self._memoria(pags + 1)
+                buf.sort(key=lado.k)
+                lado.corridas.append(self._grava(buf))
+                buf, pags = [], 0
         buf.sort(key=lado.k)
         if not lado.corridas and pags <= limite_mem:
             lado.tipo, lado.memoria, lado.paginas_mem = 'memoria', buf, pags
         else:
             if buf:
+                self._memoria(pags + 1)
                 lado.corridas.append(self._grava(buf))
             lado.tipo = 'corridas'
         self.stats['corridas_iniciais'][lado.nome] = len(lado.corridas)
@@ -173,7 +182,9 @@ class SortMerge:
     def _merge_join(self, esq, dir_, em_uso):
         # Grupo da esquerda: cabe na memória livre; se o lado já está em
         # memória, o grupo não ocupa nada além disso.
-        livre = max(1, self.M - em_uso)
+        # O resultado é lazy. A página já reservada para saída pode guardar o
+        # grupo, junto com o restante de M que não está em páginas de entrada.
+        livre = self.M - em_uso + 1
         limite_grupo = None if esq.tipo == 'memoria' else livre * SLOTS
         it_e, it_d = esq.registros(), dir_.registros()
         k_e, k_d = esq.k, dir_.k
@@ -187,11 +198,13 @@ class SortMerge:
             else:
                 grupo = []
                 while e is not None and k_e(e) == ke:
-                    grupo.append(e)
-                    if limite_grupo is not None and len(grupo) > limite_grupo:
+                    if limite_grupo is not None and len(grupo) == limite_grupo:
                         raise MemoriaInsuficiente(
                             f'chave {ke}: grupo da esquerda maior que {limite_grupo} '
                             'registros (NOT UNIQUE x NOT UNIQUE com grupo grande)')
+                    grupo.append(e)
+                    if limite_grupo is not None:
+                        self._memoria(em_uso - 1 + math.ceil(len(grupo) / SLOTS))
                     e = next(it_e, None)
                 while d is not None and k_d(d) == ke:
                     for g in grupo:

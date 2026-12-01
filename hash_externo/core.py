@@ -151,6 +151,19 @@ class HashPrimario:
             _, rows = self._read(block)
             yield [raw for _, raw in rows]
 
+    def get(self, rid):
+        if rid.bloco < 1 or not 0 <= rid.slot < SLOTS:
+            raise ValueError('RID inválido')
+        with self._page(0) as p:
+            total = META.unpack_from(p)[-1]
+        if rid.bloco >= total:
+            raise IndexError('RID fora do arquivo hash')
+        with self._page(rid.bloco) as p:
+            if not p[8 + rid.slot]:
+                return None
+            start = HEADER + SIZE * rid.slot
+            return bytes(p[start:start + SIZE])
+
     def find_equal(self, campo, valor, acesso='primary'):
         if acesso not in ('scan', 'primary'):
             raise ValueError('acesso indisponível')
@@ -193,10 +206,13 @@ class HashSecundario:
     Campo e unicidade pertencem ao catálogo do heap. Sem cópia dos dados.
     """
 
-    def __init__(self, indice, heap):
+    def __init__(self, indice, heap, *, campo=None):
         if not indice.unique or indice.campo != 0:
             raise ValueError('índice requer hash único no campo 0')
         self.indice, self.heap = indice, heap
+        if campo is not None and campo not in range(3):
+            raise ValueError('campo inválido')
+        self.campo = campo
 
     def insert(self, key, rid):
         if rid.bloco < 1 or not 0 <= rid.slot < SLOTS:

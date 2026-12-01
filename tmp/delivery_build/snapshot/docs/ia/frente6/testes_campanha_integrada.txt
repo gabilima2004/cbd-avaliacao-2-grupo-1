@@ -1,0 +1,116 @@
+test_invariantes_a_cada_operacao_not_unique (arvore_b.tests.test_bplustree.TestBufferPequenoFIFO.test_invariantes_a_cada_operacao_not_unique) ... ok
+test_invariantes_a_cada_operacao_unique (arvore_b.tests.test_bplustree.TestBufferPequenoFIFO.test_invariantes_a_cada_operacao_unique) ... ok
+test_apos_manutencao (arvore_b.tests.test_bplustree.TestContraSQLite.test_apos_manutencao)
+Remove e insere nas duas variantes e repete a comparacao. ... ok
+test_faixas_do_plano (arvore_b.tests.test_bplustree.TestContraSQLite.test_faixas_do_plano) ... ok
+test_igualdade_aluno_id (arvore_b.tests.test_bplustree.TestContraSQLite.test_igualdade_aluno_id) ... ok
+test_igualdade_dre (arvore_b.tests.test_bplustree.TestContraSQLite.test_igualdade_dre) ... ok
+test_igualdade_not_unique (arvore_b.tests.test_bplustree.TestContraSQLite.test_igualdade_not_unique) ... ok
+test_leitura_em_ordem (arvore_b.tests.test_bplustree.TestContraSQLite.test_leitura_em_ordem) ... ok
+test_todos_os_operadores (arvore_b.tests.test_bplustree.TestContraSQLite.test_todos_os_operadores) ... ok
+test_cursor_um_pin_por_folha (arvore_b.tests.test_bplustree.TestCustos.test_cursor_um_pin_por_folha) ... ok
+test_custo_faixa_e_scan (arvore_b.tests.test_bplustree.TestCustos.test_custo_faixa_e_scan) ... ok
+test_custo_igualdade_unique (arvore_b.tests.test_bplustree.TestCustos.test_custo_igualdade_unique) ... ok
+test_ocupacao_das_tabelas_do_plano (arvore_b.tests.test_bplustree.TestCustos.test_ocupacao_das_tabelas_do_plano) ... ok
+test_chave_composta_repetida_e_recusada (arvore_b.tests.test_bplustree.TestDuplicatas.test_chave_composta_repetida_e_recusada) ... ok
+test_primeira_duplicata_na_folha_anterior (arvore_b.tests.test_bplustree.TestDuplicatas.test_primeira_duplicata_na_folha_anterior)
+A 1a ocorrencia fica no fim de uma folha; a busca nao pode perde-la. ... ok
+test_remocao_de_uma_duplicata_especifica (arvore_b.tests.test_bplustree.TestDuplicatas.test_remocao_de_uma_duplicata_especifica) ... ok
+test_valor_repetido_atravessa_varias_folhas (arvore_b.tests.test_bplustree.TestDuplicatas.test_valor_repetido_atravessa_varias_folhas) ... ok
+test_arvore_vazia (arvore_b.tests.test_bplustree.TestEstrutura.test_arvore_vazia) ... ok
+test_divisao_de_folha (arvore_b.tests.test_bplustree.TestEstrutura.test_divisao_de_folha) ... ok
+test_divisao_de_no_interno_e_crescimento_da_raiz (arvore_b.tests.test_bplustree.TestEstrutura.test_divisao_de_no_interno_e_crescimento_da_raiz) ... ok
+test_fan_out_e_capacidade_reais (arvore_b.tests.test_bplustree.TestEstrutura.test_fan_out_e_capacidade_reais) ... ok
+test_insercao_em_ordem_decrescente_e_aleatoria (arvore_b.tests.test_bplustree.TestEstrutura.test_insercao_em_ordem_decrescente_e_aleatoria) ... ok
+test_invariantes_a_cada_operacao_not_unique (arvore_b.tests.test_bplustree.TestInvariantes.test_invariantes_a_cada_operacao_not_unique) ... ok
+test_invariantes_a_cada_operacao_unique (arvore_b.tests.test_bplustree.TestInvariantes.test_invariantes_a_cada_operacao_unique) ... ok
+test_fusao_de_nos_internos_ate_esvaziar (arvore_b.tests.test_bplustree.TestRemocao.test_fusao_de_nos_internos_ate_esvaziar) ... ok
+test_lista_livre_reaproveita_blocos (arvore_b.tests.test_bplustree.TestRemocao.test_lista_livre_reaproveita_blocos) ... ok
+test_remocao_com_fusao_e_queda_da_raiz (arvore_b.tests.test_bplustree.TestRemocao.test_remocao_com_fusao_e_queda_da_raiz) ... ok
+test_remocao_com_redistribuicao (arvore_b.tests.test_bplustree.TestRemocao.test_remocao_com_redistribuicao) ... ok
+test_remover_inexistente (arvore_b.tests.test_bplustree.TestRemocao.test_remover_inexistente) ... ok
+test_bulk_load_exige_arvore_nova (arvore_b.tests.test_bplustree.TestRobustez.test_bulk_load_exige_arvore_nova) ... ok
+test_bulk_load_rejeita_duplicata_e_fora_de_ordem (arvore_b.tests.test_bplustree.TestRobustez.test_bulk_load_rejeita_duplicata_e_fora_de_ordem) ... ok
+test_bulk_load_respeita_minimo_para_qualquer_fill (arvore_b.tests.test_bplustree.TestRobustez.test_bulk_load_respeita_minimo_para_qualquer_fill) ... ok
+test_cursor_apos_fusao (arvore_b.tests.test_bplustree.TestRobustez.test_cursor_apos_fusao) ... ok
+test_cursor_apos_insercao (arvore_b.tests.test_bplustree.TestRobustez.test_cursor_apos_insercao) ... ok
+test_fechar_e_reabrir (arvore_b.tests.test_bplustree.TestRobustez.test_fechar_e_reabrir) ... ok
+test_insert_invalido_nao_altera_nada (arvore_b.tests.test_bplustree.TestRobustez.test_insert_invalido_nao_altera_nada) ... ok
+test_reorganize_compacta (arvore_b.tests.test_bplustree.TestRobustez.test_reorganize_compacta) ... ok
+test_cold_full_consumption_invalid_and_failed_rows (tests.test_bancada_contract.BenchContractTests.test_cold_full_consumption_invalid_and_failed_rows) ... ok
+test_unremoved_temporary_is_reported (tests.test_bancada_contract.BenchContractTests.test_unremoved_temporary_is_reported) ... ok
+test_configured_adapter_and_unavailable_estimate_and_old_csv (tests.test_bancada_phj.PartitionHashJoinBenchTests.test_configured_adapter_and_unavailable_estimate_and_old_csv) ... ok
+test_generation_is_reproducible_and_seed_changes_data (tests.test_bancada_phj.PartitionHashJoinBenchTests.test_generation_is_reproducible_and_seed_changes_data) ... ok
+test_initial_matrix_writes_csv_compatible_records (tests.test_bancada_phj.PartitionHashJoinBenchTests.test_initial_matrix_writes_csv_compatible_records) ... ok
+test_json_configuration_cli (tests.test_bancada_phj.PartitionHashJoinBenchTests.test_json_configuration_cli) ... ok
+test_primary_matrix_same_logical_pairs_and_effective_paths (tests.test_bancada_phj.PartitionHashJoinBenchTests.test_primary_matrix_same_logical_pairs_and_effective_paths) ... ok
+test_primary_sources_count_leaves_and_overflow_and_preserve_rows (tests.test_bancada_phj.PartitionHashJoinBenchTests.test_primary_sources_count_leaves_and_overflow_and_preserve_rows) ... ok
+test_standard_adapter_and_general_specific_metrics (tests.test_bancada_phj.PartitionHashJoinBenchTests.test_standard_adapter_and_general_specific_metrics) ... ok
+test_clean_page_not_written (tests.test_buffer_heap.TestBuffer.test_clean_page_not_written) ... ok
+test_close_with_pinned_page_fails (tests.test_buffer_heap.TestBuffer.test_close_with_pinned_page_fails) ... ok
+test_context_manager_closes_files (tests.test_buffer_heap.TestBuffer.test_context_manager_closes_files) ... ok
+test_corrupt_file_size_rejected (tests.test_buffer_heap.TestBuffer.test_corrupt_file_size_rejected) ... ok
+test_dirty_written_on_eviction_only (tests.test_buffer_heap.TestBuffer.test_dirty_written_on_eviction_only) ... ok
+test_drop_all_gives_cold_buffer (tests.test_buffer_heap.TestBuffer.test_drop_all_gives_cold_buffer) ... ok
+test_fifo_known_sequence (tests.test_buffer_heap.TestBuffer.test_fifo_known_sequence) ... ok
+test_full_pool_failures_leave_no_trace (tests.test_buffer_heap.TestBuffer.test_full_pool_failures_leave_no_trace) ... ok
+test_invalid_args (tests.test_buffer_heap.TestBuffer.test_invalid_args) ... ok
+test_lru_known_sequence (tests.test_buffer_heap.TestBuffer.test_lru_known_sequence) ... ok
+test_nested_pins_counted (tests.test_buffer_heap.TestBuffer.test_nested_pins_counted) ... ok
+test_persistence_after_flush_and_reopen (tests.test_buffer_heap.TestBuffer.test_persistence_after_flush_and_reopen) ... ok
+test_pinned_page_never_evicted_and_full_pool (tests.test_buffer_heap.TestBuffer.test_pinned_page_never_evicted_and_full_pool) ... ok
+test_unpin_without_pin_and_out_of_range (tests.test_buffer_heap.TestBuffer.test_unpin_without_pin_and_out_of_range) ... ok
+test_31_per_block_and_sizes (tests.test_buffer_heap.TestHeap.test_31_per_block_and_sizes) ... ok
+test_access_path_only_scan (tests.test_buffer_heap.TestHeap.test_access_path_only_scan) ... ok
+test_delete_errors (tests.test_buffer_heap.TestHeap.test_delete_errors) ... ok
+test_file_layout_4096_and_header (tests.test_buffer_heap.TestHeap.test_file_layout_4096_and_header) ... ok
+test_free_list_invariant (tests.test_buffer_heap.TestHeap.test_free_list_invariant) ... ok
+test_insert_cost_is_one_block (tests.test_buffer_heap.TestHeap.test_insert_cost_is_one_block) ... ok
+test_insert_wrong_size (tests.test_buffer_heap.TestHeap.test_insert_wrong_size) ... ok
+test_reopen_persistence (tests.test_buffer_heap.TestHeap.test_reopen_persistence) ... ok
+test_scan_cost_cold (tests.test_buffer_heap.TestHeap.test_scan_cost_cold) ... ok
+test_scan_pages_holds_no_pin_between_yields (tests.test_buffer_heap.TestHeap.test_scan_pages_holds_no_pin_between_yields) ... ok
+test_selection_matches_sqlite (tests.test_buffer_heap.TestHeap.test_selection_matches_sqlite) ... ok
+test_slot_reuse_after_delete (tests.test_buffer_heap.TestHeap.test_slot_reuse_after_delete) ... ok
+test_churn_fifo (tests.test_buffer_heap.TestStress.test_churn_fifo) ... ok
+test_churn_lru (tests.test_buffer_heap.TestStress.test_churn_lru) ... ok
+test_exception_in_scan_consumer_leaves_no_pin (tests.test_buffer_heap.TestStress.test_exception_in_scan_consumer_leaves_no_pin) ... ok
+test_01_unique_overflow (tests.test_hash.HashTests.test_01_unique_overflow) ... ok
+test_02_repeated_delete_overflow (tests.test_hash.HashTests.test_02_repeated_delete_overflow) ... ok
+test_03_secondary_heap (tests.test_hash.HashTests.test_03_secondary_heap) ... ok
+test_04_reopen_scan_range (tests.test_hash.HashTests.test_04_reopen_scan_range) ... ok
+test_05_stress_sqlite (tests.test_hash.HashTests.test_05_stress_sqlite) ... ok
+test_06_invalid_and_lazy_release (tests.test_hash.HashTests.test_06_invalid_and_lazy_release) ... ok
+test_build_side_can_be_right_without_reversing_output (tests.test_partition_hash_join.PartitionHashJoinTests.test_build_side_can_be_right_without_reversing_output) ... ok
+test_empty_relation_and_early_close_clean_resources (tests.test_partition_hash_join.PartitionHashJoinTests.test_empty_relation_and_early_close_clean_resources) ... ok
+test_extreme_skew_uses_bounded_chunk_fallback (tests.test_partition_hash_join.PartitionHashJoinTests.test_extreme_skew_uses_bounded_chunk_fallback) ... ok
+test_inner_join_preserves_duplicates_and_left_right_order (tests.test_partition_hash_join.PartitionHashJoinTests.test_inner_join_preserves_duplicates_and_left_right_order) ... ok
+test_inputs_are_unchanged_and_invalid_budget_is_rejected (tests.test_partition_hash_join.PartitionHashJoinTests.test_inputs_are_unchanged_and_invalid_budget_is_rejected) ... ok
+test_key_exception_and_reentrant_iterator_clean_up (tests.test_partition_hash_join.PartitionHashJoinTests.test_key_exception_and_reentrant_iterator_clean_up) ... ok
+test_none_key_has_sql_null_semantics (tests.test_partition_hash_join.PartitionHashJoinTests.test_none_key_has_sql_null_semantics) ... ok
+test_relations_larger_than_three_page_buffer_repartition (tests.test_partition_hash_join.PartitionHashJoinTests.test_relations_larger_than_three_page_buffer_repartition) ... ok
+test_deterministic_property_cases_against_sqlite (tests.test_partition_hash_join_validation.PartitionHashJoinValidationTests.test_deterministic_property_cases_against_sqlite) ... ok
+test_different_keys_sharing_partitions_do_not_false_match (tests.test_partition_hash_join_validation.PartitionHashJoinValidationTests.test_different_keys_sharing_partitions_do_not_false_match) ... ok
+test_fit_repartition_and_fallback_memory_paths (tests.test_partition_hash_join_validation.PartitionHashJoinValidationTests.test_fit_repartition_and_fallback_memory_paths) ... ok
+test_functional_matrix_as_multisets (tests.test_partition_hash_join_validation.PartitionHashJoinValidationTests.test_functional_matrix_as_multisets) ... ok
+test_inverting_relations_preserves_logical_multiset (tests.test_partition_hash_join_validation.PartitionHashJoinValidationTests.test_inverting_relations_preserves_logical_multiset) ... ok
+test_io_metrics_match_buffer_and_prove_temp_materialization (tests.test_partition_hash_join_validation.PartitionHashJoinValidationTests.test_io_metrics_match_buffer_and_prove_temp_materialization) ... ok
+test_multiple_consecutive_runs_are_reproducible (tests.test_partition_hash_join_validation.PartitionHashJoinValidationTests.test_multiple_consecutive_runs_are_reproducible) ... ok
+test_null_semantics_matches_sql (tests.test_partition_hash_join_validation.PartitionHashJoinValidationTests.test_null_semantics_matches_sql) ... ok
+test_result_independent_of_buffer_size_and_policy (tests.test_partition_hash_join_validation.PartitionHashJoinValidationTests.test_result_independent_of_buffer_size_and_policy) ... ok
+test_all_available_layouts_and_sqlite_oracle (tests.test_phj_campaign.CampaignTests.test_all_available_layouts_and_sqlite_oracle) ... ok
+test_all_organizations_against_sqlite_both_policies (tests.test_phj_primary_integration.PrimarySourceIntegrationTests.test_all_organizations_against_sqlite_both_policies) ... ok
+test_configuration_records_available_and_effective_access (tests.test_secondary_scenarios.SecondaryScenarioTests.test_configuration_records_available_and_effective_access) ... ok
+test_nonunique_and_clustering_combinations_are_explicitly_blocked (tests.test_secondary_scenarios.SecondaryScenarioTests.test_nonunique_and_clustering_combinations_are_explicitly_blocked) ... ok
+test_unique_secondary_rid_and_primary_secondary_phj (tests.test_secondary_scenarios.SecondaryScenarioTests.test_unique_secondary_rid_and_primary_secondary_phj) ... ok
+
+----------------------------------------------------------------------
+Ran 103 tests in 7.448s
+
+OK
+phj-small-small-bplus-hash-full_scan-idxnone-none-fifo-seed17-mem3-rep1: ok; 0.002363s; R=5; W=4; pares=12
+CSV: C:\Users\viell\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{f5cf7f6b-b629-4704-b51b-d27dfa2e3a87}\Temp\tmpyopucnr3\result.csv; execuþ§es=1; falhas=0
+UNIQUE: 32 chaves no mesmo bucket, overflow=5; chave 124 encontrada; 128 ausente; duplicata rejeitada
+REPETIDA: 70 registros em 3 blocos; removido registro 40 no overflow; slot reutilizado
+SECUNDARIO: chave 1256 -> RID(3,2) -> aluno 64; remocao preserva heap
+ESTRESSE: semente=42, 3968 insercoes, 234 exclusoes, 42 buscas e faixa conferidas no SQLite

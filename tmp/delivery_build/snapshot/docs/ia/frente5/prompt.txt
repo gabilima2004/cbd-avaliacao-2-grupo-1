@@ -1,0 +1,43 @@
+Frente 5 — junções nested-loop em blocos e sort-merge
+Ferramenta: Claude (claude.ai, sessão com o repositório clonado).
+Integrante: Pedro Lima. Data: 24/11/2026.
+
+Contexto fornecido à IA: enunciado da Avaliação 2 (PDF), plano do grupo
+(Plano_de_trabalho_CBD.docx), conversa do grupo no WhatsApp (só para contexto das
+decisões), rascunho do relatório (seção da Frente 1) e o repositório no GitHub.
+
+Prompt 1 (ditado por voz, texto original):
+"Fala, irmão. Seguinte, cara, eu vou começar é, a fazer a minha parte desse
+trabalho aí. [...] Então, realmente, agora dá uma olhada em tudo com calma,
+olhando, analisando, vendo o que é a decisão do grupo, vendo, enfim, o que é
+definitivo, o que já foi feito e tal. E lembrando, eu vou ficar com a frente 5
+dessas frentes que a gente tinha definido."
+
+Resultado: análise do enunciado, do plano e das branches; plano de trabalho em
+8 passos (branch, versão bruta da IA, nested-loop, sort-merge, testes, code
+review, seção do relatório, material de apresentação).
+
+Prompt 2 (decisões do integrante sobre o plano):
+"[...] segue realmente o que o enunciado pede, tá ligado?"
+Decisão: só os três algoritmos do enunciado. O nested-loop em blocos sempre lê
+por varredura; o sort-merge usa leitura ordenada quando o cenário oferece B+ no
+campo da junção. A junção registra o caminho que usou (plano do grupo).
+
+Prompt 3 (correção do integrante):
+"[...] a gente fez todo um planejamento [...] pra um não ficar dependendo do
+outro, a gente definiu padrões [...] todo mundo criou a própria branch, não
+partiu de outra branch [...] olha a porra do trabalho, olha o que pede, olha em
+minha frente, olha tudo que foi feito, analisa o contexto e vamos começar."
+Decisão: branch frente-5-juncoes a partir da main, usando só o contrato do
+plano (buffer.pin/unpin, tabela.scan_pages, join(esquerda, direita, campo,
+buffer, paginas_trabalho)) e os módulos reais da Frente 1 que já estão na main.
+
+A primeira versão do código gerada a partir desses prompts está copiada sem
+edição em docs/ia/frente5/codigo_bruto_v1/, com SHA-256 em SHA256SUMS.txt.
+
+Prompt 4 (depois da primeira execução):
+"pode ser" — em resposta à proposta: "Hoje eu sigo sozinho com as etapas do
+trabalho: corrigir o sort-merge, escrever os testes e registrar o antes e o
+depois de cada correção."
+Resultado: revisão v1 -> v2, casos antes/depois em casos_falhos/, testes em
+tests/test_frente5.py, estresse v1 x v2 em estresse_v1_v2.txt e este registro.

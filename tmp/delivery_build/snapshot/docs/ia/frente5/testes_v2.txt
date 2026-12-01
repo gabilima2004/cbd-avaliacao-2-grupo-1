@@ -1,0 +1,23 @@
+test_chaves_repetidas_dos_dois_lados_e_negativas (tests.test_frente5.TestCorrecao.test_chaves_repetidas_dos_dois_lados_e_negativas) ... ok
+test_inverter_lados_mantem_ordem_dos_pares (tests.test_frente5.TestCorrecao.test_inverter_lados_mantem_ordem_dos_pares) ... ok
+test_mesmo_campo_inteiro (tests.test_frente5.TestCorrecao.test_mesmo_campo_inteiro) ... ok
+test_mestre_detalhe_igual_sqlite (tests.test_frente5.TestCorrecao.test_mestre_detalhe_igual_sqlite) ... ok
+test_vazias_e_sem_correspondencia (tests.test_frente5.TestCorrecao.test_vazias_e_sem_correspondencia) ... ok
+test_caminho_ordenado_pula_a_ordenacao (tests.test_frente5.TestCusto.test_caminho_ordenado_pula_a_ordenacao) ... ok
+test_nested_loop_bate_com_a_formula (tests.test_frente5.TestCusto.test_nested_loop_bate_com_a_formula) ... ok
+test_nested_loop_externa_e_a_menor (tests.test_frente5.TestCusto.test_nested_loop_externa_e_a_menor) ... ok
+test_sort_merge_grande_grande (tests.test_frente5.TestCusto.test_sort_merge_grande_grande) ... ok
+test_sort_merge_pequena_pequena_fica_no_pool (tests.test_frente5.TestCusto.test_sort_merge_pequena_pequena_fica_no_pool) ... ok
+test_memoria_minima_e_fifo (tests.test_frente5.TestEstresse.test_memoria_minima_e_fifo)
+3.968 x 3.968 com 3, 4 e 5 páginas de trabalho e FIFO: muitos lotes, ... ok
+test_pool_pequeno (tests.test_frente5.TestEstresse.test_pool_pequeno)
+Pool de 6 páginas com 4 de trabalho: corridas expulsas e relidas. ... ok
+test_argumentos_invalidos (tests.test_frente5.TestRobustez.test_argumentos_invalidos) ... ok
+test_grupo_grande_dos_dois_lados_falha_explicitamente (tests.test_frente5.TestRobustez.test_grupo_grande_dos_dois_lados_falha_explicitamente) ... ok
+test_lote_por_paginas_com_paginas_incompletas (tests.test_frente5.TestRobustez.test_lote_por_paginas_com_paginas_incompletas) ... ok
+test_parar_no_meio_libera_tudo (tests.test_frente5.TestRobustez.test_parar_no_meio_libera_tudo) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.337s
+
+OK

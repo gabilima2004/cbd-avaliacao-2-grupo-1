@@ -14,20 +14,20 @@ from .phj import (ExperimentConfig, ORGANIZATIONS, generate_master_detail,
                   run_configurations)
 
 
-# Matriz histórica de 11 layouts, preservada para reproduzir os relatórios.
-# Os cenários novos da frente 4 são exercitados por bench_integracao_frente4.py
-# e também aceitos pelo executor via ExperimentConfig/JSON.
-AVAILABLE = tuple((organization, 'full_scan', 'none')
+AVAILABLE = tuple((organization, 'full_scan', 'none', 'none')
                   for organization in ORGANIZATIONS) + (
-    ('heap-bplus', 'primary_secondary', 'hash_unique'),
-    ('heap-hash', 'primary_secondary', 'hash_unique'),
+    ('heap-bplus', 'primary_secondary', 'hash_unique', 'none'),
+    ('heap-hash', 'primary_secondary', 'hash_unique', 'none'),
+    ('bplus-heap', 'primary_secondary', 'none', 'bplus_nonunique'),
+    ('hash-heap', 'primary_secondary', 'none', 'bplus_nonunique'),
+    ('heap-heap', 'secondary_secondary', 'hash_unique', 'bplus_nonunique'),
+    ('heap-bplus', 'secondary_secondary', 'hash_unique', 'bplus_clustering'),
+    ('heap-hash', 'secondary_secondary', 'hash_unique', 'bplus_clustering'),
+    ('bplus-bplus', 'primary_secondary', 'none', 'bplus_clustering'),
+    ('bplus-hash', 'primary_secondary', 'none', 'bplus_clustering'),
+    ('hash-bplus', 'primary_secondary', 'none', 'bplus_clustering'),
+    ('hash-hash', 'primary_secondary', 'none', 'bplus_clustering'),
 )
-
-PENDING = (
-    ('Clustering físico em hash',
-     'integrar a implementação da branch frente-3-hash-externo; fora da frente 4'),
-)
-
 
 def sqlite_multiset(data):
     db = sqlite3.connect(':memory:')
@@ -79,12 +79,12 @@ class SQLiteOracle:
 
 def configurations(repetitions=3):
     for scenario in ('small-small', 'small-large', 'large-large'):
-        for organization, access, secondary in AVAILABLE:
+        for organization, access, secondary_r, secondary_s in AVAILABLE:
             for policy in ('LRU', 'FIFO'):
                 for repetition in range(1, repetitions + 1):
                     yield ExperimentConfig(
                         organization=organization, scenario=scenario,
-                        access_scenario=access, secondary_r=secondary,
+                        access_scenario=access, secondary_r=secondary_r, secondary_s=secondary_s,
                         seed=42, policy=policy, buffer_pages=32,
                         memory_pages=16, repetition=repetition)
 
@@ -120,12 +120,12 @@ def run_campaign(output, summary, report, config_path, *, repetitions=3):
         'O custo estimado 3 × (páginas de dados R + S) é uma referência base; '
         'a E/S medida inclui temporários e overhead.', '',
         '## Cobertura executada', '',
-        '| R | S | Índice secundário de R | Acesso |',
-        '|---|---|---|---|',
+        '| R | S | Índice secundário de R | Índice secundário de S | Acesso |',
+        '|---|---|---|---|---|',
     ]
-    for organization, access, secondary in AVAILABLE:
+    for organization, access, secondary_r, secondary_s in AVAILABLE:
         r, s = organization.split('-')
-        lines.append(f'| {r} | {s} | {secondary} | {access} |')
+        lines.append(f'| {r} | {s} | {secondary_r} | {secondary_s} | {access} |')
     lines += ['', '## Configurações acima de 5% de CV', '',
               '| R | S | Índices disponíveis | Tamanho | Política | CV % | Válidas |',
               '|---|---|---|---|---|---:|---:|']
@@ -136,10 +136,6 @@ def run_campaign(output, summary, report, config_path, *, repetitions=3):
                      f'{s.cv_percent:.2f} | {s.valid_runs}/{s.repetitions} |')
     if not unstable:
         lines.append('| — | — | — | — | — | — | — |')
-    lines += ['', '## Pendências de integração', '',
-              '| Combinação | Componente necessário |', '|---|---|']
-    for case, component in PENDING:
-        lines.append(f'| {case} | {component} |')
     lines += ['', 'Resultados brutos e CV de todas as configurações estão nos CSVs.']
     report = Path(report)
     report.parent.mkdir(parents=True, exist_ok=True)
