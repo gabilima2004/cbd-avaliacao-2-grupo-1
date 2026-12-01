@@ -4,7 +4,7 @@
 
 **Professor** Milton R. Ramirez
 
-**Integrantes e DREs** [Nome completo e DRE 1] · [Nome completo e DRE 2] · [Nome completo e DRE 3] · [Nome completo e DRE 4] · [Nome completo e DRE 5] · [Nome completo e DRE 6]
+**Integrantes e DREs** Pedro Araújo Lima - DRE 123492138 · Dimitri Ramos Vidigal - DRE 122138668 · Cecilia Nogueira Rosa - DRE 123128323 · Nicollas Viellas Lee - DRE 123704789 · Gabriella Lima - DRE 123257839 · Giulia Cadorin - DRE 122105940
 
 ## 1. Método e colaboração
 
