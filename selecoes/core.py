@@ -19,7 +19,7 @@ class TabelaSelecao:
         for campo, indice in self.secundarios.items():
             check_field(campo)
             index_field = getattr(indice, 'campo', campo)
-            if index_field != campo:
+            if index_field is not None and index_field != campo:
                 raise ValueError('campo do índice difere do campo no catálogo')
         self.last_access = None
 

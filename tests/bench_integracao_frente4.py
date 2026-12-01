@@ -20,7 +20,12 @@ from bancada.core import write_csv
 from bancada.phj import ADAPTERS, ExperimentConfig, run_configurations
 
 
-LAYOUTS = tuple((org, access, sec, 'none') for org, access, sec in AVAILABLE) + (
+# Mantém a matriz histórica de 15 layouts desta auditoria. A campanha geral em
+# bancada.campaign cobre os 20 layouts disponíveis após a consolidação.
+LAYOUTS = tuple(layout for layout in AVAILABLE if
+                layout[1] == 'full_scan' or layout in (
+                    ('heap-bplus', 'primary_secondary', 'hash_unique', 'none'),
+                    ('heap-hash', 'primary_secondary', 'hash_unique', 'none'))) + (
     ('bplus-heap', 'primary_secondary', 'none', 'bplus_nonunique'),
     ('bplus-hash', 'primary_secondary', 'none', 'bplus_nonunique'),
     ('heap-heap', 'secondary_secondary', 'hash_unique', 'bplus_nonunique'),

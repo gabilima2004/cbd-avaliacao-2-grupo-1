@@ -13,7 +13,9 @@ from arvore_b.bplustree import BPlusTree
 from hash_externo import HashPrimario, HashSecundario
 from indice_bmais import BMaisSecundario
 from indice_bmais.clustered import ClusteredSecondary
-from .sources import BPlusPrimarySource, HashPrimarySource, SecondaryHeapSource
+from selecoes import construir_indice_bmais
+from .sources import (BPlusPrimarySource, HashPrimarySource,
+                      SecondaryBPlusSource, SecondaryHeapSource)
 
 from .core import (MASK128, ExperimentSpec, JoinRequest,
                    PartitionHashJoinAdapter, measure_join, pair_token, write_csv)
@@ -91,8 +93,12 @@ def scenario_sizes(scenario, small_size, large_size):
 def load_relation(pool, name, rows, organization, *, key, secondary='none'):
     """Persiste uma relação completa antes de iniciar qualquer medição."""
     clustering = secondary == 'bplus_clustering' and organization in ('bplus', 'hash') and key == 1
-    if not clustering and secondary != 'none' and (organization, key, secondary) not in (
-            ('heap', 0, 'hash_unique'), ('heap', 1, 'bplus_nonunique')):
+    nonunique = secondary == 'bplus_nonunique' and key == 1
+    if secondary not in ('none', 'hash_unique', 'bplus_nonunique', 'bplus_clustering'):
+        raise ValueError('índice secundário desconhecido')
+    if (secondary == 'hash_unique' and (organization, key) != ('heap', 0)) or (
+            secondary == 'bplus_clustering' and not clustering) or (
+            secondary == 'bplus_nonunique' and not nonunique):
         raise NotImplementedError(
             'índice secundário para campo repetido ou clustering ainda indisponível')
     if organization == 'heap':
@@ -138,6 +144,9 @@ def load_relation(pool, name, rows, organization, *, key, secondary='none'):
         clustered = ClusteredSecondary(pool, name + '.secondary', campo=key, rows=rows)
         clustered.primary = source
         return clustered
+    if nonunique:
+        index = construir_indice_bmais(source, name + '.secondary.bplus', key)
+        return SecondaryBPlusSource(source, index, key)
     return source
 
 

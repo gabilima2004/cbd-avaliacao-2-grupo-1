@@ -26,7 +26,7 @@ python -m bancada.ocupacao --saida "$env:TEMP/cbd-ocupacao.csv"
 python docs/gerar_figuras.py
 ```
 
-A regeneração das figuras lê os CSVs finais em `results/`. A suíte completa inclui testes isolados e de integração. A última validação registrou **155 testes aprovados**. [Saída da suíte](docs/ia/validacao_entrega.txt)
+A regeneração das figuras lê os CSVs finais em `results/`. A suíte completa inclui testes isolados e de integração. A consolidação preservada registrou **155 testes aprovados** na [saída histórica](docs/ia/validacao_entrega.txt). Após integrar a linha mais recente da frente 4 com a entrega consolidada, `python -m tests.todas_suites` executou **168 testes, todos aprovados**, em 1º de dezembro de 2026.
 
 ## Documentos e resultados
 

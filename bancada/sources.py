@@ -9,10 +9,6 @@ from selecoes import BMaisComRID, HashComRID, TabelaSelecao
 class BPlusPrimarySource(BMaisComRID):
     """Mesmo adaptador de codec/RID usado nas seleções da frente 4."""
 
-    @property
-    def last_access(self):
-        return self.tree.ultimo_acesso
-
     def find_equal(self, campo, valor, acesso='primary'):
         rows = self.tree.find_equal(self.tree.fields[campo], valor, acesso)
         return (registro.encode(*row) for row in rows)
