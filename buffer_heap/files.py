@@ -25,6 +25,18 @@ class FileManager:
         self.writes = {}
         self._retired_reads = {}
         self._retired_writes = {}
+        self.reset_access_order()
+
+    def reset_access_order(self):
+        self._last_access = None
+        self.access_by_file = {}
+
+    def _count_access(self, name, n, operation):
+        pattern = 'sequential' if self._last_access == (name, n - 1) else 'random'
+        counts = self.access_by_file.setdefault(name, {})
+        key = f'{operation}_{pattern}'
+        counts[key] = counts.get(key, 0) + 1
+        self._last_access = (name, n)
 
     def open(self, name, kind='data'):
         """kind: 'data', 'index' ou 'overflow' (só para as métricas)."""
@@ -61,6 +73,7 @@ class FileManager:
         fh.seek(n * BLOCK)
         data = fh.read(BLOCK)
         self.reads[name] += 1
+        self._count_access(name, n, 'reads')
         if len(data) < BLOCK:  # bloco alocado e ainda nunca gravado
             data += bytes(BLOCK - len(data))
         return data
@@ -73,12 +86,15 @@ class FileManager:
         fh.seek(n * BLOCK)
         fh.write(data)
         self.writes[name] += 1
+        self._count_access(name, n, 'writes')
 
     def close_file(self, name):
         """Fecha um arquivo específico, preservando seus contadores de E/S."""
         fh = self._fh.pop(name, None)
         if fh is not None:
             fh.close()
+        if self._last_access is not None and self._last_access[0] == name:
+            self._last_access = None
         self._n.pop(name, None)
 
     def remove(self, name):

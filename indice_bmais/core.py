@@ -93,6 +93,8 @@ class BMaisSecundario:
 
     def __init__(self, buffer, arquivo, tabela, allocate=None, *, campo=None,
                  capacidade=None):
+        if getattr(tabela, 'buffer', buffer) is not buffer:
+            raise ValueError('dados e índice devem compartilhar o mesmo buffer')
         self.buffer, self.arquivo, self.tabela = buffer, arquivo, tabela
         self.allocate = allocate or buffer.allocate
         if (arquivo == getattr(tabela, 'arquivo', None) or

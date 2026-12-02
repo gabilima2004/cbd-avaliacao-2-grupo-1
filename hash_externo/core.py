@@ -202,13 +202,15 @@ class HashPrimario:
 class HashSecundario:
     """Entradas fixas (chave, bloco heap, slot heap). Manutenção explícita.
 
-    heap.get(RID) deve devolver bytes ou None, usando seu próprio buffer.
+    heap.get(RID) deve devolver bytes ou None, usando o buffer do índice.
     Campo e unicidade pertencem ao catálogo do heap. Sem cópia dos dados.
     """
 
     def __init__(self, indice, heap, *, campo=None):
         if not indice.unique or indice.campo != 0:
             raise ValueError('índice requer hash único no campo 0')
+        if getattr(heap, 'buffer', indice.buffer) is not indice.buffer:
+            raise ValueError('dados e índice devem compartilhar o mesmo buffer')
         self.indice, self.heap = indice, heap
         if campo is not None and campo not in range(3):
             raise ValueError('campo inválido')

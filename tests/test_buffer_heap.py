@@ -34,6 +34,26 @@ class Base(unittest.TestCase):
 
 
 class TestBuffer(Base):
+    def test_access_order_counts_only_file_io(self):
+        pool = self.pool(capacity=4, files=('f', 'g'))
+        self.blocks(pool, 'f', 3)
+        self.blocks(pool, 'g', 1)
+        pool.drop_all()
+        pool.reset_stats()
+        for name, block in (('f', 0), ('f', 0), ('f', 1), ('g', 0), ('f', 2)):
+            pool.pin(name, block)
+            pool.unpin(name, block, dirty=name == 'f')
+        pool.flush()
+        stats = pool.stats()
+        self.assertEqual(stats['access_totals'], {
+            'reads_sequential': 1, 'reads_random': 3,
+            'writes_sequential': 2, 'writes_random': 1,
+        })
+        self.assertEqual(stats['access_by_file']['g'], {'reads_random': 1})
+        self.assertEqual(stats['hits'], 1)
+        pool.reset_stats()
+        self.assertEqual(pool.stats()['access_by_file'], {})
+
     def seq(self, policy, accesses):
         p = self.pool(3, policy)
         self.blocks(p, 'f', 6)

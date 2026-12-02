@@ -1,5 +1,7 @@
 # Bancada experimental do Partition Hash Join
 
+Este guia registra as etapas da bancada do PHJ. As listas de integrações futuras descrevem o estado de cada etapa. A [campanha integrada de referência](../results/pos_merge_2026_12_01/) já inclui os três operadores e as cinco categorias de acesso. Consulte também os [comandos atuais](../README.md#executar-e-conferir).
+
 ## Atualização: integração dos três joins (29/11/2026)
 
 As implementações recebidas em `juncoes/nested_loop.py` e
@@ -12,7 +14,7 @@ externo); o segundo estima ordenação e merge conforme os lados já ordenados.
 Em B+ primária pela chave do join, usa as folhas em ordem sem gerar corridas.
 
 ```powershell
-python -m unittest discover -v *> docs/ia/frente6/testes_integracao_tres_joins.txt
+python -m unittest discover -v
 python -m bancada.comparar_campanhas
 python -m bancada.campaign_frente5
 python -m bancada.graficos_frente5
@@ -762,7 +764,7 @@ Devem apenas receber `JoinRequest` e devolver `JoinExecution`. Assim,
 `measure_join` garante dados, consumo, validação, cronômetro e exportação
 comparáveis.
 
-## Checklist para a campanha final
+## Critérios registrados para a integração dos operadores
 
 1. Executar toda a suíte de testes.
 2. Confirmar que os outros joins usam `JoinRequest` e `JoinExecution`.

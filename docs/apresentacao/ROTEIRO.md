@@ -1,4 +1,4 @@
-Nota de atualização de 01/12/2026: o método atual registra 1.440 seleções e 168 testes. Os painéis dos slides preservam a série histórica identificada nas fontes. A nova campanha de junções teve variação de tempo de pelo menos 5% em 285/360 configurações; o painel histórico usa 324/360. Para detalhes e limites de proveniência da IA, use os relatórios revisados.
+Os slides registram a revalidação anterior da integração, com 168 testes, 1.440 seleções e 1.080 junções. A validação histórica teve 155 testes. O fechamento posterior aprovou 171 testes com correções técnicas locais, sem commit, sobre a base publicada `193d832`. A variação de tempo atingiu pelo menos 5% em 285/360 configurações da revalidação e em 324/360 no painel histórico.
 
 # Roteiro · Avaliação 2 de CBD · Grupo 1
 
@@ -35,4 +35,4 @@ Nota de atualização de 01/12/2026: o método atual registra 1.440 seleções e
 - **O que exatamente foi medido?** Leituras e gravações de blocos pelo gerenciador de arquivos, observadas pelo Buffer Pool. O modelo não mede seeks, cache do sistema operacional nem consumo total de RAM do Python.
 - **Os números vieram de onde?** Dos três CSVs de auditoria, para configurações identificadas nos rodapés. Os detalhes das fórmulas e os casos completos estão no relatório técnico.
 
-[Relatório técnico](../RELATORIO_TECNICO.md) · [Relatório de IA](../RELATORIO_IA.md) · [Auditoria](../AUDITORIA_FINAL.md) · [Resultados](../../results/)
+[Relatório técnico](../RELATORIO_TECNICO.md) · [Relatório de IA](../RELATORIO_IA.md) · [Checklist de postagem](../../output/CHECKLIST_AVA.md) · [Resultados](../../results/)

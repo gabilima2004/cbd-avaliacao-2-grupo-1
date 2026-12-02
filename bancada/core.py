@@ -170,6 +170,10 @@ class ExperimentResult:
     access_scenario: str = 'full_scan'
     temporary_files_cleaned: bool = True
     pinned_pages_after: int = 0
+    reads_sequential: int = 0
+    reads_random: int = 0
+    writes_sequential: int = 0
+    writes_random: int = 0
 
     def as_row(self):
         return asdict(self)
@@ -280,6 +284,7 @@ def measure_join(adapter: JoinAdapter, request: JoinRequest, spec: ExperimentSpe
         repetition=spec.repetition,
         elapsed_seconds=elapsed,
         physical_reads=general['physical_reads'],
+        **general['access_totals'],
         physical_writes=general['physical_writes'],
         cache_hits=general['hits'],
         cache_misses=general['misses'],

@@ -41,6 +41,7 @@ class BufferPool:
         self.fm.writes = {k: 0 for k in self.fm.writes}
         self.fm._retired_reads = {}
         self.fm._retired_writes = {}
+        self.fm.reset_access_order()
 
     # --- interface do contrato -------------------------------------------
     def pin(self, arquivo, bloco):
@@ -139,6 +140,11 @@ class BufferPool:
         for name, kind in self.fm.kind.items():
             reads[kind] = reads.get(kind, 0) + self.fm.reads[name]
             writes[kind] = writes.get(kind, 0) + self.fm.writes[name]
+        access_by_file = {name: dict(counts) for name, counts in self.fm.access_by_file.items()}
+        access_totals = {
+            key: sum(counts.get(key, 0) for counts in access_by_file.values())
+            for key in ('reads_sequential', 'reads_random', 'writes_sequential', 'writes_random')
+        }
         return {
             'requests': self.requests, 'hits': self.hits, 'misses': self.misses,
             'hit_rate': self.hits / self.requests if self.requests else 0.0,
@@ -146,6 +152,7 @@ class BufferPool:
             'writes_evict': self.writes_evict, 'writes_flush': self.writes_flush,
             'evictions': self.evictions,
             'reads_by_kind': reads, 'writes_by_kind': writes,
+            'access_by_file': access_by_file, 'access_totals': access_totals,
         }
 
     def close(self):

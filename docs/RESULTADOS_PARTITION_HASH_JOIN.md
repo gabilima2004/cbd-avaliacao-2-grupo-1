@@ -214,7 +214,9 @@ Evidências: CSV bruto, resumo, configurações JSON e `docs/ia/frente6/testes_c
 
 Na campanha conjunta, reutilizar **exatamente** os dados de Aluno e Inscrição da seed 42, os três pares de tamanhos, as organizações e índices implementados, políticas LRU/FIFO, Buffer Pool 32, orçamento 16, oráculo SQLite, checksum, buffer frio e a mesma fronteira de cronômetro/flush. Registrar o caminho efetivo e o modelo de custo próprio de cada novo algoritmo.
 
-## Checklist de entrega e integração
+## Escopo histórico da campanha inicial
+
+Os itens em aberto abaixo registram o estado da campanha de 198 medições. A [campanha integrada posterior](../results/pos_merge_2026_12_01/) inclui os três operadores e configurações com índices secundários e clustering.
 
 - [x] PHJ e adaptador `JoinRequest → JoinExecution`, Heap/B+/Hash primários, Hash secundário UNIQUE de Aluno disponível.
 - [x] 198 medições válidas, SQLite por multiconjunto fora da medição, CSV bruto, resumo e gráficos por tamanho/organização/política.

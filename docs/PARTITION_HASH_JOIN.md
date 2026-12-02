@@ -499,15 +499,9 @@ observável e testável.
 Essas limitações são compatíveis com o escopo acadêmico, que concentra a
 avaliação em correção, memória lógica, E/S física e comparação entre algoritmos.
 
-## Trabalho ainda pendente para a bancada completa
+## Cobertura da bancada integrada
 
-O núcleo do PHJ, sua suíte e a matriz inicial Heap File + PHJ estão
-implementados. A bancada completa do grupo ainda deve integrar:
-
-- integração com nested-loop em blocos e sort-merge join.
-- os cinco cenários de disponibilidade de métodos de acesso;
-- execução comparável dos três algoritmos sobre as mesmas bases;
-- tabelas e gráficos conjuntos para o relatório final.
+A matriz inicial Heap File + PHJ foi ampliada na [campanha integrada de referência](../results/pos_merge_2026_12_01/). A campanha compara PHJ, nested-loop em blocos e sort-merge nas cinco categorias de métodos de acesso. O [relatório técnico](RELATORIO_TECNICO.md) apresenta os custos e as comparações.
 
 Para o Partition Hash Join, o custo clássico sem reparticionamento adicional
 pode ser usado como referência:

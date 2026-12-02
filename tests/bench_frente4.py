@@ -204,6 +204,7 @@ def run_config(n, policy, organization):
                             custo_min_leituras=lower, custo_max_leituras=upper, formula=formula,
                             leituras_fisicas=metrics['physical_reads'],
                             gravacoes_fisicas=metrics['physical_writes'],
+                            **metrics['access_totals'],
                             requisicoes=metrics['requests'], acertos=metrics['hits'],
                             faltas=metrics['misses'], taxa_acerto=metrics['hit_rate'],
                             gravacoes_expulsao=metrics['writes_evict'],

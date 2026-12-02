@@ -8,7 +8,7 @@
 
 ## 1. Objetivo e versão analisada
 
-Esta revisão acompanha o código integrado na base Git `32046ef`, de 1º de dezembro de 2026. A campanha de fechamento foi executada novamente e está separada em `results/pos_merge_2026_12_01/`. Os resultados de etapas anteriores continuam preservados, com sua origem identificada. Isso permite conferir tanto a evolução do trabalho quanto o comportamento da versão integrada.
+O relatório distingue a validação histórica de 155 testes, a revalidação da integração de 168 testes e o fechamento local de 171 testes. A revalidação após a integração em `32046ef` está registrada em `results/pos_merge_2026_12_01/`. A base publicada era `193d832`, e as correções técnicas do fechamento continuavam na árvore local, sem commit.
 
 Os links deste PDF apontam para a pasta `fontes` do pacote. Extraia o pacote completo antes de abri-los. Os mesmos documentos e resultados também estão disponíveis no repositório.
 
@@ -79,7 +79,7 @@ Fontes: [layout do heap](../buffer_heap/heap.py), [hash externo](../hash_externo
 | Sort-merge | Reutiliza a ordem física quando compatível. Ordena os demais lados em corridas de até `M-1` páginas mais uma de escrita. A estimativa por lado é uma varredura se ordenado. Para `b` páginas desordenadas, a referência é `b × (2 × ceil(log_(M−1)(ceil(b/(M−1)))) + 1)`, com custo zero quando o lado é vazio. |
 | Partition hash | Particiona ambos os lados em arquivos temporários e escolhe o menor para build, até `M-2` páginas. Reparticiona ou usa lotes de fallback para skew. A referência de um particionamento é `3 × (Br + Bs)`. |
 
-Os custos de junção somam leituras e gravações, com saída em fluxo, e usam o número de páginas de dados da configuração. O custo da seleção é expresso em leituras. Retenção em cache, cabeçalhos, reparticionamentos e merges parciais explicam desvios de custos-base. [Fórmulas no código](../bancada/core.py) · [Análise detalhada](AUDITORIA_FINAL.md#es-e-orçamento-da-junção)
+Os custos de junção somam leituras e gravações, com saída em fluxo, e usam o número de páginas de dados da configuração. O custo da seleção é expresso em leituras. Retenção em cache, cabeçalhos, reparticionamentos e merges parciais explicam desvios de custos-base. [Fórmulas no código](../bancada/core.py)
 
 ## 5. Metodologia e indicadores
 
@@ -121,7 +121,7 @@ Valores em leituras físicas. Na linha B+ primária, DRE usa a variante UNIQUE e
 | B+ × B+, 3.968 × 3.968 | Sort-merge | 256 | 256 | 0 | 256 |
 | Hash × hash, 3.968 × 3.968 | Nested-loop | 1.988 | 1.999 | 0 | 1.999 |
 
-Com heap grande nos dois lados, o sort-merge formou nove corridas por lado. Um merge parcial de 53 páginas acrescentou 106 transferências ao custo-base. Com ambas as B+ organizadas pelo campo da junção, o sort-merge lê as folhas em ordem e evita as corridas. O PHJ grande paga temporários, metadados e o tratamento de partições que ultrapassam o build. No hash, as varreduras também leem o cabeçalho, ausente da fórmula básica do nested-loop. [CSV](../results/auditoria_juncoes.csv) · [Verificação dos custos](AUDITORIA_FINAL.md)
+Com heap grande nos dois lados, o sort-merge formou nove corridas por lado. Um merge parcial de 53 páginas acrescentou 106 transferências ao custo-base. Com ambas as B+ organizadas pelo campo da junção, o sort-merge lê as folhas em ordem e evita as corridas. O PHJ grande paga temporários, metadados e o tratamento de partições que ultrapassam o build. No hash, as varreduras também leem o cabeçalho, ausente da fórmula básica do nested-loop. [CSV](../results/auditoria_juncoes.csv)
 
 ![Transferências previstas e medidas na junção](figuras/juncoes_custo.png)
 
@@ -138,14 +138,14 @@ A carga removeu o primeiro quarto e inseriu metade do volume inicial. Com 3.968 
 - **Junções.** Usar nested-loop em blocos quando a relação externa pequena cabe em um lote. Com dados já ordenados pela chave, preferir sort-merge. Em dados grandes e desordenados, comparar sort-merge e PHJ com os tamanhos, a memória e o skew reais.
 - **Buffer.** LRU é uma base razoável para cargas com reuso. No microexperimento da frente 1, a varredura com páginas quentes e pool de 32 fez 128 leituras com LRU e 160 com FIFO, enquanto a varredura cíclica ampla empatou. A vantagem depende da localidade da carga. [Experimento de políticas](ia/frente1/lru_vs_fifo.md)
 
-O projeto mede páginas lógicas transferidas entre o gerenciador de arquivos e o pool. O cache do SO, seeks e a memória total do interpretador ficam fora desse modelo. Os índices demandam manutenção explícita. O clustering usa uma segunda cópia de dados, interpretação do §4.2 a confirmar com o professor. Os resultados sustentam decisões para as cargas medidas, com extrapolação condicionada à seletividade, à ocupação e à localidade.
+O projeto mede páginas lógicas transferidas entre o gerenciador de arquivos e o pool. A implementação de fechamento também separa leituras e gravações sequenciais e aleatórias, por arquivo e no total. Um acesso é sequencial quando segue imediatamente o bloco anterior do mesmo arquivo na ordem global de E/S. O primeiro acesso, mudanças de arquivo e saltos entram como aleatórios. Acertos de buffer não contam. As séries publicadas de seleção e junção antecedem essa separação. O cache do SO, seeks do dispositivo e a memória total do interpretador ficam fora desse modelo. Os índices demandam manutenção explícita. O clustering usa uma segunda cópia de dados, interpretação do §4.2 a confirmar com o professor. Os resultados sustentam decisões para as cargas medidas, com extrapolação condicionada à seletividade, à ocupação e à localidade.
 
 ## 8. Revalidação e comparação de toda a matriz
 
 <!-- RESULTADOS_ATUAIS -->
 ### Cobertura e validação da versão integrada
 
-A execução nova passou nos 168 testes da suíte e nas cinco etapas do roteiro, todas com código de saída zero. As campanhas rodaram em sequência. As 1.440 seleções abrangem 480 cenários; as 1.080 junções abrangem 360 configurações. Cada cenário tem três repetições com buffer frio. A ocupação produziu 128 linhas por arquivo/fase, e a manutenção verificou 20 casos em 60 estados, com SQLite e zero pins pendentes. Essas contagens têm unidades diferentes e não são somadas como um número único de testes.
+A revalidação anterior da integração aprovou 168 testes e concluiu as cinco etapas com código de saída zero. Nessa execução, as 1.440 seleções abrangeram 480 cenários e as 1.080 junções abrangeram 360 configurações, com três repetições e buffer frio. A ocupação produziu 128 linhas por arquivo e fase. A manutenção verificou 20 casos em 60 estados, com SQLite e zero pins pendentes. O fechamento local aprovou 171 testes com `python -m unittest discover`. Os totais das campanhas completas permanecem associados à revalidação de 168 testes.
 
 [Seleções](../results/pos_merge_2026_12_01/selecoes.csv), [junções](../results/pos_merge_2026_12_01/juncoes.csv), [ocupação](../results/pos_merge_2026_12_01/ocupacao.csv), [manutenção](../results/pos_merge_2026_12_01/manutencao.csv) e [manifesto](../results/pos_merge_2026_12_01/manifesto.json).
 

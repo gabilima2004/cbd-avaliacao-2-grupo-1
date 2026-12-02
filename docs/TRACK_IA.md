@@ -27,20 +27,14 @@ A integração local trouxe os arquivos da frente 4 de `6b5fa15`, conectou a lei
 
 ## 4. Auditoria final e preparação da entrega
 
-O pedido de auditoria preservado solicitou clustering, ocupação antes/depois, revisão de memória/E/S e validação SQLite. A auditoria optou por uma cópia fisicamente agrupada, cuja aceitação está aberta ao professor. A revisão reservou uma página de escrita durante a formação das corridas e revalidou os custos. A suíte final passou 155 testes. A matriz final reuniu 1.680 seleções, 1.080 junções e 128 linhas de ocupação. O código integrado foi organizado no commit local `f92eb2b`. [Pedido e notas da auditoria](ia/auditoria_notas.txt) · [Auditoria](AUDITORIA_FINAL.md)
+O pedido de auditoria preservado solicitou clustering, ocupação antes/depois, revisão de memória/E/S e validação SQLite. A auditoria optou por uma cópia fisicamente agrupada, cuja aceitação está aberta ao professor. A revisão reservou uma página de escrita durante a formação das corridas e revalidou os custos. A suíte final passou 155 testes. A matriz final reuniu 1.680 seleções, 1.080 junções e 128 linhas de ocupação. O código integrado foi organizado no commit local `f92eb2b`. [Pedido e notas da auditoria](ia/auditoria_notas.txt) · [Suíte histórica](ia/auditoria_testes.txt)
 
-A etapa de preparação consolidou os relatórios, vinculou as fontes e gerou três gráficos de CSVs versionáveis. A validação da entrega repetiu os 155 testes. A revisão humana final deve conferir os créditos, conferir os DREs já preenchidos e escolher os recortes que o grupo consegue explicar na apresentação. [Pedido original](ia/prompt_consolidacao_entrega.txt) · [Relatório técnico](RELATORIO_TECNICO.md) · [Validação da entrega](ia/validacao_entrega.txt) · [Checklist](CHECKLIST_ENTREGA.md)
+A etapa de preparação consolidou os relatórios, vinculou as fontes e gerou três gráficos a partir dos CSVs versionados. A validação dessa etapa repetiu a suíte de 155 testes. [Pedido original](ia/prompt_consolidacao_entrega.txt) · [Relatório técnico](RELATORIO_TECNICO.md) · [Validação da etapa](ia/validacao_entrega.txt)
 
-## Apêndice · exemplos retrospectivos ilustrativos
-
-As perguntas abaixo foram redigidas na consolidação. São exemplos explicativos sem autoria individual atribuída.
-
-- Como dividir as seis frentes e testar em paralelo usando contratos comuns?
-- Como verificar busca e exclusão em overflow e forçar splits e fusões de uma B+?
-- Como medir as páginas de trabalho da junção e conferir sua saída com SQLite?
+O relatório de IA reúne [perguntas retrospectivas simuladas](RELATORIO_IA.md#perguntas-de-revisão-por-frente) sobre as seis frentes. A cronologia acima remete aos registros efetivos do projeto.
 
 ## Revisão após o merge, 01/12/2026
 
-O merge `1af3ac8` reuniu a documentação com a implementação mais recente da frente 4. O commit `32046ef` corrigiu incompatibilidades dos adaptadores, catálogo e montagem das configurações. A revisão seguinte atualizou os relatórios, recuperou literalmente o planejamento da frente 6 e repetiu a validação em série. As evidências novas estão em `results/pos_merge_2026_12_01/`; os totais antigos acima continuam associados às suas etapas.
+O merge `1af3ac8` reuniu a documentação com a implementação mais recente da frente 4. O commit `32046ef` corrigiu incompatibilidades dos adaptadores, catálogo e montagem das configurações. A revisão seguinte recuperou literalmente o planejamento da frente 6. A revalidação anterior, com 168 testes e as campanhas de 1.440 seleções e 1.080 junções, está em `results/pos_merge_2026_12_01/`. Sobre a base publicada `193d832`, o fechamento posterior aprovou 171 testes com correções técnicas locais ainda sem commit.
 
-Esta revisão documental foi assistida por IA. Não foi usada para atribuir uma revisão humana que não esteja comprovada. Os prompts incompletos das frentes 1 e 5 continuam identificados, e o primeiro código versionado da frente 6 não é apresentado como prova independente de ausência de edição anterior.
+A preparação dos documentos também teve assistência de IA. O [relatório de IA](RELATORIO_IA.md#6-prompts-chave-e-limites-de-proveniência) detalha o alcance de cada registro.

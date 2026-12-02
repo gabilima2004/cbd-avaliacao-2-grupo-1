@@ -30,15 +30,19 @@ A regeneração das figuras lê os CSVs finais em `results/`. A suíte completa 
 
 ## Fechamento após o merge
 
-A revisão de 01/12/2026 reexecutou 168 testes, 1.440 seleções, 1.080 junções, 128 linhas de ocupação e 20 casos de manutenção em 60 estados. [Logs, CSVs e manifesto](results/pos_merge_2026_12_01/). Reproduza sem sobrescrever resultados: `python tests/revalidar_pos_merge.py --saida results/nova_revalidacao` (destino novo).
+A revalidação anterior da integração registrou 168 testes, 1.440 seleções, 1.080 junções, 128 linhas de ocupação e 20 casos de manutenção em 60 estados. [Logs, CSVs e manifesto](results/pos_merge_2026_12_01/). Reproduza em um novo destino com `python tests/revalidar_pos_merge.py --saida results/nova_revalidacao`.
+
+A base publicada era `193d832`. Após as correções técnicas locais, ainda sem commit, `python -m unittest discover` aprovou **171 testes**. Os totais das campanhas completas pertencem à revalidação anterior.
+
+O fechamento sobre `193d832` exige um buffer compartilhado entre cada índice secundário e seus dados. Novas execuções distinguem E/S sequencial e aleatória em blocos do arquivo, com totais na bancada e detalhamento por arquivo em `BufferPool.stats()`. Os CSVs anteriores preservam o esquema e a proveniência da época.
 
 Os PDFs atualizados estão em `output/pdf/` e o pacote em `output/Pacote_Entrega_Grupo_1.zip`. O pacote contém a cópia de trabalho revisada, inclusive arquivos ainda não commitados. Os links dos PDFs funcionam com a pasta `fontes` do pacote extraído. `docs/gerar_complementos.py` requer Matplotlib e `docs/gerar_relatorios.py` requer ReportLab.
 
 ## Documentos e resultados
 
 - [Relatório técnico](docs/RELATORIO_TECNICO.md) · [relatório de IA](docs/RELATORIO_IA.md) · [histórico de uso de IA](docs/TRACK_IA.md) · [post-mortem](POST_MORTEM.md)
-- [Auditoria por requisito](docs/AUDITORIA_FINAL.md) · [checklist de entrega](docs/CHECKLIST_ENTREGA.md) · [mapa das fontes e versões](docs/INDICE_DOCUMENTACAO.md)
+- [Checklist de postagem](output/CHECKLIST_AVA.md) · [Guia da bancada](docs/BANCADA_EXPERIMENTAL.md)
 - [Seleções históricas, 1.680 medições](results/auditoria_selecoes_completa.csv) · [junções, 1.080 medições](results/auditoria_juncoes.csv) · [ocupação, 128 linhas por arquivo e fase](results/auditoria_ocupacao.csv)
 - [Figuras finais](docs/figuras/) · [evidências e prompts](docs/ia/) · [testes](tests/)
 
-O clustering usa uma cópia física adicional ordenada pelo campo secundário. A manutenção da cópia é feita por reconstrução em lote. A interpretação do §4.2 e as etapas finais de entrega estão no [checklist](docs/CHECKLIST_ENTREGA.md).
+O clustering usa uma cópia física adicional ordenada pelo campo secundário. A manutenção da cópia é feita por reconstrução em lote. A interpretação do §4.2 e as etapas finais de entrega estão no [checklist](output/CHECKLIST_AVA.md).

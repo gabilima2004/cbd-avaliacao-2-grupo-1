@@ -9,12 +9,34 @@ from bancada import JoinRequest, PartitionHashJoinAdapter
 from bancada.phj import (ADAPTERS, ExperimentConfig, generate_master_detail,
                          load_relation, run_configurations)
 from bancada.campaign import sqlite_multiset, summary_of_pairs
-from buffer_heap import BufferPool, FileManager, registro
+from buffer_heap import BufferPool, FileManager, HeapFile, registro
+from hash_externo.core import HashPrimario, HashSecundario
+from indice_bmais.core import BMaisSecundario
 from indice_bmais.clustered import ClusteredSecondary
 from tests.test_phj_primary_integration import sqlite_pairs
 
 
 class SecondaryScenarioTests(unittest.TestCase):
+    def test_bplus_secondary_rejects_distinct_pool(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with (BufferPool(FileManager(Path(directory) / 'a')) as index_pool,
+                  BufferPool(FileManager(Path(directory) / 'b')) as data_pool):
+                heap = HeapFile(data_pool, 'heap')
+                with self.assertRaisesRegex(ValueError, 'mesmo buffer'):
+                    BMaisSecundario(index_pool, 'idx', heap, campo=2)
+                self.assertNotIn('idx', index_pool.fm.kind)
+
+    def test_hash_secondary_rejects_distinct_pool(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with (BufferPool(FileManager(Path(directory) / 'a')) as index_pool,
+                  BufferPool(FileManager(Path(directory) / 'b')) as data_pool):
+                index_pool.fm.open('idx', 'index')
+                index = HashPrimario(index_pool, 'idx', index_pool.allocate,
+                                     buckets=3, unique=True)
+                heap = HeapFile(data_pool, 'heap')
+                with self.assertRaisesRegex(ValueError, 'mesmo buffer'):
+                    HashSecundario(index, heap, campo=2)
+
     def test_unique_secondary_rid_and_primary_secondary_phj(self):
         data = generate_master_detail(35, 100, 42)
         expected = sqlite_pairs(data)

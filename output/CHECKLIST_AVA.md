@@ -1,6 +1,6 @@
 # Entrega da Avaliação 2 de CBD - Grupo 1
 
-Revisão de 01/12/2026, baseada no código integrado em `32046ef` e nos arquivos locais atualizados. O merge já foi concluído. Este pacote substitui a versão de entrega baseada em `5ee38a5`.
+Fechamento de 01/12/2026, com base Git `193d832` e correções locais de validação do buffer e contagem da ordem de E/S. O manifesto identifica o conteúdo exato do pacote.
 
 ## Anexos de um integrante no AVA
 
@@ -22,9 +22,9 @@ O ZIP e o bundle são cópias auxiliares; não substituem automaticamente o link
 
 ## Validação
 
-O fechamento atual está em `fontes/results/pos_merge_2026_12_01/`: 168 testes aprovados; 1.440 medições de seleções; 1.080 de junções; 128 linhas de ocupação; 20 casos de manutenção em 60 estados. As cinco etapas rodaram em sequência e terminaram com código de saída zero. Os logs registram comandos e o manifesto identifica o código usado.
+A campanha de referência está em `fontes/results/pos_merge_2026_12_01/`: 168 testes aprovados nessa revisão; 1.440 medições de seleções; 1.080 de junções; 128 linhas de ocupação; 20 casos de manutenção em 60 estados. As cinco etapas rodaram em sequência e terminaram com código de saída zero. Os logs e hashes registram a versão experimental. No fechamento, `python -m unittest discover` passou com 171 testes. Uma checagem complementar comparou 192 seleções por faixa nas cópias agrupadas com o multiconjunto exato do SQLite, variando a organização primária, tamanho, política, operador e seletividade.
 
-As séries históricas permanecem separadas. Os painéis históricos dos slides identificam sua fonte; o slide de método e o fechamento da suíte apresentam a revalidação atual. Os relatórios distinguem as matrizes de seleção de 1.680 e 1.440 medições, que têm escopos diferentes.
+Os painéis históricos dos slides identificam suas fontes. Os slides de método e validação descrevem a revalidação anterior de 168 testes. A validação histórica de 155 testes e o fechamento local de 171 são etapas distintas. Os relatórios distinguem as matrizes de seleção de 1.680 e 1.440 medições.
 
 ## Pendências reais
 
