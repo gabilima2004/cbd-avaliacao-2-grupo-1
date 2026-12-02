@@ -31,7 +31,7 @@ As perguntas abaixo são exemplos retrospectivos simulados, redigidos para expli
 
 | Frente | Prompts e código inicial | Problema confirmado, correção e evidência |
 |---|---|---|
-| 1 · Buffer e heap | [Prompt](ia/frente1/prompt.txt) · [bruto](ia/frente1/codigo_bruto_v1/) | Inserções buscavam vagas com scans repetidos. Foi usada uma lista persistente de páginas com vaga. Também se passou a abrir espaço no pool antes de reservar um bloco ou ler do arquivo. Na carga de 3.968 registros, as leituras passaram de 239.440 para 0. Na varredura fria, ficaram em 128 nas duas versões. [Revisão e medição](ia/frente1/REVISAO_E_POST_MORTEM_FRENTE1.md) |
+| 1 · Buffer e heap | [bruto](ia/frente1/codigo_bruto_v1/) | Inserções buscavam vagas com scans repetidos. Foi usada uma lista persistente de páginas com vaga. Também se passou a abrir espaço no pool antes de reservar um bloco ou ler do arquivo. Na carga de 3.968 registros, as leituras passaram de 239.440 para 0. Na varredura fria, ficaram em 128 nas duas versões. [Revisão e medição](ia/frente1/REVISAO_E_POST_MORTEM_FRENTE1.md) |
 | 2 · B+ primária | [Log](../arvore_b/prompts/frente2_prompts.md) · [bruto](../arvore_b/ia_bruto/bplustree.py) | Entrada inválida podia prender uma página e deixar registro fantasma. O código passou a validar antes de alterar páginas e a liberar pins em contexto. Sondas também encontraram ocupação abaixo do mínimo no bulk load e falta de reuso dos blocos livres. No estresse com entradas inválidas, a versão bruta parou de trabalhar após saturar o pool e a refatorada terminou com zero pins pendentes. [Antes/depois](../arvore_b/review/ANTES_DEPOIS_FASE3.md) · [estresse](../arvore_b/review/RESULTADOS_FASE4.md) |
 | 3 · Hash externo | [Prompt](ia/prompt.txt) · [bruto](ia/core_v1.py) · [init original](ia/init_v1.py) | Os seis testes iniciais passaram, incluindo busca e exclusão em overflow e 3.968 inserções com comparação SQLite. A falha observada na primeira execução era a captura de stderr pelo PowerShell. O runner passou a preservar a saída e o código real. A integração posterior acrescentou uso do buffer real e leitura por RID. [Teste inicial](ia/testes_primeira_execucao.txt) · [teste final](ia/testes_final.txt) · [integração](ia/integracao_frente3_integrados.txt) |
 | 4 · B+ secundária e seleções | [Prompt](ia/frente4/prompt.txt) · [bruto e manifestos](ia/frente4/codigo_bruto_v1/) | A API aceitava `None` como limite e devolvia todos os registros. O mesmo reprodutor verificou a rejeição explícita após validar chave e operador antes de percorrer a árvore. A revisão registra outras falhas da primeira suíte e o estresse. [Antes](ia/frente4/falha_limite_none_antes.txt) · [depois](ia/frente4/falha_limite_none_depois.txt) · [revisão](ia/frente4/REVISAO.md) |
@@ -76,7 +76,7 @@ Os manifestos antigos continuam como registros de suas versões. Um hash antigo 
 
 | Frente | O que está preservado | Limitação que deve acompanhar a leitura |
 |---|---|---|
-| 1 | Prompt-chave, autorização de início e contexto do plano | O primeiro texto contém `[...]`; é um recorte, não a conversa integral. |
+| 1 | Código bruto da primeira versão, com hash, e os resultados antes e depois da revisão | Os pedidos feitos à IA não são reproduzidos neste relatório; a condução do trabalho está resumida na seção seguinte. |
 | 2 | Log ordenado com prompts apresentados como transcrições e respostas resumidas | A classificação segue o documento da frente; não houve acesso independente à conversa original. |
 | 3 | Pedido de implementação, critérios de teste e preservação da primeira versão | O arquivo comprova esse pedido, não necessariamente todas as interações posteriores. |
 | 4 | Prompt inicial, bruto com hashes, prompts e reprodutores das etapas de integração | Os registros distinguem simulados históricos de módulos reais. |
@@ -87,7 +87,7 @@ O prompt da frente 6 foi recuperado da conversa `6afce8a9-3958-83e9-875f-d742944
 
 ### Trechos literais dos pedidos preservados
 
-Frente 1, autorização de início: “Sim, começar”. O pedido inicial abreviado está em [prompt da frente 1](ia/frente1/prompt.txt).
+Frente 1: o trabalho foi conduzido com a IA em etapas curtas, partindo do plano do grupo: escolha da frente, primeira versão do arquivo em blocos, do buffer e do heap, revisão do código bruto com medições, refatoração, testes de integração com o hash, experimento LRU × FIFO e redação da documentação. A integrante definiu o escopo e aprovou cada etapa. O código bruto e os resultados antes e depois estão preservados; os pedidos não são reproduzidos aqui.
 
 Frente 2: “Faça um prompt para eu enviar para você de forma otimizada para eu resolver esse trabalho:”. Fonte: [log da frente 2](../arvore_b/prompts/frente2_prompts.md). O log completo registra o encadeamento das fases; esta frase é apenas um recorte.
 
