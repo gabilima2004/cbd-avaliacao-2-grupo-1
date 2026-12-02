@@ -1,13 +1,22 @@
-Estou fazendo a Avaliação 2 de Construção de Banco de Dados da UFRJ, no Grupo 1. Minha parte é a **frente 3 — hash externo**. Leia o enunciado, o plano do grupo e os arquivos que já existem no repositório. Depois, implemente e teste minha parte.
+Estou trabalhando na Avaliação 2 de Construção de Banco de Dados da UFRJ, no Grupo 1, e fiquei responsável pela Frente 3 — Hash externo.
 
-Use Python 3 e siga o contrato do grupo, com blocos de 4 KiB, registros fixos de 128 bytes e acesso às páginas pelo buffer. Se o buffer ou o heap ainda estiverem em desenvolvimento, use versões simuladas nos testes para eu conseguir trabalhar em paralelo. Reaproveite as interfaces que já existirem.
+Quero sua ajuda para planejar e desenvolver essa parte, mas gostaria de discutir as decisões de implementação e entender as alternativas antes de definir a solução.
 
-Implemente nesta ordem:
+O projeto utiliza Python 3, blocos de 4 KiB, registros fixos de 128 bytes e um Buffer Pool compartilhado. Vou seguir as interfaces definidas no plano do grupo e preciso considerar que alguns módulos ainda estão sendo desenvolvidos em paralelo.
 
-1. **Hash primário por chave única.** Use hashing externo estático com encadeamento de blocos de overflow. Faça um teste que force colisões suficientes para criar um bloco extra. Confira se a busca encontra um registro nesse bloco e se uma chave ausente no mesmo bucket retorna vazio.
-2. **Hash primário por chave repetida.** Confira se a busca devolve todos os registros daquele valor, inclusive quando estão em blocos diferentes. Teste também a remoção de um registro em overflow.
-3. **Índice hash secundário por campo único no heap.** O índice deve associar a chave à localização do registro. Teste a recuperação do registro certo, usando o heap do grupo se estiver pronto ou um simulado se ainda estiver em desenvolvimento.
+Minha ideia inicial é implementar um hash externo estático, utilizando buckets e blocos encadeados para tratar overflow. Preciso contemplar três situações: hash primário com chaves únicas, hash primário com chaves repetidas e índice hash secundário que armazene a localização dos registros no heap.
 
-Antes de refatorar, preserve este prompt e uma cópia exata da primeira versão do código para o relatório de IA. Rode os testes e registre as saídas reais. Se encontrar um defeito, guarde o teste que o revelou e a evidência de antes e depois da correção.
+Gostaria que você me ajudasse principalmente com:
 
-No final, me mostre **o comando exato para repetir os testes**, o que eu preciso conferir na saída e **uma explicação de 30 segundos** para apresentar o caso do overflow. Indique também o que ainda precisa ser validado com os módulos reais do grupo
+1. Avaliar se essa organização é adequada aos requisitos e sugerir como estruturar as classes e os métodos.
+2. Discutir como armazenar os buckets, os ponteiros de overflow e os metadados nos blocos.
+3. Pensar em como implementar busca, inserção e remoção sem comprometer a integridade da cadeia.
+4. Identificar situações que podem gerar problemas, especialmente colisões, chaves repetidas, exclusões e páginas parcialmente ocupadas.
+5. Sugerir testes que eu possa desenvolver para verificar o comportamento da implementação, inclusive com componentes simulados enquanto o Buffer Pool e o heap reais não estiverem disponíveis.
+6. Avaliar as decisões de acesso às páginas, garantindo o uso correto de `pin`, `unpin` e `dirty`, além da contabilização das operações de E/S.
+
+Quero começar discutindo a arquitetura e os casos de teste. Conforme avançarmos, podemos analisar trechos de código, identificar possíveis problemas e revisar a implementação.
+
+Também gostaria de comparar os resultados dos testes com SQLite, quando aplicável, e registrar as decisões técnicas e eventuais correções para o relatório de uso de IA.
+
+**Por enquanto, não implemente tudo de uma vez.** Primeiro, analise os requisitos da Frente 3, apresente uma proposta de organização e explique os principais pontos de atenção para que possamos decidir como prosseguir.
