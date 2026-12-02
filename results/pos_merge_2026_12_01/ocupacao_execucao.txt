@@ -1,0 +1,5 @@
+COMANDO: python -m bancada.ocupacao --saida D:\Code\Trab\cbd-avaliacao-2-grupo-1\results\pos_merge_2026_12_01\ocupacao.csv
+
+128 linhas por arquivo e fase. SQLite e reconciliacao de blocos OK.
+
+EXIT_CODE=0

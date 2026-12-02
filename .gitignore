@@ -1,3 +1,10 @@
 .tools/
 __pycache__/
 *.pyc
+/tmp/reportdeps/
+/tmp/pdfs/
+/tmp/delivery_build/revisar_textos.py
+/tmp/delivery_build/update_slides.mjs
+/tmp/delivery_build/node_modules/
+/tmp/delivery_build/slides_revision/
+/output/fontes/

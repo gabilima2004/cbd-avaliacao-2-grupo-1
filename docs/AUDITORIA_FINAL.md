@@ -1,3 +1,7 @@
+# Nota de versão
+
+Este documento preserva a auditoria histórica. Para o fechamento após o merge, consulte a seção 8 do relatório técnico e `results/pos_merge_2026_12_01/`. Pendências antigas de geração de PDFs e slides foram superadas; os limites técnicos continuam identificados.
+
 # Auditoria final · CBD · Grupo 1
 
 Referência: [enunciado do professor](../Avaliacao_2_v2_Indexacao_e_Processamento_de_Consultas.pdf), oito páginas, relido do PDF original. As linhas abaixo incluem as exigências de implementação, de avaliação e de entrega. As escolhas sugeridas pelo enunciado aparecem como tais.
@@ -30,10 +34,10 @@ Referência: [enunciado do professor](../Avaliacao_2_v2_Indexacao_e_Processament
 | §6.1 · Indicadores de E/S e custo estimado × medido | Implementado | [Medição](../bancada/core.py), [seleção](../tests/bench_frente4.py), CSVs e testes de custo | Estimativas usam páginas previstas e identificam diferenças de cache, cabeçalho, temporários e merges parciais. |
 | §7.1 · Limite de memória e limpeza de temporários nas junções | Implementado | [Nested-loop](../juncoes/nested_loop.py), [sort-merge](../juncoes/sort_merge.py), [PHJ](../partition_hash_join/core.py), `test_frente5.py`, `test_partition_hash_join_validation.py` e `test_bancada_contract.py` | Limite em páginas lógicas de registros. Objetos, referências e metadados do Python ocupam memória adicional. |
 | §6.4 · Base documentável para a avaliação | Implementado | [Gerador mestre-detalhe](../bancada/phj.py) e [bancada experimental](BANCADA_EXPERIMENTAL.md) | O esquema universitário completo é sugerido. A carga usa Aluno e Inscrição. |
-| §7.2.1 · Repositório, código, geradores, scripts e resultados | Parcialmente implementado | Código integrado no commit local `f92eb2b`, scripts e CSVs no repositório local. | Revisar e publicar com autorização. A vinculação ao Classroom fica a cargo do grupo. |
-| §§7.2.2 e 7.3 · Relatório técnico final, gráficos, justificativas e recomendações | Parcialmente implementado | [Relatório consolidado em Markdown](RELATORIO_TECNICO.md) e [figuras](figuras/). | Preencher a folha de rosto, revisar e exportar para PDF. |
-| §§7.2.3 e 7.3 · Relatório de IA, análise crítica, testes, código bruto e prompts | Parcialmente implementado | [Relatório de IA](RELATORIO_IA.md), [histórico colaborativo](TRACK_IA.md), [POST_MORTEM](../POST_MORTEM.md), [evidências históricas](ia/) e [notas](ia/auditoria_notas.txt). | Preencher a folha de rosto, revisar e exportar para PDF. |
-| §7.3 · Apresentação oral, slides e postagem no AVA | Ausente | [Checklist de entrega](CHECKLIST_ENTREGA.md). | Preparar slides, reunir nomes e DREs e combinar apresentação e postagem. O enunciado prevê um integrante enviando os produtos e os demais enviando a folha de rosto. |
+| §7.2.1 · Repositório, código, geradores, scripts e resultados | Parcialmente implementado | Código integrado na base `32046ef`, com revisão documental e resultados novos no diretório de trabalho. | Registrar e publicar esta revisão antes da postagem. Conferir a vinculação ao repositório da turma. |
+| §§7.2.2 e 7.3 · Relatório técnico final, gráficos, justificativas e recomendações | Parcialmente implementado | [Relatório consolidado em Markdown](RELATORIO_TECNICO.md) e [figuras](figuras/). | Folhas de rosto preenchidas; PDFs atualizados em output/pdf. Os prompts incompletos são identificados no relatório de IA. |
+| §§7.2.3 e 7.3 · Relatório de IA, análise crítica, testes, código bruto e prompts | Parcialmente implementado | [Relatório de IA](RELATORIO_IA.md), [histórico colaborativo](TRACK_IA.md), [POST_MORTEM](../POST_MORTEM.md), [evidências históricas](ia/) e [notas](ia/auditoria_notas.txt). | Folhas de rosto preenchidas; PDFs atualizados em output/pdf. Os prompts incompletos são identificados no relatório de IA. |
+| §7.3 · Apresentação oral, slides e postagem no AVA | Arquivos preparados; postagem pendente | [Checklist de entrega](CHECKLIST_ENTREGA.md) e output/slides. | Slides e identificação disponíveis; combinar apresentação e postagem. O enunciado prevê um integrante enviando os produtos e os demais enviando a folha de rosto. |
 
 ## Ocupação após manutenção
 
@@ -60,7 +64,7 @@ Ao final, há 4.960 registros nessa carga. Buckets fixos e inserções em valore
 - **Partition hash.** A referência é `3 × (Br + Bs)` para particionamento e leitura. O build usa até `M-2` páginas. Reparticionamento, lotes sob skew e cabeçalhos de partição podem elevar as transferências. A auditoria testa o máximo de registros do build, soma de acertos/faltas, transferências, pins e limpeza.
 - **Clustering.** O grupo persistido ocupa páginas próximas no arquivo de dados adicional. Em uma faixa com 29 respostas, a seleção clustering fez 3 leituras físicas, incluindo 1 página de dados. O teste de persistência exercita um grupo de 50 registros que atravessa 3 páginas reais, nos dois tipos de primário e nas duas políticas.
 
-## Verificação final
+## Verificação histórica anterior ao merge
 
 | Bateria final | Resultado | Evidência |
 |---|---|---|
@@ -72,11 +76,10 @@ Ao final, há 4.960 registros nessa carga. Buckets fixos e inserções em valore
 
 A variação de E/S ficou abaixo de 5% nas 360 configurações de junção e nas 560 de seleção. Na matriz de junções, o relógio variou 5% ou mais em 324 configurações. Houve execuções concorrentes da suíte e das campanhas, de modo que esta auditoria usa tempo apenas como observação. O critério de variação foi a amplitude dividida pela média, com valor zero quando a média é zero.
 
-## Reprodução
+## Reprodução sem substituir as evidências
 
-```powershell
-python -m unittest discover -v
-python -m bancada.ocupacao --saida results/auditoria_ocupacao.csv
-python tests/bench_frente4.py --saida results/auditoria_selecoes_completa.csv
-python -m bancada.auditoria_juncoes --saida results/auditoria_juncoes.csv
-```
+Para a versão integrada, execute `python tests/revalidar_pos_merge.py --saida results/nova_revalidacao`, com um destino ainda inexistente. Os resultados desta revisão estão em `results/pos_merge_2026_12_01/`. A suíte, as seleções, as junções e a manutenção têm saídas próprias e um manifesto do código executado.
+
+A matriz histórica de 1.680 seleções pertence à linha consolidada em `5ee38a5`; o roteiro atual produz 1.440 medições em outro conjunto de cenários. Para repetir a antiga, crie um checkout separado com `git worktree add --detach ../cbd-historico-5ee38a5 5ee38a5` e execute ali `python tests/bench_frente4.py --saida results/reexecucao_selecoes_5ee38a5.csv`.
+
+O relatório técnico atualizado apresenta os resultados novos, a cobertura e as limitações. As tabelas e saídas históricas acima foram preservadas como evidência de sua etapa, sem mudar 155 para 168 retroativamente.

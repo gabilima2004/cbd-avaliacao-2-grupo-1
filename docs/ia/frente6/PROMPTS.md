@@ -1,5 +1,9 @@
 # Registro de prompts da frente 6
 
+## Natureza deste registro
+
+Este arquivo consolida o escopo e a sequência das interações; não é uma transcrição literal integral. Em 01/12/2026, o pedido inicial de planejamento foi recuperado da conversa identificada abaixo e preservado sem reescrita em [prompt_planejamento_original.txt](prompt_planejamento_original.txt). Os demais itens permanecem resumos.
+
 ## Contexto
 
 O trabalho foi desenvolvido em etapas, sempre usando os componentes reais do

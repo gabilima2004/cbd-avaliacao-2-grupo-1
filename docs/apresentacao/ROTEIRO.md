@@ -1,3 +1,5 @@
+Nota de atualização de 01/12/2026: o método atual registra 1.440 seleções e 168 testes. Os painéis dos slides preservam a série histórica identificada nas fontes. A nova campanha de junções teve variação de tempo de pelo menos 5% em 285/360 configurações; o painel histórico usa 324/360. Para detalhes e limites de proveniência da IA, use os relatórios revisados.
+
 # Roteiro · Avaliação 2 de CBD · Grupo 1
 
 **Duração sugerida:** 10–12 minutos, além das perguntas. Cada integrante apresenta dois slides. Preencham os nomes e DREs na capa do PowerPoint e exportem o PDF atualizado antes de entregar.

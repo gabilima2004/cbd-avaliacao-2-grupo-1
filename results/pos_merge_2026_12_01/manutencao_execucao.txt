@@ -1,0 +1,5 @@
+COMANDO: python tests/bench_manutencao.py --saida D:\Code\Trab\cbd-avaliacao-2-grupo-1\results\pos_merge_2026_12_01\manutencao.csv
+
+MANUTENCAO=20; ESTADOS=60; OCUPACAO_ANTES_DEPOIS=OK; SQLITE=OK; PINS=0
+
+EXIT_CODE=0

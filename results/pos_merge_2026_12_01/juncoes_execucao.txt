@@ -1,0 +1,8 @@
+COMANDO: python -m bancada.auditoria_juncoes --saida D:\Code\Trab\cbd-avaliacao-2-grupo-1\results\pos_merge_2026_12_01\juncoes.csv
+
+Execucoes validas: 1080/1080
+Configuracoes: 360
+Configuracoes com variacao de E/S >= 5%: 0
+Configuracoes com variacao de tempo >= 5%: 285
+
+EXIT_CODE=0

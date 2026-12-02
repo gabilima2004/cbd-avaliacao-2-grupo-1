@@ -10,6 +10,8 @@ partições temporárias e produz a saída por um gerador.
 
 ### Escolha do lado de build
 
+Nota da conferência documental de 01/12/2026: o relato abaixo descreve a evolução, mas o primeiro commit disponível (4b70881) já contém o desempate por registros. A implementação anterior e a saída falha desse caso não foram localizadas. Os logs preservados comprovam os testes posteriores, não um antes/depois executável completo.
+
 A primeira política comparava apenas o número de páginas. Um teste de skew usou
 partições de 70 e 65 registros, ambas com três páginas, e mostrou que o lado de
 70 registros era escolhido por empate. O resultado continuava correto, mas a

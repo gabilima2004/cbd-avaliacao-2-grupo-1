@@ -18,7 +18,7 @@ A configuração-base usa 32 páginas de buffer, até 16 de trabalho para junç�
 Python 3.11. Os testes e as bancadas usam a biblioteca padrão. A regeneração das figuras requer Matplotlib.
 
 ```powershell
-python -m unittest discover -v
+python -m tests.todas_suites
 python -m unittest -v tests.test_hash tests.test_integracao_hash_buffer
 python tests/bench_frente4.py --saida "$env:TEMP/cbd-selecoes.csv"
 python -m bancada.auditoria_juncoes --saida "$env:TEMP/cbd-juncoes.csv"
@@ -28,11 +28,17 @@ python docs/gerar_figuras.py
 
 A regeneração das figuras lê os CSVs finais em `results/`. A suíte completa inclui testes isolados e de integração. A consolidação preservada registrou **155 testes aprovados** na [saída histórica](docs/ia/validacao_entrega.txt). Após integrar a linha mais recente da frente 4 com a entrega consolidada, `python -m tests.todas_suites` executou **168 testes, todos aprovados**, em 1º de dezembro de 2026.
 
+## Fechamento após o merge
+
+A revisão de 01/12/2026 reexecutou 168 testes, 1.440 seleções, 1.080 junções, 128 linhas de ocupação e 20 casos de manutenção em 60 estados. [Logs, CSVs e manifesto](results/pos_merge_2026_12_01/). Reproduza sem sobrescrever resultados: `python tests/revalidar_pos_merge.py --saida results/nova_revalidacao` (destino novo).
+
+Os PDFs atualizados estão em `output/pdf/` e o pacote em `output/Pacote_Entrega_Grupo_1.zip`. O pacote contém a cópia de trabalho revisada, inclusive arquivos ainda não commitados. Os links dos PDFs funcionam com a pasta `fontes` do pacote extraído. `docs/gerar_complementos.py` requer Matplotlib e `docs/gerar_relatorios.py` requer ReportLab.
+
 ## Documentos e resultados
 
 - [Relatório técnico](docs/RELATORIO_TECNICO.md) · [relatório de IA](docs/RELATORIO_IA.md) · [histórico de uso de IA](docs/TRACK_IA.md) · [post-mortem](POST_MORTEM.md)
 - [Auditoria por requisito](docs/AUDITORIA_FINAL.md) · [checklist de entrega](docs/CHECKLIST_ENTREGA.md) · [mapa das fontes e versões](docs/INDICE_DOCUMENTACAO.md)
-- [Seleções, 1.680 medições](results/auditoria_selecoes_completa.csv) · [junções, 1.080 medições](results/auditoria_juncoes.csv) · [ocupação, 128 linhas por arquivo e fase](results/auditoria_ocupacao.csv)
+- [Seleções históricas, 1.680 medições](results/auditoria_selecoes_completa.csv) · [junções, 1.080 medições](results/auditoria_juncoes.csv) · [ocupação, 128 linhas por arquivo e fase](results/auditoria_ocupacao.csv)
 - [Figuras finais](docs/figuras/) · [evidências e prompts](docs/ia/) · [testes](tests/)
 
 O clustering usa uma cópia física adicional ordenada pelo campo secundário. A manutenção da cópia é feita por reconstrução em lote. A interpretação do §4.2 e as etapas finais de entrega estão no [checklist](docs/CHECKLIST_ENTREGA.md).

@@ -1,0 +1,75 @@
+# Tarefa: Analisar a arquitetura do projeto CBD para implementar Partition Hash Join
+
+Você é um engenheiro de software especializado em sistemas de gerenciamento de bancos de dados, algoritmos de junção e gerenciamento de memória secundária.
+
+Estou desenvolvendo um projeto acadêmico de Computação em Banco de Dados (CBD), cujo objetivo é implementar e comparar mecanismos internos de um SGBD.
+
+Minha responsabilidade no grupo é implementar o algoritmo **Partition Hash Join**, além de desenvolver posteriormente uma bancada experimental. Nesta tarefa, concentre-se exclusivamente na análise e no planejamento do Partition Hash Join.
+
+## 1. Analisar o repositório
+
+Investigue a estrutura existente e identifique:
+
+- Como os registros são representados e serializados.
+- Como as páginas de dados são organizadas.
+- Como funciona o Heap File.
+- Como funciona o Buffer Pool, incluindo pin/unpin, substituição de páginas e persistência.
+- Como são contabilizadas leituras e escritas físicas.
+- Quais mecanismos permitem percorrer relações armazenadas em disco.
+- Quais implementações de Join já existem.
+- Quais testes e padrões de código o projeto utiliza.
+
+Não presuma que métodos como `scan_pages()`, `flush()` ou `get_stats()` existem. Verifique suas assinaturas reais.
+
+## 2. Definir a arquitetura do Partition Hash Join
+
+Planeje um algoritmo baseado em particionamento externo por hash, seguindo as fases:
+
+1. Partition: dividir ambas as relações em partições correspondentes usando uma função hash determinística.
+2. Build: carregar uma partição menor na memória e construir uma tabela hash.
+3. Probe: percorrer a partição correspondente da outra relação para encontrar registros com chaves iguais.
+4. Output: produzir os pares de registros que satisfazem a condição de junção.
+
+Considere que as relações podem ser maiores que o Buffer Pool.
+
+## 3. Definir os contratos
+
+Proponha uma interface compatível com o restante do projeto, especificando:
+
+- Entradas do algoritmo.
+- Identificação das chaves de junção.
+- Orçamento de páginas de memória.
+- Formato dos resultados.
+- Forma de acesso ao Buffer Pool.
+- Tratamento de erros.
+- Integração futura com a bancada experimental.
+
+Evite introduzir acoplamento desnecessário com estruturas específicas de armazenamento.
+
+## 4. Identificar riscos
+
+Analise especialmente:
+
+- Partições maiores que a memória disponível.
+- Colisões de hash.
+- Chaves duplicadas.
+- Chaves nulas.
+- Relações vazias.
+- Distribuições desbalanceadas.
+- Serialização de registros.
+- Limitações do número de páginas disponíveis.
+- Acessos que contornem o Buffer Pool.
+
+## 5. Entrega
+
+Retorne:
+
+1. Resumo da arquitetura atual.
+2. Arquivos existentes que serão reutilizados.
+3. Arquivos que precisarão ser criados ou modificados.
+4. Contrato proposto para o algoritmo.
+5. Dependências de outros integrantes.
+6. Plano de implementação por etapas.
+7. Riscos técnicos e soluções propostas.
+
+**Nesta primeira tarefa, não modifique o código.** Quero validar o planejamento técnico antes da implementação.

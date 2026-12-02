@@ -1,20 +1,30 @@
-# Checklist de entrega · Grupo 1
+# Checklist de entrega - Grupo 1
 
-## Pronto para revisão do grupo
+## Preparado na revisão de 01/12/2026
 
-- [x] Código das seis frentes integrado em branch local e testes de unidade, integração e estresse disponíveis.
-- [x] Última suíte com 155 testes aprovados. [Log](ia/validacao_entrega.txt)
-- [x] Seleções, junções e ocupação auditadas contra SQLite. [Auditoria e CSVs](AUDITORIA_FINAL.md#verificação-final)
-- [x] Relatórios em Markdown com espaços na folha de rosto para os seis nomes e DREs. [Técnico](RELATORIO_TECNICO.md) · [IA](RELATORIO_IA.md)
-- [x] Histórico colaborativo, post-mortem, evidências brutas e links por frente. [Índice](INDICE_DOCUMENTACAO.md)
-- [x] Figuras reutilizáveis com unidades e cenário. [Faixas](figuras/selecoes_faixa.png) · [junções](figuras/juncoes_custo.png) · [manutenção](figuras/ocupacao_manutencao.png)
+- [x] Código integrado, base Git `32046ef`; merge concluído.
+- [x] Suíte reexecutada com 168 testes aprovados. [Log](../results/pos_merge_2026_12_01/suite_execucao.txt)
+- [x] Campanhas atuais: 1.440 seleções, 1.080 junções, 128 linhas de ocupação e 20 casos/60 estados de manutenção. [Manifesto](../results/pos_merge_2026_12_01/manifesto.json)
+- [x] Relatório técnico com justificativas, formatos físicos, estimativas e medições, comparação da matriz e recomendações por carga.
+- [x] Relatório de IA com prompts-chave, fragmentos literais, hashes, revisão por frente, estresse, limites de proveniência e integração recente.
+- [x] Folhas de rosto com os seis nomes e DREs registrados no repositório.
+- [x] PDFs em `output/pdf/`; slides atualizados em `output/slides/`.
+- [x] `POST_MORTEM.md` na raiz e histórico de IA atualizado.
+- [x] Roteiro de revalidação que exige uma pasta nova e preserva as campanhas antigas.
 
-## Decisões e tarefas do grupo
+## Limitações que não podem ser preenchidas por inferência
 
-- [ ] Completar nomes, DREs e créditos. Cada integrante deve revisar as afirmações atribuídas à sua frente.
-- [ ] Confirmar com o professor a aceitação do clustering por cópia adicional no §4.2.
-- [ ] Exportar os dois relatórios para PDF e conferir folha de rosto, quebras de página, figuras, tabelas e referências.
-- [ ] Confirmar a janela de entrega indicada no AVA. O PDF do enunciado informa 22/11/2026.
-- [ ] Preparar os slides e ensaiar. Recortes sugeridos para reaproveitamento são o cruzamento de custo por seletividade, a economia de ordenação em B+ × B+ e o espaço adicional do clustering.
-- [ ] Revisar os commits da branch de integração e autorizar a publicação no repositório definido para a turma.
-- [ ] Combinar a postagem. Pelo enunciado, um integrante envia os produtos e os demais enviam a folha de rosto. Conferir também a postagem dos slides e a apresentação oral.
+- [ ] Recuperar, se ainda existirem nas contas dos integrantes, as partes omitidas dos prompts das frentes 1 e 5 e as interações posteriores da frente 6. Os relatórios declaram quais registros são recortes ou resumos.
+- [ ] Recuperar o código e a saída anteriores à correção do desempate do PHJ, se existirem. O primeiro commit preservado já contém a correção e não foi apresentado como bruto defeituoso.
+- [ ] Cada integrante deve conferir suas atribuições e conseguir explicar os casos. Não se certificou revisão humana apenas pela autoria de commits.
+- [ ] Confirmar com o professor a interpretação de clustering por cópia adicional no §4.2.
+
+## Postagem, conforme §7.3
+
+- [ ] Confirmar a janela de entrega no AVA. O PDF informa 22/11/2026; não foi presumida prorrogação.
+- [ ] Registrar e publicar as alterações desta revisão na branch de entrega. O pacote contém os arquivos locais novos, mas o bundle Git inclui apenas commits existentes.
+- [ ] Conferir a vinculação do repositório ao ambiente exigido pela turma.
+- [ ] Um integrante envia os dois relatórios em PDF, os slides e o link do repositório. Os demais enviam a folha de rosto em PDF.
+- [ ] Ensaiar a apresentação e combinar o responsável pela postagem.
+
+O [checklist do pacote](../output/CHECKLIST_AVA.md) indica os anexos. Os resultados históricos continuam identificados: 155/166 testes de etapas anteriores não foram transformados em 168 por edição dos logs. Nenhum arquivo foi enviado ao AVA ou por mensagem nesta revisão.

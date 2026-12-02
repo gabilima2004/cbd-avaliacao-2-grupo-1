@@ -29,7 +29,7 @@ A integração local trouxe os arquivos da frente 4 de `6b5fa15`, conectou a lei
 
 O pedido de auditoria preservado solicitou clustering, ocupação antes/depois, revisão de memória/E/S e validação SQLite. A auditoria optou por uma cópia fisicamente agrupada, cuja aceitação está aberta ao professor. A revisão reservou uma página de escrita durante a formação das corridas e revalidou os custos. A suíte final passou 155 testes. A matriz final reuniu 1.680 seleções, 1.080 junções e 128 linhas de ocupação. O código integrado foi organizado no commit local `f92eb2b`. [Pedido e notas da auditoria](ia/auditoria_notas.txt) · [Auditoria](AUDITORIA_FINAL.md)
 
-A etapa de preparação consolidou os relatórios, vinculou as fontes e gerou três gráficos de CSVs versionáveis. A validação da entrega repetiu os 155 testes. A revisão humana final deve conferir os créditos, preencher os DREs e escolher os recortes que o grupo consegue explicar na apresentação. [Pedido original](ia/prompt_consolidacao_entrega.txt) · [Relatório técnico](RELATORIO_TECNICO.md) · [Validação da entrega](ia/validacao_entrega.txt) · [Checklist](CHECKLIST_ENTREGA.md)
+A etapa de preparação consolidou os relatórios, vinculou as fontes e gerou três gráficos de CSVs versionáveis. A validação da entrega repetiu os 155 testes. A revisão humana final deve conferir os créditos, conferir os DREs já preenchidos e escolher os recortes que o grupo consegue explicar na apresentação. [Pedido original](ia/prompt_consolidacao_entrega.txt) · [Relatório técnico](RELATORIO_TECNICO.md) · [Validação da entrega](ia/validacao_entrega.txt) · [Checklist](CHECKLIST_ENTREGA.md)
 
 ## Apêndice · exemplos retrospectivos ilustrativos
 
@@ -38,3 +38,9 @@ As perguntas abaixo foram redigidas na consolidação. São exemplos explicativo
 - Como dividir as seis frentes e testar em paralelo usando contratos comuns?
 - Como verificar busca e exclusão em overflow e forçar splits e fusões de uma B+?
 - Como medir as páginas de trabalho da junção e conferir sua saída com SQLite?
+
+## Revisão após o merge, 01/12/2026
+
+O merge `1af3ac8` reuniu a documentação com a implementação mais recente da frente 4. O commit `32046ef` corrigiu incompatibilidades dos adaptadores, catálogo e montagem das configurações. A revisão seguinte atualizou os relatórios, recuperou literalmente o planejamento da frente 6 e repetiu a validação em série. As evidências novas estão em `results/pos_merge_2026_12_01/`; os totais antigos acima continuam associados às suas etapas.
+
+Esta revisão documental foi assistida por IA. Não foi usada para atribuir uma revisão humana que não esteja comprovada. Os prompts incompletos das frentes 1 e 5 continuam identificados, e o primeiro código versionado da frente 6 não é apresentado como prova independente de ausência de edição anterior.
