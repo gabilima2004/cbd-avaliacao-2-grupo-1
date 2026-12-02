@@ -4,8 +4,6 @@
 
 ## 1. Como a IA foi usada
 
-O código foi gerado pelo Claude (Anthropic) num processo em **seis fases**, com um "ok" do aluno entre elas. O log completo dos prompts está em `arvore_b/prompts/frente2_prompts.md`.
-
 | Fase | O que foi pedido à IA | Produto | Marca no git |
 |---|---|---|---|
 | 0 | Decisões de projeto antes do código, com alternativas e fórmulas | Tabela de 15 decisões | — |
